@@ -295,13 +295,14 @@ async function lookup(code){const G=gs();G.prov=PROVBY[code[0]]||G.prov;gsave(G)
   try{const r=await fetch(`https://represent.opennorth.ca/postcodes/${code}/`,{signal:lookCtl.signal,headers:{Accept:'application/json'}});clearTimeout(to);
     if(r.status===404){setStatus('We couldn\'t find that postal code. Check it, or choose your riding from the list.',true);openList();return}
     if(!r.ok)throw 0;const d=await r.json();
-    const b=[...(d.boundaries_concordance||[]),...(d.boundaries_centroid||[])].find(x=>/federal electoral district/i.test(x.boundary_set_name||''));
-    const rep=[...(d.representatives_concordance||[]),...(d.representatives_centroid||[])].find(x=>/^MP$/i.test(x.elected_office||'')||/house of commons/i.test(x.representative_set_name||''));
-    if(!b&&!rep){setStatus('We couldn\'t match that postal code to a riding. Choose it from the list.',true);openList();return}
-    const rname=(b&&b.name)||(rep&&rep.district_name)||'';const hit=RIDX.get(norm(rname))||(rep&&RIDX.get(norm(rep.district_name)));
+    const bs=[...(d.boundaries_concordance||[]),...(d.boundaries_centroid||[])].filter(x=>/federal electoral district/i.test(x.boundary_set_name||'')).map(x=>x.name);
+    const rep=[...(d.representatives_concordance||[]),...(d.representatives_centroid||[])].find(x=>/house of commons/i.test(x.representative_set_name||'')||/^MP$/i.test(x.elected_office||''));
+    if(!bs.length&&!rep){setStatus('We couldn\'t match that postal code to a riding. Choose it from the list.',true);openList();return}
+    const cands=[rep&&rep.district_name,...bs.slice().reverse()].filter(Boolean);let hit=null;for(const n of cands){hit=RIDX.get(norm(n));if(hit)break}
+    const rname=(rep&&rep.district_name)||bs[bs.length-1]||'';
     const G2=gs();
-    if(hit){const row=hit.row,same=rep&&row.mp&&norm(rep.name)===norm(row.mp);Object.assign(G2,{c:hit.c,prov:city(hit.c).prov,r:row.r,mp:row.mp||(rep&&rep.name)||'',party:row.p||(rep&&rep.party_name)||'',email:same?(rep.email||''):'',u:row.u||'',found:'auto'})}
-    else Object.assign(G2,{c:'',r:rname||(rep&&rep.district_name)||'',mp:rep?rep.name:'',party:rep?(rep.party_name||''):'',email:rep?(rep.email||''):'',u:rep?(rep.url||''):'',found:'auto'});
+    if(hit&&(!rep||norm(hit.row.r)===norm(rep.district_name)||!rep.district_name)){const row=hit.row,same=rep&&row.mp&&norm(rep.name)===norm(row.mp);Object.assign(G2,{c:hit.c,prov:city(hit.c).prov,r:row.r,mp:row.mp||(rep&&rep.name)||'',party:row.p||(rep&&rep.party_name)||'',email:same?(rep.email||''):(row.mp?'':(rep&&rep.email)||''),u:row.u||'',found:'auto'})}
+    else Object.assign(G2,{c:hit?hit.c:'',r:rname,mp:rep?rep.name:'',party:rep?(rep.party_name||''):'',email:rep?(rep.email||''):'',u:rep?(rep.url||''):'',found:'auto'});
     G2.edited=false;gsave(G2);setStatus('');renderGo()}
   catch(e){clearTimeout(to);if(e&&e.name==='AbortError'&&lookCtl&&!lookCtl.signal.reason){}
     setStatus('The postal code lookup isn\'t available here. Choose your riding from the list.',true);openList()}}
