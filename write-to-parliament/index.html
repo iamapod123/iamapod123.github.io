@@ -166,7 +166,7 @@ footer{background:var(--mist);border-top:1px solid var(--hair);padding:28px 0 40
   </div>
   <div class="inputs">
     <div><label for="p-city">City</label><select id="p-city"></select><div class="hint">17 cities so far. Not yours? List your ridings from <a href="https://www.ourcommons.ca/members/en/constituencies" target="_blank" rel="noopener">ourcommons.ca</a> and ask PauseAI Ottawa to add them.</div></div>
-    <div><label for="p-team">People on your team</label><input id="p-team" type="number" min="1" max="500" value="40" inputmode="numeric"></div>
+    <div><label for="p-team">People at the meetup</label><input id="p-team" type="number" min="1" max="200" value="40" inputmode="numeric"><div class="hint" id="team-note" aria-live="polite">The check-in list below grows or shrinks to match.</div></div>
     <div><label for="p-date">Writing meetup date</label><input id="p-date" type="date"><div class="hint">Everyone writes together, then it all lands the next weekday at 8 am.</div></div>
   </div>
   <section class="blk">
@@ -429,8 +429,12 @@ function renderRoster(force){const s=planState(),rs=city(s.city).ridings,n=Math.
 function bindPlan(){const s=planState();
   $('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} riding${v.ridings.length===1?'':'s'})</option>`).join('');
   $('#p-city').value=s.city;$('#p-team').value=s.team;if(!s.date){s.date=iso(add(new Date(),4));savePlan(s)}$('#p-date').value=s.date;
-  const upd=()=>{const s=planState(),cityChanged=s.city!==$('#p-city').value;s.city=$('#p-city').value;s.team=$('#p-team').value;s.date=$('#p-date').value;const n=Math.max(1,+s.team||1);while(s.roster.length>n&&!(s.roster[s.roster.length-1].name||'').trim())s.roster.pop();savePlan(s);renderRoster(true);renderPlan()};
-  ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));$('#p-team').addEventListener('change',upd);$('#p-team').addEventListener('input',()=>{const s=planState();s.team=$('#p-team').value;savePlan(s);renderPlan()});
+  const upd=()=>{const s=planState();s.city=$('#p-city').value;s.date=$('#p-date').value;savePlan(s);renderRoster(true);renderPlan()};
+  ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));$('#p-team').addEventListener('input',()=>{const v=parseInt($('#p-team').value,10);if(!(v>=1))return;const s=planState(),n=Math.min(v,200);s.team=n;
+    while(s.roster.length>n&&!(s.roster[s.roster.length-1].name||'').trim())s.roster.pop();
+    while(s.roster.length<n)s.roster.push({name:'',postal:'',riding:''});
+    savePlan(s);renderRoster(true);renderPlan();
+    const named=s.roster.filter(m=>(m.name||'').trim()).length;$('#team-note').textContent=named>n?`${named} people are already checked in, so their rows stay. Remove a row to drop someone.`:''});
   $('#roster').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;const s=planState();s.roster[i]=s.roster[i]||{name:'',postal:'',riding:''};s.roster[i][el.dataset.f]=el.value;savePlan(s);if(el.dataset.f==='postal'){$('#fd'+i).href=lookHref(el.value);return}renderPlan()});
   $('#roster').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const s=planState();s.roster.splice(+b.dataset.del,1);s.team=Math.max(1,(+s.team||1)-1);$('#p-team').value=s.team;savePlan(s);renderRoster(true);renderPlan()});
   $('#add1').onclick=()=>{const s=planState();s.roster.push({name:'',postal:'',riding:''});s.team=Math.max(+s.team||0,s.roster.length);$('#p-team').value=s.team;savePlan(s);renderRoster();renderPlan()};
