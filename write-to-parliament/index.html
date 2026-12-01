@@ -3,286 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Write to Parliament: AI campaign kit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<title>Write to Parliament · PauseAI</title>
+<meta name="description" content="Find your MP from your postal code, get your role, and send a letter in five minutes. A free campaign kit for PauseAI groups in Canada.">
+<meta name="theme-color" content="#FBF8EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, premium, trustworthy, in the Corner Site Co. benchmark manner (Apple, Stripe, Google calm).
-   IDEA: a civic product page: the tool itself is the hero, framed like a well-made app.
-   PICTURE: the working planner, letter writer and role card, set on white surfaces with soft layered shadows.
-   COLOUR and TYPE: navy ink #0b1b2e on near-white, ocean blue #0a66e8 for action, PauseAI amber only on the mark; Inter tight-tracked, Instrument Serif italic accents.
-   LAYOUT: frosted sticky nav, kicker + two-tone headline, generous section rhythm, one calm column, pill controls. */
+/* VOICE: PauseAI's own: warm, plain, determined; never alarmist.
+   IDEA: the PauseAI Toronto "Write to your MP" stepper, grown into a meetup kit: one clear next step at a time.
+   PICTURE: the working stepper card on cream paper; the orange MP card is the moment of arrival.
+   COLOUR and TYPE: paper #FBF8EE, ink #17130E, PauseAI orange #FF9416 (deep #E9690C, peach #FFE7C7); Archivo body, Public Sans headings, Newsreader for the voice.
+   LAYOUT: pill nav, one narrow column for volunteers, wider sheet for organizers, giant orange PAUSE AI footer. */
 :root{color-scheme:light dark;
-  --ink:light-dark(#0b1b2e,#eef3fa);--ink2:light-dark(#31445a,#c3cfdd);--muted:light-dark(#5a6b7e,#93a3b6);--grey:light-dark(#8493a5,#6f8096);
-  --line:light-dark(#d9e2ec,#25344a);--hair:light-dark(rgba(11,27,46,.09),rgba(255,255,255,.08));
-  --bg:light-dark(#fbfcfe,#08111d);--mist:light-dark(#f2f6fb,#0d1828);--sky:light-dark(#e7f1fd,#0f2340);--surf:light-dark(#ffffff,#101d2f);
-  --ocean:#0a66e8;--ocean-d:#0952bd;--link:light-dark(#0a5cd3,#6aa8ff);--amber:#F2A93B;--ok:light-dark(#0c7a3c,#5fd394);--okbg:light-dark(#e2f6ea,#0f2a1d);--warn:light-dark(#8a5300,#f2b45c);--warnbg:light-dark(#fdf1de,#2c200c);
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --sh1:0 0 0 1px light-dark(rgba(11,27,46,.06),rgba(255,255,255,.06)),0 1px 2px rgba(11,27,46,.05),0 12px 28px -14px light-dark(rgba(9,60,140,.22),rgba(0,0,0,.6));
-  --sh2:0 0 0 1px light-dark(rgba(11,27,46,.06),rgba(255,255,255,.07)),0 2px 4px rgba(11,27,46,.05),0 28px 60px -28px light-dark(rgba(9,60,140,.38),rgba(0,0,0,.7))}
+ --paper:light-dark(#FBF8EE,#17130E);--card:light-dark(#ffffff,#211b14);--ink:light-dark(#17130E,#FBF8EE);--ink2:light-dark(#6A6157,#bdb3a6);
+ --orange:#FF9416;--deep:#E9690C;--peach:light-dark(#FFE7C7,#3a2610);--hair:light-dark(rgba(23,19,14,.14),rgba(251,248,238,.14));--soft:light-dark(rgba(23,19,14,.06),rgba(251,248,238,.08));
+ --ok:light-dark(#1d7a43,#6fd39d);--warn:light-dark(#a44f00,#ffb35c);
+ --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--pro:"Public Sans",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+ --sh:0 1px 2px rgba(23,19,14,.06),0 18px 40px -22px light-dark(rgba(23,19,14,.35),rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);font-optical-sizing:auto;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5;letter-spacing:-.011em;overflow-x:clip}
-.glow{position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;z-index:0;background:radial-gradient(60% 80% at 100% 0%,light-dark(#cfe4ff,#0f2c55) 0%,light-dark(rgba(207,228,255,.5),rgba(15,44,85,.45)) 32%,transparent 64%),radial-gradient(40% 50% at 0% 10%,light-dark(rgba(242,169,59,.12),rgba(242,169,59,.06)),transparent 70%)}
-main,footer{position:relative;z-index:1}
-h1,h2,h3{margin:0;font-weight:600;color:inherit;text-wrap:balance}
-h1{font-size:clamp(38px,4.6vw,62px);line-height:1.04;letter-spacing:-.04em}
-h1 span,h2 span{color:var(--grey)}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
-h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.032em;margin:0 0 12px}
-h3{font-size:clamp(19px,1.8vw,21px);line-height:1.22;letter-spacing:-.022em;margin:0 0 6px}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid rgba(10,102,232,.55);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:30;background:light-dark(rgba(251,252,254,.78),rgba(8,17,29,.75));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.022em;white-space:nowrap}
-.brand i{display:inline-flex;gap:3px}.brand i b{width:4.5px;height:16px;background:var(--amber);border-radius:2px}
-nav{display:flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(rgba(11,27,46,.05),rgba(255,255,255,.06))}
-nav a{color:var(--ink2);padding:0 16px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s}
-nav a:hover{color:var(--ink);text-decoration:none}
-nav a[aria-current=page]{background:var(--surf);color:var(--ink);box-shadow:var(--sh1)}
-.hero{padding:clamp(48px,7vw,96px) 0 clamp(20px,3vw,36px)}
-.kick{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.008em;color:var(--ocean);margin-bottom:16px}
-.kick::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;flex:none}
-.hero p{margin:20px 0 0;max-width:600px;font-size:clamp(18px,1.7vw,21px);line-height:1.42;color:var(--ink2);letter-spacing:-.016em;text-wrap:pretty}
-.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;background:var(--surf);border-radius:24px;padding:clamp(20px,2.6vw,30px);margin:8px 0 clamp(48px,6vw,72px);box-shadow:var(--sh2)}
-label{display:block;font-weight:600;font-size:14px;letter-spacing:-.006em;margin-bottom:8px;color:var(--ink)}
-.hint{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:6px;text-wrap:pretty}
-input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 15px;min-height:50px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(10,102,232,.16)}
-textarea{min-height:120px;resize:vertical;line-height:1.55}
-button{font:inherit;font-size:16px;font-weight:500;letter-spacing:-.012em;border-radius:999px;border:0;background:var(--ocean);color:#fff;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 22px -10px rgba(10,102,232,.7);transition:background-color .25s,transform .25s var(--ease),box-shadow .25s}
-button:hover{background:var(--ocean-d)}button:active{transform:scale(.97)}
-button.ghost{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-button.ghost:hover{background:var(--mist)}
-button.sm{min-height:38px;padding:0 16px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin:0 0 clamp(40px,5vw,64px)}
-.stat{background:var(--surf);border-radius:20px;padding:20px 20px 18px;box-shadow:var(--sh1)}
-.stat b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.stat b small{font-size:.48em;color:var(--grey);font-weight:600;letter-spacing:-.02em}
-.stat span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
-section.blk{margin:0 0 clamp(48px,6vw,80px)}
-.lead{color:var(--muted);margin:0 0 20px;max-width:680px;font-size:17px;text-wrap:pretty}
-.scroll{overflow-x:auto;background:var(--surf);border-radius:20px;box-shadow:var(--sh1);padding:6px 6px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{font-size:13px;color:var(--muted);font-weight:500}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--ink2);white-space:nowrap}
-.tag.hot{background:var(--ocean);color:#fff}
-.tag.ok{color:var(--ok);background:var(--okbg)}
-.tag.warn{color:var(--warn);background:var(--warnbg)}
-.tl{list-style:none;padding:8px 0;margin:0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
-.tl li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:18px;padding:14px 22px;position:relative}
-.tl li+li{border-top:1px solid var(--hair)}
-.tl time{font-weight:600;letter-spacing:-.014em;font-variant-numeric:tabular-nums}
-.tl li:first-child time{color:var(--ocean)}
-.note{background:var(--sky);color:var(--ink);padding:14px 18px;border-radius:16px;margin:16px 0;font-size:15px;text-wrap:pretty}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.card{background:var(--surf);border-radius:20px;padding:22px 24px;box-shadow:var(--sh1)}
-.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:5px 0}
-.roster{display:grid;gap:10px;background:var(--surf);border-radius:20px;padding:16px;box-shadow:var(--sh1)}
-.rrow{display:grid;grid-template-columns:2em minmax(0,1.2fr) minmax(0,.8fr) auto minmax(0,1.6fr) auto;gap:8px;align-items:center}
-.rrow input,.rrow select{min-height:44px;font-size:16px;padding-block:9px}
-.rrow .ix{color:var(--grey);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
-.rrow .fd{font-weight:600;font-size:14px;padding:0 6px}
-.rrow .del{min-width:38px;padding:0;color:var(--muted)}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--ocean);font-size:16px;font-weight:600;margin-right:12px;vertical-align:4px;letter-spacing:0}
-.role{background:var(--surf);border-radius:24px;overflow:hidden;box-shadow:var(--sh2)}
-.role .hd{padding:26px 28px 22px;background:radial-gradient(80% 140% at 100% 0%,light-dark(#cfe4ff,#123360),transparent 60%),var(--mist)}
-.role .hd h2{margin:0;font-size:clamp(28px,3.6vw,42px)}
-.role .hd p{margin:8px 0 0;color:var(--ink2);font-size:16px}
-.role .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.role .job{padding:24px 28px;border-top:1px solid var(--hair)}
-.role .job+.job{border-left:1px solid var(--hair)}
-.role .job .k{display:inline-flex;font-size:12px;font-weight:600;color:var(--ocean-d);background:var(--sky);border-radius:999px;padding:4px 10px;margin-bottom:12px}
-.role .job h3{font-size:clamp(21px,2.2vw,25px);letter-spacing:-.026em;margin-bottom:10px}
-.role .job ol{margin:10px 0 0;padding-left:20px;color:var(--ink2)}.role .job li{margin:7px 0}.role .job li b{color:var(--ink)}
-.role .job p{color:var(--ink2);margin:8px 0}
-.role .ft{padding:18px 28px;border-top:1px solid var(--hair);display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--mist)}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.pc{background:var(--surf);border-radius:18px;padding:16px 18px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:5px}
-.pc b{font-size:17px;font-weight:600;letter-spacing:-.02em}.pc .r{font-size:14px;color:var(--muted)}.pc .j{font-size:14.5px;color:var(--ink2)}
-.pc button{margin-top:10px;align-self:flex-start}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{margin:0;font-weight:500}
-.chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink2);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,color .2s,box-shadow .2s}
-.chips input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
-.chips input:focus-visible+span{outline:3px solid rgba(10,102,232,.55);outline-offset:3px}
-.out{background:var(--surf);border-radius:24px;padding:clamp(20px,2.6vw,28px);margin-top:20px;box-shadow:var(--sh2)}
-.out .to{font-size:15px;margin-bottom:14px;color:var(--ink2)}
-.out textarea{min-height:380px;font-size:16px;background:var(--mist);border-color:transparent}
-.out input{background:var(--mist);border-color:transparent}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.copied{color:var(--ok);font-weight:600;font-size:14px}
-.steps{counter-reset:s;list-style:none;padding:6px 0;margin:0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
-.steps li{counter-increment:s;padding:14px 22px 14px 66px;position:relative;color:var(--ink2)}
-.steps li+li{border-top:1px solid var(--hair)}
-.steps li::before{content:counter(s);position:absolute;left:22px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--ocean);font-weight:600;font-size:14px;display:grid;place-items:center}
-blockquote{margin:14px 0 18px;padding:26px 30px;border-radius:24px;background:var(--surf);box-shadow:var(--sh2);font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.005em;color:var(--ink)}
-footer{background:var(--mist);border-top:1px solid var(--hair);padding:28px 0 40px;color:var(--muted);font-size:13px;line-height:1.55;margin-top:40px}
-.ladder{list-style:none;counter-reset:l;margin:0;padding:6px 0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
-.ladder li{counter-increment:l;display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:18px;align-items:center;padding:16px 22px 16px 70px;position:relative}
-.ladder li+li{border-top:1px solid var(--hair)}
-.ladder li::before{content:counter(l);position:absolute;left:22px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--ocean);font-weight:600;display:grid;place-items:center}
-.ladder li.done::before{content:"✓";background:var(--ok);color:#fff}
-.ladder b{font-size:18px;letter-spacing:-.02em}.ladder p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.ladder .lv{text-align:right}.ladder .lv b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1}.ladder .lv small{font-size:.5em;color:var(--grey)}.ladder .lv span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-.ladder .lv .tag{display:inline-flex;margin:0;font-size:12px;color:var(--ocean-d);background:var(--sky)}
-.gp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.gp-sum span{font-size:14px;font-weight:500;color:var(--ink2);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 14px}
-.gp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;counter-reset:g}
-.gp li{counter-increment:g;background:var(--surf);border-radius:20px;padding:22px 22px 20px;box-shadow:var(--sh1);position:relative}
-.gp li::before{content:counter(g);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ocean);color:#fff;font-weight:600;margin-bottom:14px}
-.gp .k{font-size:13px;font-weight:600;color:var(--ocean-d);margin-bottom:4px}.gp p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--pro);font-weight:500;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4.2rem)}
+h2{font-size:clamp(1.7rem,1.3rem + 1.3vw,2.4rem);margin-bottom:10px}
+h3{font-size:1.2rem;letter-spacing:-.02em;font-weight:600;line-height:1.2}
+a{color:var(--deep);text-underline-offset:3px}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+::selection{background:var(--ink);color:var(--paper)}
 [hidden]{display:none!important}
-@media(max-width:600px){.wrap{padding:0 16px}nav a{padding:0 12px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}
- .rrow{grid-template-columns:1.4em minmax(0,1fr) minmax(0,1fr) auto;row-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--hair)}.rrow .rid{grid-column:2/4}.rrow .del{grid-column:4/5}
- .tl li{grid-template-columns:1fr;gap:2px}.ladder li{grid-template-columns:1fr;padding-left:62px}.ladder .lv{text-align:left}.role .job+.job{border-left:0}.role .hd,.role .job,.role .ft{padding-left:20px;padding-right:20px}}
-@media(prefers-reduced-motion:no-preference){.out,.role,.card{transition:box-shadow .3s var(--ease)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:0;z-index:20;padding:12px 0;background:light-dark(rgba(251,248,238,.82),rgba(23,19,14,.82));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;box-shadow:var(--sh)}
+.logo svg{width:28px;height:28px;flex:none}
+.logo b{font-weight:900;font-size:15px;letter-spacing:-.01em}.logo b i{font-style:normal;color:var(--orange)}
+.logo span{font-weight:600;font-size:14px;color:var(--ink2)}
+nav{display:flex;gap:2px;background:var(--card);border-radius:999px;padding:5px;box-shadow:var(--sh)}
+nav a{font-size:15px;font-weight:550;padding:9px 14px;border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a:hover{background:var(--soft)}nav a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(18px,3vw,28px)}
+.back{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:14px;display:block}
+.hero p{margin-top:14px;max-width:46ch;font-family:var(--serif);font-size:clamp(1.15rem,1rem + .5vw,1.35rem);line-height:1.35;color:var(--ink2)}
+.rule{height:2px;background:var(--ink);opacity:.12;margin:clamp(18px,3vw,28px) 0}
+/* pills and chips */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid transparent;padding:13px 22px;font-family:var(--sans);font-weight:650;font-size:15.5px;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;min-height:46px;transition:background-color .18s,color .18s,border-color .18s,transform .18s}
+.pill:hover{transform:translateY(-1px)}.pill:active{transform:scale(.97)}
+.pill[disabled]{opacity:.38;pointer-events:none}
+.pill-ink{background:var(--ink);color:var(--paper)}.pill-ink:hover{background:light-dark(#000,#fff)}
+.pill-line{border-color:var(--ink);color:var(--ink);background:transparent}.pill-line:hover{background:var(--ink);color:var(--paper)}
+.pill-soft{background:var(--soft);color:var(--ink)}.pill-soft:hover{background:var(--ink);color:var(--paper)}
+.pill-orange{background:var(--orange);color:#17130E}.pill-orange:hover{background:var(--deep);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--hair);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tiny{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;background:none;border:0;padding:0;color:var(--deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* forms */
+label{display:block;font-weight:650;font-size:14.5px;margin:0 0 7px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--hair);border-radius:14px;padding:12px 15px;min-height:52px;transition:border-color .15s,box-shadow .15s}
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px light-dark(rgba(255,148,22,.28),rgba(255,148,22,.35))}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+textarea.body{min-height:340px;font-size:16px}textarea.small{min-height:150px;font-size:15px}
+.hint{font-size:14px;line-height:1.45;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.mini{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.copied{font-size:14px;font-weight:600;color:var(--ok)}
+.status{min-height:1.4em;margin:8px 0 0;font-size:14.5px;color:var(--ink2)}.status.warn{color:var(--warn)}
+/* volunteer stepper */
+.go{max-width:680px;margin:0 auto}
+.stepper{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stepper li{padding-top:12px;border-top:3px solid var(--hair);font-size:13.5px;font-weight:600;line-height:1.25;color:var(--ink2)}
+.stepper b{font-weight:800;margin-right:6px}
+.stepper li.is-done{border-top-color:var(--orange);color:var(--ink)}
+.stepper li[aria-current=step]{border-top-color:var(--ink);color:var(--ink)}
+.stepcard{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:var(--sh)}
+.stepcard>.hint:first-of-type{margin:-2px 0 18px}
+.q{margin:22px 0 10px;font-size:1.08rem}
+.mpcard{margin-top:16px;background:var(--orange);color:#17130E;border-radius:28px 18px 18px 18px;padding:20px 22px}
+.mpcard .mp-riding{font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
+.mpcard .mp-name{font-family:var(--pro);font-weight:600;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem);letter-spacing:-.035em;line-height:1.05;margin-top:6px}
+.mpcard .hint{color:#3b2a14}.mpcard .tiny{color:#17130E}
+.callout{margin-top:18px;background:var(--peach);border-radius:18px;padding:14px 18px;font-size:15.5px}
+.count{display:flex;align-items:center;gap:14px}
+.count output{min-width:2.2em;text-align:center;font-family:var(--pro);font-weight:600;font-size:2.2rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.count .pill{width:52px;padding:0;font-size:22px}
+.rolemini{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.rolemini>div{background:var(--peach);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--deep)}
+.draft{margin-top:20px;padding-top:18px;border-top:1.5px solid var(--hair)}
+.draft input,.draft textarea{background:var(--paper)}
+.sendbox{background:var(--paper);border-radius:20px;padding:18px 20px}
+.sendbox .addr{font-weight:600}
+.checks{margin:18px 0 0;padding-left:22px}.checks li{margin:10px 0}.checks details{margin-top:4px;font-size:14px;color:var(--ink2)}.checks summary{cursor:pointer;color:var(--deep);font-weight:600}
+.job2{margin-top:22px;background:var(--peach);border-radius:22px;padding:20px 22px}
+.job2 h3{margin:6px 0}.job2 p{margin:6px 0;color:var(--ink)}.job2 textarea{margin-top:4px;background:var(--card)}
+.save{border-top:1.5px solid var(--hair);padding-top:18px;margin-top:24px}
+/* role card (personal page) */
+.role{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
+.role .hd{background:var(--orange);color:#17130E;padding:26px 28px}
+.role .hd h2{margin:0}.role .hd p{margin-top:6px;font-weight:600}
+.role .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.role .job{padding:22px 28px;border-top:1.5px solid var(--hair)}.role .job+.job{border-left:1.5px solid var(--hair)}
+.role .job h3{margin:8px 0}.role .job ol{padding-left:20px;margin:8px 0 0}.role .job li{margin:6px 0}.role .job p{margin:6px 0}
+.role .ft{padding:16px 28px;border-top:1.5px solid var(--hair);display:flex;gap:10px;flex-wrap:wrap}
+/* organizer */
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:var(--sh);margin-bottom:clamp(36px,5vw,56px)}
+section.blk{margin-bottom:clamp(44px,6vw,72px)}
+.lead{color:var(--ink2);max-width:62ch;margin:0 0 18px;font-family:var(--serif);font-size:1.15rem;line-height:1.4}
+.door{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;background:var(--orange);color:#17130E;border-radius:clamp(40px,6vw,80px) 26px 26px 26px;padding:clamp(24px,4vw,48px)}
+.door h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem);font-weight:700}
+.door p{margin-top:8px;max-width:48ch}.door .k{color:#17130E;opacity:.7}.door .hint{color:#3b2a14;word-break:break-all;margin-top:10px;font-size:12.5px}
+.door .pill-ink{background:#17130E;color:#FBF8EE}.door .copied{color:#17130E}
+.qr{width:clamp(150px,22vw,220px);aspect-ratio:1;background:#fff;border-radius:20px;padding:10px}.qr svg{width:100%;height:100%;display:block}
+.gp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.gp-sum span{font-size:14px;font-weight:600;background:var(--card);border:1.5px solid var(--hair);border-radius:999px;padding:6px 14px}
+.gp,.agenda{list-style:none;margin:0;padding:0}
+.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;counter-reset:g}
+.gp li{counter-increment:g;background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.gp li::before{content:counter(g);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);font-weight:800;margin-bottom:14px;color:#17130E}
+.gp h3{margin:6px 0}.gp p{color:var(--ink2);font-size:15.5px}
+.agenda{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:6px 0}
+.agenda li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:14px;padding:13px 22px}.agenda li+li{border-top:1.5px solid var(--hair)}
+.agenda time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--deep)}
+.ladder{list-style:none;counter-reset:l;margin:0;padding:6px 0;background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:18px;align-items:center;padding:16px 22px 16px 74px;position:relative}
+.ladder li+li{border-top:1.5px solid var(--hair)}
+.ladder li::before{content:counter(l);position:absolute;left:22px;top:17px;width:36px;height:36px;border-radius:50%;background:var(--peach);color:var(--deep);font-weight:800;display:grid;place-items:center}
+.ladder li.done::before{content:"✓";background:var(--orange);color:#17130E}
+.ladder b{font-size:18px;letter-spacing:-.02em}.ladder p{margin-top:4px;color:var(--ink2);font-size:15px}
+.ladder .lv{text-align:right}.ladder .lv b{display:block;font-family:var(--pro);font-weight:600;font-size:30px;letter-spacing:-.04em;line-height:1}.ladder .lv small{font-size:.5em;color:var(--ink2)}.ladder .lv span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.tag{display:inline-flex;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--peach);color:var(--deep);border-radius:999px;padding:5px 11px}
+.scroll{overflow-x:auto;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1.5px solid var(--hair);vertical-align:middle}tr:last-child td{border-bottom:0}
+th{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+td .hc{width:78px;min-height:42px;padding:8px 10px;text-align:center}td .stg{min-height:42px;font-size:14.5px;padding:8px 34px 8px 12px}
+.pri{color:var(--deep);font-weight:600}
+.card{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--sh)}.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:5px 0}.card .hint{margin-top:8px}
+blockquote{margin:12px 0 18px;padding:24px 28px;border-radius:24px;background:var(--orange);color:#17130E;font-family:var(--serif);font-size:clamp(1.3rem,1rem + 1vw,1.7rem);line-height:1.3}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:4px 0 4px 54px;min-height:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;color:#17130E}
+/* footer */
+footer{margin-top:clamp(56px,8vw,110px);background:var(--orange);color:#17130E;padding:clamp(28px,5vw,56px) 0 28px;overflow:hidden}
+.mark{display:flex;align-items:center;gap:clamp(10px,2vw,22px);font-family:var(--sans);font-weight:900;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.85;letter-spacing:-.045em;color:#FBF8EE;white-space:nowrap}
+.mark svg{width:.82em;height:.82em;flex:none}
+footer p{margin-top:22px;font-size:13.5px;max-width:80ch}footer a{color:#17130E}
+@media(max-width:600px){.top{flex-wrap:nowrap}nav a{padding:8px 10px;font-size:14px}.logo span{display:none}.stepper li{font-size:12px}.door{grid-template-columns:1fr}.qr{justify-self:start}
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 8px;border-bottom:1.5px solid var(--hair)}.stack td{border:0;padding:0}.stack td:nth-child(1){grid-column:1/-1;font-weight:600}.stack td:nth-child(3){display:none}
+ .ladder li{grid-template-columns:1fr;padding-left:66px}.ladder .lv{text-align:left}.role .job+.job{border-left:0}.agenda li{grid-template-columns:3.6em minmax(0,1fr)}}
+@media(max-width:430px){.logo b{display:none}.logo{padding:6px}}
+@media(prefers-reduced-motion:reduce){.pill{transition:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
 <header><div class="wrap top">
-  <div class="brand"><i aria-hidden="true"><b></b><b></b></i>Write to Parliament</div>
-  <nav aria-label="Sections">
-    <a href="#plan" data-v="plan">Plan your city</a>
-    <a href="#write" data-v="write">Write my letter</a>
-    <a href="#ask" data-v="ask">The ask</a>
-  </nav>
+ <a class="logo" href="#go" aria-label="PauseAI Write to Parliament home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF9416"/><rect x="12.5" y="11" width="5" height="18" rx="2.2" fill="#17130E"/><rect x="22.5" y="11" width="5" height="18" rx="2.2" fill="#17130E"/></svg><b>PAUSE<i>AI</i></b><span>Write to Parliament</span></a>
+ <nav aria-label="Sections"><a href="#go" data-v="go">Write</a><a href="#plan" data-v="plan">Organize</a><a href="#ask" data-v="ask">The ask</a></nav>
 </div></header>
-
 <main class="wrap">
-<div id="loading" class="hero"><p>Loading riding data…</p></div>
+<div id="loading" class="hero"><p>Loading…</p></div>
 
-<!-- PLAN -->
+<div id="v-go" hidden><div class="go">
+ <div class="hero"><h1>Write to your MP</h1><p>Find your MP, get your role, send a short note in your own words. It takes about ten minutes.</p></div>
+ <div id="go"></div>
+</div></div>
+
+<div id="v-me" hidden><div class="go" style="padding-top:28px"><div id="me-out"></div></div></div>
+
+<div id="v-write" hidden><div class="go">
+ <div class="hero"><a class="back" href="#go">← Back</a><h1>Every letter</h1><p>Meeting requests, thank-yous, follow-ups, letters to the editor and more, ready to edit.</p></div>
+ <div class="stepcard">
+  <div class="grid2" style="margin-top:0"><div><label for="w-city">City</label><select id="w-city"></select></div><div><label for="w-rid">Riding</label><select id="w-rid"></select></div></div>
+  <h3 class="q">What are you writing?</h3><div class="chips" id="w-kinds"></div>
+  <div id="w-tgtw" hidden style="margin-top:14px"><label for="w-tgt" id="w-tgtl">Send it to</label><select id="w-tgt"></select></div>
+  <div class="grid2"><div><label for="w-name">Your name</label><input id="w-name" autocomplete="name"></div><div><label for="w-hood">Neighbourhood</label><input id="w-hood"></div></div>
+  <div style="margin-top:14px"><label for="w-why">Why this matters to you</label><textarea id="w-why" placeholder="Two or three sentences in your own words."></textarea></div>
+  <div class="row"><span class="mini">Language</span><span class="chips" id="w-langs"><button class="chip" data-l="en">English</button><button class="chip" data-l="fr">Français</button></span></div>
+  <div class="draft"><p class="hint" id="w-to"></p><label for="w-subj" style="margin-top:10px">Subject</label><input id="w-subj"><label for="w-body" style="margin-top:12px">Message</label><textarea id="w-body" class="body"></textarea>
+  <div class="row"><button class="pill pill-soft" id="w-cs">Copy subject</button><button class="pill pill-ink" id="w-cb">Copy message</button><span class="copied" id="w-cm" aria-live="polite"></span></div></div>
+ </div>
+</div></div>
+
 <div id="v-plan" hidden>
-  <div class="hero">
-    <div class="kick">For organizers</div>
-    <h1>Turn your team into meetings <span>with every MP in your city.</span></h1>
-    <p>Pick your city, say how many people you have and when you'll meet to write. You get who writes to whom, in what format, on which day, plus every office and outlet worth contacting.</p>
-  </div>
-  <div class="inputs">
-    <div><label for="p-city">City</label><select id="p-city"></select><div class="hint">17 cities so far. Not yours? List your ridings from <a href="https://www.ourcommons.ca/members/en/constituencies" target="_blank" rel="noopener">ourcommons.ca</a> and ask PauseAI Ottawa to add them.</div></div>
-    <div><label for="p-team">People at the meetup</label><input id="p-team" type="number" min="1" max="200" value="40" inputmode="numeric"><div class="hint" id="team-note" aria-live="polite">The check-in list below grows or shrinks to match.</div></div>
-    <div><label for="p-date">Writing meetup date</label><input id="p-date" type="date"><div class="hint">Everyone writes together, then it all lands the next weekday at 8 am.</div></div>
-  </div>
-  <section class="blk"><h2>Your game plan</h2><div id="gameplan"></div></section>
-  <section class="blk">
-    <h2><span class="num">1</span>Everyone checks in</h2>
-    <p class="lead">One row per person. Type your name and postal code, tap <b>Find</b> to see your riding on ourcommons.ca, then pick it here. Do this together at the meetup, or have each person fill in their own row.</p>
-    <div class="roster" id="roster"></div>
-    <div class="row"><button class="ghost sm" id="add1">Add a row</button><button class="ghost sm" id="clr">Clear all</button><span class="hint">Saved in this browser. Send each person their own link (step 2) so they have their role on their phone.</span></div>
-  </section>
-  <section class="blk" id="finder">
-    <h2><span class="num">2</span>Find your role</h2>
-    <div class="inputs" style="margin:10px 0 16px"><div><label for="me-pick">I am…</label><select id="me-pick"></select></div></div>
-    <div id="me-here"></div>
-  </section>
-  <section class="blk"><h2><span class="num">3</span>The whole team's plan</h2><p class="lead">For the organizer: coverage, timeline, everyone's jobs and who else to contact.</p></section>
-  <div id="plan-out"></div>
+ <div class="hero"><span class="k">For organizers</span><h1 style="margin-top:10px">Run a letter-writing meetup</h1><p>Set your city, headcount and date. You get a code to show at the door, a game plan, a run of show and a tracker for the climb from letters to policy.</p></div>
+ <div class="inputs"><div><label for="p-city">City</label><select id="p-city"></select><p class="hint" style="margin-top:6px">Volunteers anywhere in Canada can still find their MP by postal code.</p></div><div><label for="p-team">People expected</label><input id="p-team" type="number" min="1" max="500" inputmode="numeric"></div><div><label for="p-date">Meetup date</label><input id="p-date" type="date"><p class="hint" style="margin-top:6px">Letters are scheduled for the next weekday at 8 am.</p></div></div>
+ <div id="plan-out"></div>
 </div>
 
-<!-- ME -->
-<div id="v-me" hidden><div id="me-out" style="padding-top:24px"></div></div>
-
-<!-- WRITE -->
-<div id="v-write" hidden>
-  <div class="hero">
-    <div class="kick">For volunteers</div>
-    <h1>Write your letter <span>in <em>five</em> minutes.</span></h1>
-    <p>Find your MP, pick what you're writing, add two sentences about why it matters to you. The draft below updates as you type. Change anything you like: letters in your own words carry the most weight.</p>
-  </div>
-  <div class="inputs">
-    <div><label for="w-city">City</label><select id="w-city"></select></div>
-    <div><label for="w-riding">Your riding</label><select id="w-riding"></select></div>
-    <div><label for="w-postal">Not sure? Postal code</label><input id="w-postal" placeholder="K1P 5H9" autocomplete="postal-code"><div class="hint"><a id="w-look" href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">Look up my MP on ourcommons.ca</a>, then pick the riding it shows.</div></div>
-  </div>
-  <div id="mpcard"></div>
-  <section class="blk">
-    <h3>What are you writing?</h3>
-    <div class="chips" id="kinds"></div>
-  </section>
-  <section class="blk" id="tgt-wrap" hidden><label for="w-tgt" id="w-tgt-l">Send it to</label><select id="w-tgt"></select></section>
-  <div class="grid2">
-    <div><label for="w-name">Your full name</label><input id="w-name" autocomplete="name"></div>
-    <div><label for="w-hood">Your neighbourhood</label><input id="w-hood" placeholder="e.g. Westboro"></div>
-    <div><label for="w-cap" id="w-cap-l">Your riding captain's name</label><input id="w-cap" placeholder="Who sends the group's request"></div>
-    <div><label for="w-send">Day it will be sent</label><input id="w-send" type="date"></div>
-  </div>
-  <div style="margin-top:14px"><label for="w-why">Why this matters to you, in two or three sentences</label><textarea id="w-why" style="min-height:90px" placeholder="Who you are and why you personally care. This is the part that makes your letter count."></textarea></div>
-  <div class="row"><span style="font-weight:600;font-size:14px">Language</span><div class="chips" id="langs"><label><input type="radio" name="lang" value="en" checked><span>English</span></label><label><input type="radio" name="lang" value="fr"><span>Français</span></label></div></div>
-  <div class="out" id="out">
-    <div class="to" id="o-to"></div>
-    <label for="o-subj">Subject</label><input id="o-subj">
-    <label for="o-body" style="margin-top:12px">Message</label><textarea id="o-body"></textarea>
-    <div class="row"><button id="c-subj" class="ghost sm">Copy subject</button><button id="c-body" class="sm">Copy message</button><span id="c-msg" class="copied" aria-live="polite"></span></div>
-  </div>
-  <section class="blk" style="margin-top:24px"><h3>Before you send</h3><ol class="steps" id="w-steps"></ol></section>
-</div>
-
-<!-- ASK -->
-<div id="v-ask" hidden>
-  <div class="hero">
-    <div class="kick">The ask</div>
-    <h1>One ask, <span>said the same way by everyone.</span></h1>
-    <p>Every message asks for two things: a 20-minute meeting, and Canada's support for an international agreement that stops the race to superintelligence.</p>
-  </div>
-  <section class="blk">
-    <h2>The question every letter ends with</h2>
-    <blockquote id="q-en"></blockquote>
-    <p class="lead">This matches the shared statement of the <a href="https://coalitionaitreaty.ca/" target="_blank" rel="noopener">Coalition for an AI Treaty</a> (Horizon Omega, Stop The AI Race and PauseAI Canada): a treaty that prohibits developing superintelligence until there is broad scientific consensus it can be done safely and controllably, and strong public buy-in, binding every country able to build it, with each able to verify the others.</p>
-  </section>
-  <section class="blk">
-    <h2>Why now</h2>
-    <ul>
-      <li>The Prime Minister is pitching a global <strong>Technology Stability Board</strong> for AI. It is still being designed, and he has said it should “at a minimum” monitor and share lessons on AI incidents: a reporting body, not a brake. <a href="https://www.yahoo.com/news/politics/articles/carney-pitches-china-global-ai-215812008.html" target="_blank" rel="noopener">Politico, Nov 18, 2026</a></li>
-      <li>MPs and senators from several parties already back an international prohibition on superintelligence. <a href="https://controlai.org/canada-statement/en" target="_blank" rel="noopener">ControlAI statement</a></li>
-      <li>Canada signed a 20-country UN statement in September 2026 saying frontier AI “poses serious risks to safety and security if not appropriately managed.” <a href="https://www.theglobeandmail.com/canada/article-canada-working-with-partners-on-ai-safety-minister-says/" target="_blank" rel="noopener">Globe and Mail</a></li>
-    </ul>
-  </section>
-  <section class="blk">
-    <h2>What to ask an MP for, smallest yes first</h2>
-    <ol class="steps">
-      <li>Meet us for 20 minutes, in the riding, on the Hill or by video. Staff are welcome in the MP's place.</li>
-      <li>Add your name to the cross-party statement (MPs email hello@controlai.com), or tell us what's holding you back.</li>
-      <li>Write to the Minister of AI on our behalf asking whether the Board will be able to halt unsafe models, and share the reply.</li>
-      <li>Raise it at caucus.</li>
-      <li>Sponsor a House of Commons e-petition.</li>
-    </ol>
-  </section>
-  <section class="blk">
-    <h2>Why the plan works this way</h2>
-    <div class="grid2">
-      <div class="card"><h3>The email is fuel, the meeting is the goal</h3>Every constituent email makes the riding's meeting request harder to ignore. Past about five in one riding, the next person does more by recruiting a constituent in an empty riding, especially the Prime Minister's or a minister's, or by writing to the media.</div>
-      <div class="card"><h3>Meetings beat mail</h3>In US congressional staff surveys, in-person constituent visits rank as the most influential contact. Letters are how you get the meeting.</div>
-      <div class="card"><h3>Content beats format</h3>Staff surveys find a personal email and a personal paper letter carry similar weight; identical form messages carry little. So email for speed, paper only as a hand-delivered packet.</div>
-      <div class="card"><h3>Constituents count most</h3>An MP's office counts the people who can vote for them. Everyone writes to their own MP first; volume goes there.</div>
-      <div class="card"><h3>Staff decide what reaches the MP</h3>In a 2026 Canadian study, 78% of MPs said they trust staff discretion over constituent contact. Be easy to schedule and kind on the phone.</div>
-    </div>
-    <p class="lead" style="margin-top:12px">Sources: Congressional Management Foundation surveys (reported by <a href="https://clickz.com/?p=52975" target="_blank" rel="noopener">ClickZ</a> and <a href="https://www.pressreader.com/usa/usa-today-us-edition/20170213/281625305053989" target="_blank" rel="noopener">USA Today</a>); <a href="https://www.cogitatiopress.com/politicsandgovernance/article/download/10646/4732" target="_blank" rel="noopener">Cloutier, Politics and Governance (2026)</a>. The US evidence is stronger than the Canadian; treat the details as judgment.</p>
-  </section>
-</div>
+<div id="v-ask" hidden><div class="go" style="max-width:820px">
+ <div class="hero"><span class="k">The ask</span><h1 style="margin-top:10px">One ask, said the same way by everyone</h1><p>Every letter asks for two things: a 20-minute meeting, and Canada's support for an international agreement that stops the race to superintelligence.</p></div>
+ <section class="blk"><h2>The question every letter ends with</h2><blockquote id="q-en"></blockquote><p class="hint">Matches the shared statement of the <a href="https://coalitionaitreaty.ca/" target="_blank" rel="noopener">Coalition for an AI Treaty</a> (Horizon Omega, Stop The AI Race and PauseAI Canada): a treaty binding every country able to build superintelligence, with each able to verify the others.</p></section>
+ <section class="blk"><h2>Why now</h2><ul class="lead" style="padding-left:20px;font-size:1.05rem"><li>The Prime Minister is pitching a global <b>Technology Stability Board</b> for AI. It is still being designed, and he has said it should “at a minimum” monitor AI incidents: a reporting body, not a brake. <a href="https://www.yahoo.com/news/politics/articles/carney-pitches-china-global-ai-215812008.html" target="_blank" rel="noopener">Politico, Nov 18, 2026</a></li><li>MPs and senators from several parties already back an international prohibition on superintelligence. <a href="https://controlai.org/canada-statement/en" target="_blank" rel="noopener">ControlAI statement</a></li><li>Canada signed a 20-country UN statement in September 2026 saying frontier AI “poses serious risks to safety and security if not appropriately managed.” <a href="https://www.theglobeandmail.com/canada/article-canada-working-with-partners-on-ai-safety-minister-says/" target="_blank" rel="noopener">Globe and Mail</a></li></ul></section>
+ <section class="blk"><h2>How the plan works</h2><ol class="steps"><li><b>The meeting is the goal; the email is fuel.</b> Every constituent email makes a riding's meeting request harder to ignore. In US congressional staff surveys, in-person constituent visits rank as the most influential contact.</li><li><b>Constituents first.</b> MPs count the people who can vote for them, so everyone writes to their own MP.</li><li><b>Three is the threshold.</b> A request with three or more constituents behind it carries weight, so small ridings recruit neighbours first.</li><li><b>Past five, spread out.</b> The sixth person from one riding does more by recruiting someone in an empty riding, especially the Prime Minister's or a minister's, or by writing to the media or a senator.</li><li><b>Climb.</b> Meeting, then a position on record, then action: a letter to the minister, a question in caucus or committee, an e-petition.</li></ol>
+ <p class="hint" style="margin-top:14px">Sources: Congressional Management Foundation surveys (reported by <a href="https://clickz.com/?p=52975" target="_blank" rel="noopener">ClickZ</a> and <a href="https://www.pressreader.com/usa/usa-today-us-edition/20170213/281625305053989" target="_blank" rel="noopener">USA Today</a>); <a href="https://www.cogitatiopress.com/politicsandgovernance/article/download/10646/4732" target="_blank" rel="noopener">Cloutier, Politics and Governance (2026)</a>. The thresholds of three and five are judgment, not a tested formula.</p></section>
+</div></div>
 </main>
-
-<footer><div class="wrap" id="foot">MP and senator data compiled Dec 1, 2026 from PauseAI Toronto's checked Toronto list (Nov 25), Wikipedia's 45th Parliament lists and the 2025 results. Seats change: always copy the email from the MP's official ourcommons.ca profile before sending. Built for PauseAI groups; share freely.</div></footer>
-
+<footer><div class="wrap"><div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FBF8EE"/><rect x="12.5" y="11" width="5" height="18" rx="2.2" fill="#FF9416"/><rect x="22.5" y="11" width="5" height="18" rx="2.2" fill="#FF9416"/></svg>PAUSE AI</div>
+<p>A free campaign kit for PauseAI groups in Canada. Postal codes are looked up with <a href="https://represent.opennorth.ca/" target="_blank" rel="noopener">Open North's Represent</a> in your browser; nothing is stored on a server. MP and senator data compiled Dec 1, 2026; seats change, so check your MP's official profile before sending. <a href="https://pauseai.ca/" target="_blank" rel="noopener">PauseAI Canada</a> · <a href="https://coalitionaitreaty.ca/" target="_blank" rel="noopener">Coalition for an AI Treaty</a></p></div></footer>
+<script>/* qrcode-generator 1.4.4, MIT licence, Kazuhiko Arase */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
 <script>
 {
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:{...d,...v}}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let D=null;
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const Q={en:"Will you support Canada proposing that any international AI body it helps create, including the Technology Stability Board, be mandated to prohibit the development of superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public buy-in?",
 fr:"Appuierez-vous une proposition du Canada voulant que tout organisme international sur l'IA qu'il contribue à créer, y compris le Conseil de stabilité technologique, ait pour mandat d'interdire le développement de la superintelligence tant qu'il n'y a pas de large consensus scientifique sur la possibilité de le faire de façon sûre et contrôlable, ainsi qu'un fort appui du public?"};
-const PROVN={ON:'Ontario',QC:'Quebec',BC:'British Columbia',AB:'Alberta',MB:'Manitoba',SK:'Saskatchewan',NS:'Nova Scotia',NB:'New Brunswick',NL:'Newfoundland and Labrador',PE:'Prince Edward Island'};
+const PROVN={ON:'Ontario',QC:'Quebec',BC:'British Columbia',AB:'Alberta',MB:'Manitoba',SK:'Saskatchewan',NS:'Nova Scotia',NB:'New Brunswick',NL:'Newfoundland and Labrador',PE:'Prince Edward Island',NT:'Northwest Territories',NU:'Nunavut',YT:'Yukon'};
+const PROVBY={A:'NL',B:'NS',C:'PE',E:'NB',G:'QC',H:'QC',J:'QC',K:'ON',L:'ON',M:'ON',N:'ON',P:'ON',R:'MB',S:'SK',T:'AB',V:'BC',X:'NT',Y:'YT'};
+const SHARE_BASE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://iamapod123.github.io/write-to-parliament/';
 
 /* dates */
 const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -290,260 +222,248 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const biz=(d,n)=>{let x=new Date(d);while(n>0){x=add(x,1);if(x.getDay()%6)n--}return x};
 const fmt=(d,lang)=>d.toLocaleDateString(lang==='fr'?'fr-CA':'en-CA',{weekday:'short',month:'short',day:'numeric'});
-const sendDay=m=>{const w=m.getDay();return w===5?add(m,3):w===6?add(m,2):w===0?add(m,1):add(m,1)};
-const BREAK_A=new Date(2026,11,19),BREAK_B=new Date(2027,0,3);
-const inBreak=d=>d>=BREAK_A&&d<=BREAK_B;
-function windows(send,lang){const out=[];let s=add(send,2);while(out.length<3){let st=s.getDay()%6?s:biz(s,1);let en=add(st,4-((st.getDay()+6)%7));if(en<st)en=st;if(!inBreak(st)&&!inBreak(en))out.push([st,en]);s=add(en,3)}
+const sendDay=m=>{const w=m.getDay();return w===5?add(m,3):w===6?add(m,2):add(m,1)};
+const BREAK_A=new Date(2026,11,19),BREAK_B=new Date(2027,0,3),inBreak=d=>d>=BREAK_A&&d<=BREAK_B;
+function windows(send,lang){const out=[];let s=add(send,2);let guard=0;while(out.length<3&&guard++<20){const st=s.getDay()%6?s:biz(s,1);let en=add(st,4-((st.getDay()+6)%7));if(en<st)en=st;if(!inBreak(st)&&!inBreak(en))out.push([st,en]);s=add(en,3)}
   return out.map(([a,b])=>a.getTime()===b.getTime()?fmt(a,lang):`${fmt(a,lang)} – ${fmt(b,lang)}`)}
 function timeline(meet){const send=sendDay(meet),c1=biz(send,1),c2=biz(send,4);return{send,c1,pk:[c1,biz(c1,2)],c2,m:[add(send,7),add(send,24)],fu:add(send,28)}}
 function houseNote(send){const last=new Date(2026,11,11);
   if(send<=last&&send>=add(last,-4))return'Your letters land in the last sitting week of 2026 (the House rises Dec 11). Expect riding meetings during the break rather than Hill meetings.';
-  if(inBreak(send))return'Offices are thinly staffed between Dec 19 and Jan 4. Consider writing now but scheduling the emails for Mon Jan 4.';
+  if(inBreak(send))return'Offices are thinly staffed Dec 19 to Jan 3. Write now, but schedule the emails for Mon Jan 4.';
   if(send>last&&send<new Date(2027,0,26))return'The House is not sitting, so MPs are home in their ridings: the best time for riding meetings.';
   return'Check the <a href="https://www.ourcommons.ca/en/sitting-calendar" target="_blank" rel="noopener">House sitting calendar</a>: sitting weeks suit Hill meetings, constituency weeks suit riding meetings.'}
 
 /* data helpers */
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
 const city=k=>D.cities[k];
-const profile=r=>r.u||('https://www.ourcommons.ca/members/en/search?searchText='+encodeURIComponent(r.mp||r.r));
+let RIDX=new Map();
+const profile=(mp,r,u)=>u||('https://www.ourcommons.ca/members/en/search?searchText='+encodeURIComponent(mp||r||''));
 const sens=prov=>D.senators.filter(s=>s.prov===prov);
-const alliesFor=prov=>{const a=D.allies.filter(x=>x.prov===prov),b=D.allies.filter(x=>x.prov!==prov);return a.concat(b)};
-const mediaFor=k=>(D.media[k]||[]).concat(D.media.national);
-
-/* PLAN */
-function roles(n){const r=[];const push=(k,c)=>{for(let i=0;i<c&&r.length<n;i++)r.push(k)};
-  push('lead',1);if(n>=4)push('oped',1);push('lte',Math.max(1,Math.ceil(n*.2)));if(n>=5)push('senator',Math.ceil(n*.08));if(n>=5)push('ally',Math.ceil(n*.08));if(n>=6)push('committee',Math.ceil(n*.08));if(n>=10)push('pitch',1);if(n>=8)push('tracker',1);if(n>=6)push('buddy',Math.ceil(n/20));while(r.length<n)r.push('recruit');return r}
-const ROLE={lead:'Campaign lead',oped:'Write an op-ed',lte:'Write a letter to the editor',senator:'Write to a senator',ally:'Thank a supporter and ask for advice',committee:'Write to a committee member',pitch:'Pitch reporters',tracker:'Keep the tracker',buddy:'Buddy reader',recruit:'Bring a friend to the next meetup',recruitPri:'Find a constituent in a priority riding',recruitEmpty:'Find a constituent in an empty riding',recruitHere:'Bring neighbours into your riding\'s request'};
-const ROLEHOW={lead:'Send the group letter to the PM and Ministers Solomon and Anand, signed by the whole team and copied to your city\'s MPs. Then keep in touch with PauseAI Canada and the Coalition for an AI Treaty.',oped:'Up to 700 words for The Hill Times, or your city paper. Angle: the PM\'s AI board needs a brake, not just a dashboard.',lte:'About 150 words replying to a recent article, naming your MP. Check the paper\'s submission page for limits.',senator:'One researched letter. Ask them to raise it in the Senate or back a committee study.',ally:'They already back an international prohibition. Thank them and ask which of your MPs are persuadable.',committee:'Cite the member\'s own committee work on AI and ask them to raise loss-of-control risk.',pitch:'Send a four-line pitch to two or three reporters covering AI policy once there\'s news: a meeting held or an MP on record.',tracker:'Keep one shared sheet: who sent, who called, which offices replied, meetings booked.',buddy:'Read every draft before it goes: constituent line, the meeting line, one question, no copied sentences.',recruit:'Growth compounds: every new person is a new voice in their own riding. Invite one friend to the next meetup.',recruitPri:'Ask your network for one person who lives there and will send three sentences of their own and join the meeting. One constituent here is worth more than ten in a riding that is already covered.',recruitEmpty:'No one on the team lives there yet. One constituent turns a silent office into a meeting request.',recruitHere:'A request carries more weight with three or more constituents behind it. Ask friends, neighbours or family in your riding to send three sentences of their own and come to the meeting.'};
-const WRITEKIND={lead:'leaders',oped:'lte',lte:'lte',senator:'senator',ally:'ally'};
-function planState(){const s=store.get('pai-plan',{city:'ottawa',team:40,date:'',roster:[],stage:{}});s.roster=s.roster||[];s.stage=s.stage||{};return s}
-const STAGES=['Not contacted','Request sent','Meeting booked','Met','On record','Acting'];
-function savePlan(s){store.set('pai-plan',s)}
-function model(){
-  const s=planState(),c=city(s.city),n=Math.max(1,+s.team||1),meet=pd(s.date)||add(new Date(),4),t=timeline(meet);
-  const rs=c.ridings,R=s.roster.filter(x=>x&&x.name&&x.name.trim()).map(x=>({...x,name:x.name.trim()}));
-  const by={};R.forEach(m=>{if(m.riding)(by[m.riding]=by[m.riding]||[]).push(m)});
-  const capOf={};rs.forEach(r=>{if(by[r.r])capOf[r.r]=by[r.r][0].name});
-  const people=R.concat([...Array(Math.max(0,n-R.length))].map((_,i)=>({name:'Volunteer '+(R.length+i+1),riding:'',anon:true})));
-  const caps=new Set(Object.values(capOf)),cnt=r=>(by[r]||[]).length,inCity=r=>rs.some(x=>x.r===r);
-  const asg=new Map(),pre=new Map();let rl;
-  if(!R.length){const order=people;rl=roles(people.length);order.forEach((p,i)=>asg.set(p,rl[i]))}
-  else{
-    const out=['lead'],empty=rs.filter(r=>!cnt(r.r));
-    empty.filter(r=>r.pri).forEach(r=>out.push(['recruitPri',`${r.r}: ${r.pri}`]));
-    for(let i=0;i<Math.max(1,Math.ceil(n*.15));i++)out.push('lte');
-    if(n>=8)out.push('oped');
-    empty.filter(r=>!r.pri).slice(0,Math.max(1,Math.ceil(n*.2))).forEach(r=>out.push(['recruitEmpty',`${r.r}${r.mp?' (MP '+r.mp+')':''}`]));
-    if(n>=10){out.push('senator');out.push('ally')}if(n>=12)out.push('committee');if(n>=8)out.push('tracker');if(n>=15)out.push('pitch');
-    const pos=p=>(by[p.riding]||[]).indexOf(p);
-    const weak=people.filter(p=>!p.anon&&inCity(p.riding)&&cnt(p.riding)<3);
-    const pool=[...people.filter(p=>!p.anon&&inCity(p.riding)&&cnt(p.riding)>=3&&pos(p)>=5).sort((a,b)=>pos(b)-pos(a)),
-      ...people.filter(p=>!p.anon&&inCity(p.riding)&&cnt(p.riding)>=3&&pos(p)>0&&pos(p)<5),
-      ...people.filter(p=>!p.anon&&!inCity(p.riding)),
-      ...people.filter(p=>!p.anon&&inCity(p.riding)&&cnt(p.riding)>=3&&pos(p)===0),
-      ...people.filter(p=>p.anon)];
-    if(!pool.length&&weak.length)pool.push(weak.shift());
-    weak.forEach(p=>{asg.set(p,'recruitHere');pre.set(p,`${p.riding}: ${Math.max(0,3-cnt(p.riding))} more to reach 3`)});
-    pool.forEach((p,i)=>{const o=out[i];if(o===undefined){asg.set(p,'recruit');return}if(Array.isArray(o)){asg.set(p,o[0]);pre.set(p,o[1])}else asg.set(p,o)});
-    rl=people.map(p=>asg.get(p));}
-  const med=mediaFor(s.city).filter(m=>m.name!=='The Hill Times'&&/etter|p-ed|pinion|Débats|Idées/i.test(m.kind)),sen=sens(c.prov).filter(x=>!D.allies.some(a=>a.name===x.name)),al=alliesFor(c.prov);
-  let li=0,si=0,ai=0,ci=0;
-  const tgt=p=>{if(pre.has(p))return pre.get(p);const k=asg.get(p);if(k==='lte'){const m=med[li++%med.length];return m?m.name:''}
-    if(k==='senator'){const x=sen[si++%Math.max(1,sen.length)];return x?`Senator ${x.name} (${x.group})`:'A senator from your province'}
-    if(k==='ally'){const x=al[ai++%al.length];return x.role==='Senator'?'Senator '+x.name:x.name+', MP'}
-    if(k==='committee')return ci++%2?'A member of the House Industry committee (INDU)':'A member of the House Ethics committee (ETHI)';
-    if(k==='oped')return'The Hill Times, or your city paper';if(k==='lead')return'PM Carney, Minister Solomon, Minister Anand';if(k==='pitch')return'Reporters covering AI policy';return''};
-  const tmap=new Map(people.map(p=>[p,tgt(p)]));
-  return{s,c,n,meet,t,rs,R,by,capOf,people,caps,asg,tmap,rl,cnt}}
-/* personal links: payload -> base32 in the hash */
+const alliesFor=prov=>D.allies.filter(x=>x.prov===prov).concat(D.allies.filter(x=>x.prov!==prov));
+const mediaFor=k=>((k&&D.media[k])||[]).concat(D.media.national);
+const lteOutlets=k=>mediaFor(k).filter(m=>m.name!=='The Hill Times'&&/etter|p-ed|pinion|Débats|Idées/i.test(m.kind));
 const B32='0123456789abcdefghijklmnopqrstuv';
-function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let bits=0,v=0,out='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];return out}
-function dec(str){let bits=0,v=0;const out=[];for(const ch of str){const i=B32.indexOf(ch);if(i<0)throw 0;v=(v<<5)|i;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}return JSON.parse(new TextDecoder().decode(new Uint8Array(out)))}
-const SHARE_BASE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://iamapod123.github.io/write-to-parliament/';
-function payload(M,p){const cap=M.caps.has(p.name);return{c:M.s.city,r:p.riding||'',n:p.name,k:M.asg.get(p),cap:cap?1:0,cn:M.capOf[p.riding]||'',t:M.tmap.get(p)||'',m:cap?(M.by[p.riding]||[]).map(x=>x.name).slice(0,12):[],d:iso(M.meet)}}
-const linkFor=P=>SHARE_BASE+'#p-'+enc(P);
-function roleCard(P,opts={}){
-  const c=city(P.c),r=c.ridings.find(x=>x.r===P.r),t=timeline(pd(P.d)),mp=r&&r.mp,first=P.n.split(' ')[0];
-  let j1;
-  if(!P.r||P.r==='Outside these ridings')j1=`<div class="job"><div class="k">Job 1 · first</div><h3>${P.r?'Email your own MP':'Find your riding'}</h3><p>${P.r?'You live outside these ridings: write to your own MP the same way, using “Write my letter”.':'Type your postal code in the check-in list, tap Find, and pick your riding. Your role then updates.'}</p></div>`;
-  else if(P.cap)j1=`<div class="job"><div class="k">Job 1 · you're the captain for ${esc(P.r)}</div><h3>Get a meeting with ${esc(mp||'your MP')}</h3><ol>
-    <li><b>${fmt(pd(P.d))}, at the meetup:</b> write one meeting request listing everyone from your riding${P.m&&P.m.length>1?` (${esc(P.m.join(', '))})`:''}. Schedule it for <b>${fmt(t.send)}, 8 am</b>.</li>
-    <li><b>${fmt(t.c1)}:</b> phone the constituency office and get the scheduler's name.</li>
-    <li><b>${fmt(t.pk[0])} – ${fmt(t.pk[1])}:</b> drop off a packet: the request, everyone's signed letters, a one-page brief.</li>
-    <li><b>${fmt(t.c2)}:</b> call again, and email the scheduler by name.</li>
-    <li><b>${fmt(t.m[0])} – ${fmt(t.m[1])}:</b> the meeting. Bring two neighbours; take any yes, staff included.</li></ol></div>`;
-  else j1=`<div class="job"><div class="k">Job 1 · everyone</div><h3>Email ${esc(mp||'your MP')}</h3><ol>
-    <li><b>${fmt(pd(P.d))}, at the meetup:</b> write a short personal email saying why this matters to you, and sign a paper copy.</li>
-    <li>Schedule it for <b>${fmt(t.send)}, 8 am</b>, to your MP's two addresses.</li>
-    <li>Give the signed copy to your captain${P.cn?`, <b>${esc(P.cn)}</b>`:''}, for the packet.</li>
-    <li>If a meeting is booked, come if you can.</li></ol></div>`;
-  const j2=P.k?`<div class="job"><div class="k">Job 2</div><h3>${esc(ROLE[P.k])}</h3>${P.t?`<p><b>${esc(P.t)}</b></p>`:''}<p>${esc(ROLEHOW[P.k]||'')}</p><p class="hint">Aim to send by ${fmt(add(t.send,7))}.</p></div>`:'';
-  const tw1=P.r&&P.r!=='Outside these ridings';
-  return`<div class="role"><div class="hd"><h2>${esc(first)}, here's your part</h2><p>${esc(c.name)}${P.r?' · '+esc(P.r):''}${mp?' · MP '+esc(mp):''}</p></div>
-   <div class="jobs">${j1}${j2}</div>
-   <div class="ft">${tw1?`<button data-w="1">Write ${P.cap?'the meeting request':'my email'} now</button>`:`<button data-w="1">Open the letter writer</button>`}${WRITEKIND[P.k]?`<button class="ghost" data-w="2">Write job 2</button>`:''}${opts.link?`<button class="ghost" data-l="1">Copy my personal link</button>`:''}<span class="copied" aria-live="polite"></span></div></div>`}
-function wireCard(el,P){
-  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=ws(),two=b.dataset.w==='2';
-    let tg='';if(two&&P.k==='senator'){const m=/^Senator (.+?) \(/.exec(P.t);tg=m?m[1]:''}if(two&&P.k==='ally')tg=P.t;
-    Object.assign(w,{city:P.c,riding:P.r==='Outside these ridings'?'':P.r,name:P.n.startsWith('Volunteer ')?w.name:P.n,cap:P.cn||'',send:iso(timeline(pd(P.d)).send),kind:two?WRITEKIND[P.k]:(P.cap?'request':'personal'),tgt:tg,mates:P.m||[]});saveW(w);syncWrite();location.hash='write'});
-  const l=el.querySelector('[data-l]');if(l)l.onclick=()=>navigator.clipboard.writeText(linkFor(P)).then(()=>{el.querySelector('.copied').textContent='Link copied'},()=>{el.querySelector('.copied').textContent=linkFor(P)})}
-function renderFinder(M){const sel=$('#me-pick'),named=M.R;const cur=sel.value;
-  sel.innerHTML='<option value="">Choose your name…</option>'+named.map((p,i)=>`<option value="${i}">${esc(p.name)}${p.riding?' · '+esc(p.riding):''}</option>`).join('');
-  if(cur&&+cur<named.length)sel.value=cur;
-  const p=named[+sel.value];
-  if(!named.length){$('#me-here').innerHTML='<p class="hint">Once people check in above, choose a name to see that person\'s role.</p>';return}
-  if(sel.value===''){$('#me-here').innerHTML='';return}
-  const P=payload(M,M.people.find(x=>x.name===p.name&&x.riding===p.riding)||p);$('#me-here').innerHTML=roleCard(P,{link:1});wireCard($('#me-here'),P)}
-function renderGame(M){const{c,n,meet,t,rs,R,cnt}=M;const empty=rs.filter(r=>!cnt(r.r)),pe=empty.filter(r=>r.pri),cov=rs.length-empty.length;
-  $('#gameplan').innerHTML=`<div class="gp-sum"><span>${n} ${n===1?'person':'people'}</span><span>${rs.length} ${rs.length===1?'riding':'ridings'}</span><span>Meetup ${fmt(meet)}</span>${R.length?`<span>${cov} of ${rs.length} ridings covered</span>`:''}</div>
-  <ol class="gp"><li><div class="k">At the meetup · ${fmt(meet)}</div><h3>Write, then schedule</h3><p>Check in below and find your role. Everyone writes a short email to their own MP; each riding's captain writes one meeting request. Schedule all of it for <b>${fmt(t.send)}, 8 am</b>.</p></li>
-  <li><div class="k">Next 10 days</div><h3>Push for the meeting</h3><p>Captains call on <b>${fmt(t.c1)}</b> and <b>${fmt(t.c2)}</b> and drop off the packet. Everyone finishes their job 2 by <b>${fmt(add(t.send,7))}</b>.</p></li>
-  <li><div class="k">Next 6 weeks</div><h3>Climb to policy</h3><p>Meet, get each MP on record, then get them acting. Set each riding's stage below and watch the path to policy fill in.</p></li></ol>
-  ${pe.length?`<div class="note"><b>Top priority:</b> no one has checked in from ${pe.map(r=>`<b>${esc(r.r)}</b> (${esc(r.pri.replace(/^The /,'the '))})`).join(', ')}. Ask the room: who do you know there?</div>`:''}
-  ${!R.length?'<div class="note">Check people in below to turn this into named roles.</div>':''}`}
-function renderPlan(){const M=model(),{c,n,meet,t,rs,R,by,capOf,people,caps,asg,tmap,rl}=M;
-  renderFinder(M);renderGame(M);
-  const covered=R.length?rs.filter(r=>by[r.r]&&by[r.r].length).length:Math.min(rs.length,Math.floor(n/3));
-  const cnt=k=>rl.filter(x=>x===k).length;
-  const stg=r=>+M.s.stage[r.r]||0,atLeast=k=>rs.filter(r=>stg(r)>=k).length,N=rs.length,goal=f=>Math.max(1,Math.round(N*f));
-  const L=[['Be heard','Every riding gets a joint meeting request backed by 5+ constituent emails, plus letters to the editor naming your MPs.',atLeast(1),N,'Request sent'],
-   ['Get in the room','Meetings with MPs or their staff. Captains call twice, drop off a packet, and take any yes.',atLeast(3),goal(2/3),'Met'],
-   ['Get them on record','A written position, or their name on the cross-party statement. Ask in the meeting; follow up within 48 hours.',atLeast(4),Math.max(1,goal(.25)),'On record'],
-   ['Get them acting','The MP writes to the Minister of AI, raises it in caucus, asks in committee or Question Period, or sponsors your e-petition.',atLeast(5),1,'Acting'],
-   ['Change policy','Canada proposes that the Technology Stability Board can stop the race to superintelligence. That takes many cities climbing this ladder: share this kit with other chapters.',null,null,'']];
-  let h=`<section class="blk"><h2>The path to policy</h2><p class="lead">Each step makes the next one possible. Most groups stop at step 1; the influence comes from climbing. Targets are for the next six weeks.</p><ol class="ladder">${L.map(([t,d,v,g,stage],i)=>`<li class="${v!=null&&v>=g?'done':''}"><div><b>${t}</b><p>${d}</p></div><div class="lv">${v==null?'<span class="tag">The goal</span>':`<b>${v}<small> / ${g}</small></b><span>${g===1?'riding':'ridings'} at “${stage}”</span>`}</div></li>`).join('')}</ol>
-   <div class="grid2" style="margin-top:16px"><div class="card"><h3>After every meeting</h3><ol style="margin:8px 0 0;padding-left:20px;color:var(--ink2)"><li>Debrief within the hour: what they said, what they agreed to.</li><li>Thank-you within 48 hours that restates it and asks for the next step (“Write my letter” → Thank-you after a meeting).</li><li>Set the riding's stage below.</li><li>Follow up in two weeks if nothing moved.</li></ol></div>
-   <div class="card"><h3>Spread the message every week</h3><ol style="margin:8px 0 0;padding-left:20px;color:var(--ink2)"><li>One letter to the editor naming a local MP.</li><li>Every person recruits two neighbours.</li><li>Send each published piece to the MP's office the same day.</li><li>Pitch reporters when you have news: a meeting held, an MP on record.</li></ol></div></div></section>`;
-  h+=`<div class="stats">
-   <div class="stat"><b>${covered}<small style="font-size:.5em;font-weight:700"> / ${rs.length}</small></b><span>${R.length?'ridings with at least one checked-in person':'ridings you could cover with 3+ people each'}</span></div>
-   <div class="stat"><b>${covered}</b><span>joint meeting requests</span></div>
-   <div class="stat"><b>${people.length}</b><span>personal emails to their own MP</span></div>
-   <div class="stat"><b>${cnt('lte')+cnt('oped')}</b><span>pieces for the media</span></div>
-   <div class="stat"><b>${cnt('senator')+cnt('ally')+cnt('committee')+(cnt('lead')?1:0)}</b><span>targeted letters beyond your MPs</span></div></div>`;
-  h+=`<section class="blk"><h2>Timeline</h2><ul class="tl">
-   <li><time>${fmt(meet)}</time><span><b>Writing meetup.</b> Check in, captains draft their riding's meeting request, everyone writes a personal email and signs a paper copy, the team signs the group letter. Schedule every email for 8 am on ${fmt(t.send)}.</span></li>
-   <li><time>${fmt(t.send)}, 8 am</time><span>Everything lands at once. First letters to the editor go out.</span></li>
-   <li><time>${fmt(t.c1)}</time><span>Captains phone their MP's constituency office and get the scheduler's name.</span></li>
-   <li><time>${fmt(t.pk[0])} – ${fmt(t.pk[1])}</time><span>Captains hand-deliver a packet: the request, the signed letters, a one-page brief.</span></li>
-   <li><time>${fmt(t.c2)}</time><span>Second call, plus a three-line email to the scheduler by name.</span></li>
-   <li><time>${fmt(t.m[0])} – ${fmt(t.m[1])}</time><span>Meetings. Two or three constituents each; get one commitment; thank-you within 48 hours.</span></li>
-   <li><time>${fmt(t.fu)}</time><span>Second wave: reply to every response, quote it, repeat the question. Ask a friendly MP to sponsor an e-petition.</span></li></ul>
-   <div class="note">${houseNote(t.send)}</div></section>`;
-  h+=`<section class="blk"><h2>Everyone's jobs</h2><p class="lead">Everyone emails their own MP; captains also run their riding's meeting request. Job 2 is spread across the team so no office gets flooded.</p>
-   <div class="row" style="margin:0 0 12px"><button class="sm" id="alllinks">Copy everyone's personal links</button><span id="al-msg" class="copied" aria-live="polite"></span></div>
-   <div class="people">${people.map((p,i)=>{const cap=caps.has(p.name),k=asg.get(p);return`<div class="pc"><b>${esc(p.name)}</b><span class="r">${p.riding?esc(p.riding):p.anon?'Not checked in yet':'Riding not picked'}</span><span class="j">${cap?'<span class="tag hot">Captain</span> ':''}${esc(ROLE[k])}${tmap.get(p)?': '+esc(tmap.get(p)):''}</span>${p.anon?'':`<button class="ghost sm" data-pl="${i}">Copy their link</button>`}</div>`}).join('')}</div></section>`;
-  h+=`<section class="blk"><h2>Ridings and MPs in ${esc(c.name)}</h2><p class="lead">One joint meeting request per riding, backed by personal emails from everyone who lives there. The first person checked in for a riding is its captain. Update each riding's stage as you go: it drives the scoreboard above.</p>
-   <div class="scroll"><table class="stack"><thead><tr><th>Riding</th><th>MP</th><th>Party</th><th>Checked in</th><th>Captain</th><th>Team</th><th>Stage</th></tr></thead><tbody>${rs.map(r=>{const k=(by[r.r]||[]).length;
-   const st=!r.mp?'<span class="tag warn">Check seat</span>':k>=3?'<span class="tag ok">Request ready</span>':k>0?'<span class="tag">Recruit '+(3-k)+' more</span>':'<span class="tag warn">No one yet</span>';
-   return`<tr><td>${esc(r.r)}${r.n?`<div class="hint">${esc(r.n)}</div>`:''}</td><td>${r.mp?`<a href="${esc(profile(r))}" target="_blank" rel="noopener">${esc(r.mp)}</a>`:'—'}</td><td>${esc(r.p||'')}</td><td class="n">${k}</td><td>${esc(capOf[r.r]||'')}</td><td>${st}</td><td><select class="stg" aria-label="Stage for ${esc(r.r)}" data-stg="${esc(r.r)}" style="min-height:38px;font-size:14px;padding:6px 32px 6px 10px">${STAGES.map((x,i)=>`<option value="${i}" ${(+M.s.stage[r.r]||0)===i?'selected':''}>${x}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div></section>`;
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let bits=0,v=0,out='';for(const x of b){v=((v<<8)|x)&0xffff;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];return out}
+function dec(str){let bits=0,v=0;const out=[];for(const ch of str){const i=B32.indexOf(ch);if(i<0)throw 0;v=((v<<5)|i)&0xffff;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}return JSON.parse(new TextDecoder().decode(new Uint8Array(out)))}
+const copy=(text,el,ok)=>navigator.clipboard.writeText(text).then(()=>{if(el)el.textContent=ok||'Copied'},()=>{if(el)el.textContent='Copy blocked: select the text and copy it'});
+
+/* roles */
+const ROLE={lead:'Campaign lead',oped:'Write an op-ed',lte:'Write a letter to the editor',senator:'Write to a senator',ally:'Thank a supporter and ask for advice',recruit:'Bring a friend to the next meetup',recruitPri:'Find a constituent in a priority riding',recruitEmpty:'Find a constituent in an empty riding',recruitHere:'Bring neighbours into your riding\'s request',meeting:'Lead the meeting'};
+const ROLEHOW={oped:'Up to 700 words for The Hill Times or your city paper. Angle: the Prime Minister\'s AI board needs a brake, not just a dashboard.',lte:'About 150 words replying to a recent article, naming your MP. Check the paper\'s submission page for word limits.',senator:'One researched letter. Ask them to raise it in the Senate or back a committee study.',ally:'They already back an international prohibition. Thank them and ask which MPs near you are persuadable.',recruit:'Every new person is a new voice in their own riding. Invite one friend to the next meetup.',recruitPri:'Ask your network for one person who lives there and will send three sentences of their own and come to the meeting. One constituent there is worth more than ten in a riding that is already covered.',recruitEmpty:'Ask the organizer which ridings have no one here tonight, then ask your network for one person who lives in one of them.',recruitHere:'A request carries more weight with three or more constituents behind it. Send the message below to friends, neighbours or family who live in your riding.',meeting:'You\'ll book it, so you\'ll lead it. Bring two neighbours and the one-page brief, ask for one specific commitment, and send a thank-you within 48 hours.'};
+const WRITEKIND={oped:'lte',lte:'lte',senator:'senator',ally:'ally'};
+function job2(G){const T=+G.T||1,s=+G.s||2,cap=isCap(G),c=G.c;
+  if(G.here!=='meetup')return{k:'recruitHere',t:`${G.r||'your riding'}: two neighbours who will write too`};
+  if(T<3)return{k:'recruitHere',t:`${G.r}: ${3-T} more to reach 3`};
+  if(cap)return{k:'meeting',t:G.mp?`With ${G.mp}`:''};
+  if(s<=5){const o=lteOutlets(c);const m=o[(s-2)%o.length];return{k:'lte',t:m?m.name:'Your city paper'}}
+  const pri=c?city(c).ridings.filter(r=>r.pri&&r.r!==G.r):[];const S=sens(G.prov||'ON').filter(x=>!D.allies.some(a=>a.name===x.name)),A=alliesFor(G.prov||'ON');
+  const opts=[...pri.map(r=>({k:'recruitPri',t:`${r.r}: ${r.pri}`})),{k:'senator',t:S.length?`Senator ${S[s%S.length].name} (${S[s%S.length].group})`:'A senator from your province'},{k:'ally',t:(a=>a.role==='Senator'?'Senator '+a.name:a.name+', MP')(A[s%A.length])},{k:'oped',t:'The Hill Times, or your city paper'},{k:'recruitEmpty',t:'A riding with no one here tonight'}];
+  return opts[(s-6)%opts.length]}
+const isCap=G=>G.here==='meetup'&&((+G.T||1)===1||G.capMode==='me');
+
+/* letters */
+function tpl(s){const fr=s.lang==='fr';
+  const name=s.name||(fr?'[Votre nom]':'[Your name]'),hood=s.hood||(fr?'[votre quartier]':'[your neighbourhood]'),mp=s.mp||(fr?'[nom du député]':'[MP name]'),rid=s.r||(fr?'[circonscription]':'[riding]');
+  const send=pd(s.send)||sendDay(pd(s.d)||new Date()),call=biz(send,1),win=windows(send,s.lang);
+  const why=(s.why||'').trim()||(fr?'[Deux ou trois phrases : qui vous êtes et pourquoi cela vous touche personnellement.]':'[Two or three sentences: who you are and why this matters to you personally.]');
+  const cap=s.capName||(fr?'[capitaine]':'[captain]'),sig=fr?`${name}\n[Adresse complète, téléphone]`:`${name}\n[Street address, postal code, phone]`,q=Q[s.lang||'en'];
+  const team=[s.name,...String(s.mates||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean)].filter(Boolean),N=Math.max(team.length,+s.T||1);
+  const T={
+   personal:fr?{s:`Électeur de ${rid} : demande de rencontre sur la sécurité de l'IA`,b:`Bonjour ${mp},\n\nJ'habite ${hood} et je suis l'un de vos électeurs.${s.capName?` Je fais partie du groupe qui souhaite vous rencontrer au sujet de l'IA avancée; ${cap} vous a transmis notre demande aujourd'hui.`:''}\n\n${why}\n\nLe premier ministre propose un Conseil de stabilité technologique pour l'IA. Pendant qu'il prend forme, j'aimerais que le Canada s'assure qu'il puisse réellement arrêter un développement dangereux, et pas seulement le surveiller.\n\nMa question : ${q}\n\nJ'espère que vous pourrez nous rencontrer et j'apprécierais une réponse indiquant votre position.\n\nCordialement,\n${sig}`}
+     :{s:`Constituent in ${rid}: meeting request on AI safety`,b:`Dear ${mp},\n\nI live in ${hood} and I'm one of your constituents.${s.capName?` I'm among the group asking to meet you about advanced AI; ${cap} sent our request today.`:''}\n\n${why}\n\nThe Prime Minister has proposed a Technology Stability Board for AI. As it takes shape, I'd like Canada to make sure it can actually stop dangerous development, not only monitor it.\n\nMy question: ${q}\n\nI hope you'll be able to meet ${s.capName?'us':'me'}, and I'd be grateful for a reply with your position.\n\nSincerely,\n${sig}`},
+   request:fr?{s:`Demande de rencontre : ${N} électeur${N>1?'s':''} de ${rid}, sécurité de l'IA, 20 minutes`,b:`Bonjour ${mp},\n\n${N>1?`Nous sommes ${N} de vos électeurs de ${rid}`:`Je suis l'un de vos électeurs de ${rid}`} et ${N>1?'nous aimerions':"j'aimerais"} vous rencontrer 20 minutes au sujet de la position du Canada sur l'IA avancée.\n\n${why}\n\nLe premier ministre propose un Conseil de stabilité technologique. ${N>1?'Nous aimerions':"J'aimerais"} connaître votre position sur ce qu'il devrait pouvoir faire : ${q}\n\n${N>1?'Nous sommes disponibles':'Je suis disponible'} ${win.slice(0,-1).join(' ; ')} ; ou ${win[win.length-1]}. Une rencontre virtuelle convient aussi, ou avec votre personnel.\n\nJe téléphonerai à votre bureau de circonscription le ${fmt(call,'fr')} pour fixer un moment.\n\nCordialement,\n${sig}${N>1?`\n\nÉlecteurs qui demandent la rencontre :\n${team.map(x=>'- '+x).join('\n')}`:''}`}
+     :{s:`Meeting request: ${N} constituent${N>1?'s':''} in ${rid}, AI safety, 20 minutes`,b:`Dear ${mp},\n\n${N>1?`We are ${N} of your constituents in ${rid}, listed below, and we`:`I'm one of your constituents in ${rid}, and I`} would like 20 minutes with you about Canada's position on advanced AI.\n\n${why}\n\nThe Prime Minister is proposing a Technology Stability Board. ${N>1?"We'd":"I'd"} like to hear where you stand on what it should be able to do: ${q}\n\n${N>1?'We':'I'} can meet ${win.slice(0,-1).join('; ')}; or ${win[win.length-1]}. Video works too, and ${N>1?"we'd":"I'd"} gladly meet your staff if you're unavailable.\n\nI'll phone your constituency office on ${fmt(call)} to find a time.\n\nSincerely,\n${sig}${N>1?`\n\nConstituents asking to meet:\n${team.map(x=>'- '+x).join('\n')}`:''}`},
+   lte:fr?{s:'Lettre : le Canada doit pouvoir freiner la course à la superintelligence',b:`Objet : votre article [titre, date]\n\nLe premier ministre propose un Conseil de stabilité technologique pour l'IA. Bonne idée, mais un organisme qui se contente de surveiller ne suffira pas.\n\n${why}\n\nJ'ai écrit à mon député, ${mp}, pour lui demander d'appuyer un traité international interdisant le développement de la superintelligence tant qu'on ne sait pas le faire de façon sûre. J'invite les lecteurs à en faire autant.\n\n${name}, ${hood}`}
+     :{s:'Letter: Canada\'s AI board needs a brake, not just a dashboard',b:`Re: [article title, date]\n\nThe Prime Minister is proposing a global Technology Stability Board for AI. It's a good idea, but a body that only monitors incidents won't be enough.\n\n${why}\n\nI've written to my MP, ${mp}, asking them to back an international treaty that prohibits building superintelligence until it can be done safely and controllably. I hope other readers will do the same.\n\n${name}, ${hood}`},
+   senator:{s:`Canada's Technology Stability Board and superintelligence`,b:`Dear Senator ${s.tgt||'[name]'},\n\nI'm a resident of ${hood} and I'm writing about Canada's role in governing advanced AI.\n\n${why}\n\nThe Prime Minister is proposing a Technology Stability Board. I'd like Canada to propose that any such body be mandated to prohibit the development of superintelligence until there is broad scientific consensus it can be done safely and controllably, and strong public buy-in.\n\nWould you consider raising this in the Senate, or supporting a committee study of frontier AI risk? I'd welcome 15 minutes with you or your staff.\n\nSincerely,\n${sig}`},
+   ally:{s:'Thank you for your stand on superintelligence',b:`Dear ${s.tgt||'[name]'},\n\nThank you for supporting the cross-party statement on superintelligence. It matters to people like me.\n\nOur group is asking our MPs to meet us about this. Would you or your staff spare 15 minutes to tell us which colleagues are open to it, and how best to approach them?\n\nWith thanks,\n${sig}`},
+   thanks:{s:'Thank you for meeting us',b:`Dear ${mp},\n\nThank you for meeting us about advanced AI. We appreciated [what they said or offered].\n\nAs discussed, [what the MP agreed to do]. As a next step, would you be willing to [the next ask: add your name to the cross-party statement, write to the Minister of AI on our behalf, or raise it at caucus]?\n\nWe'll stay in touch and send anything useful as it comes up.\n\nWith thanks,\n${sig}`},
+   followup:{s:'Following up: my question on AI',b:`Dear ${mp},\n\nThank you for [your reply of (date) / taking my letter of ${fmt(send)}].\n\nIt didn't answer my specific question, so I'm asking it again: ${q}\n\nA yes or no is all I need, and we'd still welcome 20 minutes with you or your staff.\n\nSincerely,\n${sig}`},
+   leaders:{s:'From residents: give the Technology Stability Board a brake',b:`Dear Prime Minister, Minister Solomon and Minister Anand,\n\nWe are residents writing together about the Technology Stability Board the Prime Minister has proposed.\n\nWe welcome it. We ask that Canada propose its mandate include a prohibition on developing superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public buy-in, binding every country able to build it, with each able to verify the others' compliance.\n\nWe would welcome a meeting with policy staff in your offices.\n\nRespectfully,\n${name}, on behalf of the undersigned\n\n[Names and neighbourhoods of everyone signing]`},
+   recruit:{s:'Can you send our MP three sentences?',b:`Hi! I'm writing to our MP, ${mp}, asking for a meeting about AI safety: Canada is designing a global AI board right now, and we want it to be able to stop the race to superintelligence, not just watch it.\n\nMPs count letters from people who live in their riding, and a meeting request with three or more of us behind it is much harder to ignore. Could you send ${mp} three sentences of your own? It takes five minutes:\n${SHARE_BASE}\n\nThank you!`}};
+  return T[s.kind]||T.personal}
+function mailHref(to,subj,body){return`mailto:${String(to||'').replace(/[^A-Za-z0-9._%+@-]/g,'')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`}
+
+/* ========== VOLUNTEER FLOW ========== */
+const GDEF={step:1,name:'',postal:'',c:'',prov:'',r:'',mp:'',party:'',email:'',u:'',found:'',here:'',T:1,capMode:'',capName:'',s:2,why:'',hood:'',mates:'',lang:'en',d:'',edited:false,subj:'',body:''};
+const gs=()=>store.get('pai-go',GDEF),gsave=G=>store.set('pai-go',G);
+const cleanPC=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),prettyPC=c=>c.length>3?c.slice(0,3)+' '+c.slice(3):c,validPC=c=>/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(c);
+let lookCtl=null;
+async function lookup(code){const G=gs();G.prov=PROVBY[code[0]]||G.prov;gsave(G);
+  setStatus('Looking up your riding…');
+  if(lookCtl)lookCtl.abort();lookCtl=new AbortController();const to=setTimeout(()=>lookCtl.abort(),7000);
+  try{const r=await fetch(`https://represent.opennorth.ca/postcodes/${code}/`,{signal:lookCtl.signal,headers:{Accept:'application/json'}});clearTimeout(to);
+    if(r.status===404){setStatus('We couldn\'t find that postal code. Check it, or choose your riding from the list.',true);openList();return}
+    if(!r.ok)throw 0;const d=await r.json();
+    const b=[...(d.boundaries_concordance||[]),...(d.boundaries_centroid||[])].find(x=>/federal electoral district/i.test(x.boundary_set_name||''));
+    const rep=[...(d.representatives_concordance||[]),...(d.representatives_centroid||[])].find(x=>/^MP$/i.test(x.elected_office||'')||/house of commons/i.test(x.representative_set_name||''));
+    if(!b&&!rep){setStatus('We couldn\'t match that postal code to a riding. Choose it from the list.',true);openList();return}
+    const rname=(b&&b.name)||(rep&&rep.district_name)||'';const hit=RIDX.get(norm(rname))||(rep&&RIDX.get(norm(rep.district_name)));
+    const G2=gs();
+    if(hit){const row=hit.row,same=rep&&row.mp&&norm(rep.name)===norm(row.mp);Object.assign(G2,{c:hit.c,prov:city(hit.c).prov,r:row.r,mp:row.mp||(rep&&rep.name)||'',party:row.p||(rep&&rep.party_name)||'',email:same?(rep.email||''):'',u:row.u||'',found:'auto'})}
+    else Object.assign(G2,{c:'',r:rname||(rep&&rep.district_name)||'',mp:rep?rep.name:'',party:rep?(rep.party_name||''):'',email:rep?(rep.email||''):'',u:rep?(rep.url||''):'',found:'auto'});
+    G2.edited=false;gsave(G2);setStatus('');renderGo()}
+  catch(e){clearTimeout(to);if(e&&e.name==='AbortError'&&lookCtl&&!lookCtl.signal.reason){}
+    setStatus('The postal code lookup isn\'t available here. Choose your riding from the list.',true);openList()}}
+function setStatus(t,warn){const el=$('#g-status');if(el){el.textContent=t;el.className='status'+(warn?' warn':'')}}
+function openList(){const G=gs();G.found=G.found||'';gsave(G);const l=$('#g-list');if(l){l.hidden=false;fillList()}}
+function fillList(){const G=gs(),cs=$('#g-city'),rs=$('#g-rid');if(!cs)return;
+  cs.innerHTML='<option value="">Choose your city…</option>'+Object.entries(D.cities).map(([k,v])=>`<option value="${k}" ${G.c===k?'selected':''}>${esc(v.name)}</option>`).join('');
+  const c=G.c&&city(G.c);rs.innerHTML='<option value="">Choose your riding…</option>'+(c?c.ridings.map(r=>`<option ${G.r===r.r?'selected':''}>${esc(r.r)}</option>`).join(''):'');rs.disabled=!c}
+const STEPS=['Find your MP','Your role','Your letter','Send it'];
+function payloadFromG(G){const j=job2(G);return{c:G.c,r:G.r,mp:G.mp,prov:G.prov,n:G.name,k:j.k,t:j.t,cap:isCap(G)?1:0,cn:G.capMode==='other'?G.capName:'',d:G.d,T:+G.T||1,h:G.here,u:G.u}}
+function renderGo(){const G=gs(),v=$('#go');
+  const stepper=`<ol class="stepper">${STEPS.map((t,i)=>`<li class="${i+1<G.step?'is-done':''}" ${i+1===G.step?'aria-current="step"':''}><b>${i+1}</b>${t}</li>`).join('')}</ol>`;
+  let body='';
+  if(G.step===1){body=`<h2>Find your MP</h2><p class="hint">Type your postal code. Your riding and MP fill in by themselves.</p>
+    <label for="g-name">Your first and last name</label><input id="g-name" autocomplete="name" value="${esc(G.name)}" placeholder="Alex Martin">
+    <label for="g-pc" style="margin-top:14px">Postal code</label><input id="g-pc" autocomplete="postal-code" inputmode="text" value="${esc(prettyPC(G.postal))}" placeholder="K1P 5H9" maxlength="7" style="text-transform:uppercase;letter-spacing:.04em">
+    <p id="g-status" class="status" aria-live="polite"></p>
+    ${G.r?`<div class="mpcard"><div class="mp-riding">${esc(G.r)}</div><div class="mp-name">${esc(G.mp||'Seat to check')}</div>${G.party?`<div class="hint">${esc(G.party)}</div>`:''}<a class="tiny" href="#" id="g-wrong">Not right? Choose from the list</a></div>`:''}
+    <div id="g-list" ${G.found==='list'?'':'hidden'}><div class="grid2" style="margin-top:12px"><div><label for="g-city">City</label><select id="g-city"></select></div><div><label for="g-rid">Riding</label><select id="g-rid"></select></div></div><p class="hint">Not listed? Look it up on <a href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">ourcommons.ca</a>.</p></div>
+    <div class="row"><button class="pill pill-ink" id="g-next" ${G.r&&G.name.trim()?'':'disabled'}>Next: your role</button></div>`}
+  else if(G.step===2){const T=+G.T||1,cap=isCap(G);const j=job2(G);
+    body=`<h2>Your role</h2><p class="hint">${esc(G.r)} · MP ${esc(G.mp||'to check')}</p>
+    <h3 class="q">Where are you writing from?</h3><div class="chips">${[['meetup','At a meetup'],['home','On my own']].map(([k,l])=>`<button class="chip" data-here="${k}" aria-pressed="${G.here===k}">${l}</button>`).join('')}</div>
+    ${G.here==='meetup'?`<div class="callout"><b>Find everyone else from ${esc(G.r)}.</b> Your organizer will call out ridings. The first person there is the captain.</div>
+    <h3 class="q">How many of you from ${esc(G.r)} are here, including you?</h3><div class="count"><button class="pill pill-soft" data-t="-1" aria-label="One fewer">−</button><output id="g-T">${T}</output><button class="pill pill-soft" data-t="1" aria-label="One more">+</button></div>
+    ${T>1?`<h3 class="q">Who's your riding's captain?</h3><div class="chips"><button class="chip" data-cap="me" aria-pressed="${G.capMode==='me'}">Me</button><button class="chip" data-cap="other" aria-pressed="${G.capMode==='other'}">Someone else</button></div>
+      ${G.capMode==='other'?`<label for="g-capn" style="margin-top:12px">Captain's name</label><input id="g-capn" value="${esc(G.capName)}" placeholder="Their name">`:''}
+      ${G.capMode==='other'&&T>=6?`<h3 class="q">Count off in the order you arrived. What's your number?</h3><div class="count"><button class="pill pill-soft" data-s="-1" aria-label="Lower">−</button><output id="g-s">${Math.min(Math.max(2,+G.s||2),T)}</output><button class="pill pill-soft" data-s="1" aria-label="Higher">+</button></div><p class="hint">The captain is number 1. Numbers 6 and up get a job beyond your riding, so the group reaches more offices.</p>`:''}`:''}`:''}
+    ${G.here&&(G.here==='home'||T===1||G.capMode)?`<div class="rolemini"><div><span class="k">Job 1</span><b>${cap?`Captain: get a meeting with ${esc(G.mp||'your MP')}`:`Email ${esc(G.mp||'your MP')}`}</b></div><div><span class="k">Job 2</span><b>${esc(ROLE[j.k])}</b>${j.t?`<span class="hint">${esc(j.t)}</span>`:''}</div></div>`:''}
+    <div class="row"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-ink" id="g-next" ${G.here&&(G.here==='home'||T===1||(G.capMode&&(G.capMode==='me'||G.capName.trim())))?'':'disabled'}>Next: your letter</button></div>`}
+  else if(G.step===3){const cap=isCap(G),T=+G.T||1;const k=cap?'request':'personal';const t=tpl({...G,kind:k,capName:G.capMode==='other'?G.capName:''});
+    if(!G.edited){G.subj=t.s;G.body=t.b;gsave(G)}
+    body=`<h2>${cap?'Your riding\'s meeting request':'Your letter'}</h2><p class="hint">${cap?`You're the captain for ${esc(G.r)}. This one email asks ${esc(G.mp||'your MP')} for a meeting on behalf of everyone here from your riding.`:`A short, personal note to ${esc(G.mp||'your MP')}. The part in your own words is what makes it count.`}</p>
+    <label for="g-why">Why does this matter to you? Two or three sentences.</label><textarea id="g-why" placeholder="Who are you (parent, student, nurse, coder…)? What worries you? What do you want for your family or community?">${esc(G.why)}</textarea>
+    <div class="grid2"><div><label for="g-hood">Your neighbourhood</label><input id="g-hood" value="${esc(G.hood)}" placeholder="e.g. Westboro"></div>
+    ${cap&&T>1?`<div><label for="g-mates">Names of the others from your riding</label><input id="g-mates" value="${esc(G.mates)}" placeholder="Sam Lee, Priya Shah"></div>`:''}</div>
+    <div class="row"><span class="mini">Language</span><button class="chip" data-lang="en" aria-pressed="${G.lang!=='fr'}">English</button><button class="chip" data-lang="fr" aria-pressed="${G.lang==='fr'}">Français</button></div>
+    <div class="draft"><label for="g-subj">Subject</label><input id="g-subj" value="${esc(G.subj)}"><label for="g-body" style="margin-top:12px">Message <span class="hint">(edit anything)</span></label><textarea id="g-body" class="body">${esc(G.body)}</textarea>${G.edited?'<button class="tiny" id="g-reset">Reset the draft to match your answers</button>':''}</div>
+    <div class="row"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-ink" id="g-next" ${(G.why||'').trim().length>15||G.edited?'':'disabled'}>Next: send it</button></div>
+    ${(G.why||'').trim().length>15||G.edited?'':'<p class="hint">Add a couple of sentences about why this matters to you to continue.</p>'}`}
+  else{const P=payloadFromG(G),meet=pd(G.d),t=meet?timeline(meet):null,sd=t?t.send:null;
+    const to=G.email,j=job2(G),rec=tpl({...G,kind:'recruit'});
+    body=`<h2>Send it</h2>
+    <div class="sendbox"><div class="to"><span class="mini">To</span> <b>${esc(G.mp||'your MP')}</b>${to?` · <span class="addr">${esc(to)}</span>`:''}</div>
+    <div class="row" style="margin-top:12px"><a class="pill pill-orange" id="g-mail" href="${esc(mailHref(to,G.subj,G.body))}">Open in my email app</a><button class="pill pill-soft" id="g-cs">Copy subject</button><button class="pill pill-soft" id="g-cb">Copy message</button><span class="copied" id="g-cm" aria-live="polite"></span></div>
+    ${to?'':`<p class="hint">Their email isn't filled in yet: copy it from <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their official profile</a>.</p>`}</div>
+    <ol class="checks">
+     <li>${sd?`<b>Schedule it for ${fmt(sd)}, 8 am</b>, so every letter from tonight lands together.`:'<b>Send it on a weekday morning</b>, when staff go through the inbox.'} <details><summary>How to schedule</summary>Gmail: the arrow next to Send, then Schedule send. Outlook: the arrow next to Send, then Schedule send. Apple Mail on iPhone: press and hold the send arrow.</details></li>
+     <li>Also send it to the <b>constituency office</b> address on <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their profile</a>.</li>
+     ${G.here==='meetup'?`<li>Write it out or print it, sign it, and give it to ${isCap(G)?'the packet you\'ll drop off':'your captain'+(G.capName?`, <b>${esc(G.capName)}</b>,`:'')+' for the packet'}.</li>`:''}
+     ${isCap(G)&&t?`<li><b>${fmt(t.c1)}</b>: phone the constituency office. <b>${fmt(t.pk[0])} – ${fmt(t.pk[1])}</b>: drop off the packet. <b>${fmt(t.c2)}</b>: call again.</li>`:''}
+    </ol>
+    <div class="job2"><span class="k">Then, job 2</span><h3>${esc(ROLE[j.k])}</h3>${j.t?`<p><b>${esc(j.t)}</b></p>`:''}<p>${esc(ROLEHOW[j.k]||'')}</p>
+     ${/^recruit/.test(j.k)?`<label for="g-rec">Message to send them</label><textarea id="g-rec" class="small">${esc(rec.b)}</textarea><div class="row"><button class="pill pill-soft" id="g-rc">Copy message</button></div>`:''}
+     ${WRITEKIND[j.k]?`<div class="row"><a class="pill pill-ink" href="#write" id="g-j2">Write it</a></div>`:''}</div>
+    <div class="row save"><button class="pill pill-line" id="g-link">Save my personal page</button><a class="pill pill-soft" href="#write">More letters</a><button class="pill pill-soft" id="g-restart">Start over</button><span class="copied" id="g-lm" aria-live="polite"></span></div>`}
+  v.innerHTML=stepper+`<div class="stepcard">${body}</div>`;
+  bindGo(G)}
+function bindGo(G){const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};const up=f=>{const G=gs();f(G);gsave(G);renderGo()};
+  on('#g-name','input',e=>{const G=gs();G.name=e.target.value;gsave(G);const n=$('#g-next');if(n)n.disabled=!(G.r&&G.name.trim())});
+  on('#g-pc','input',e=>{const c=cleanPC(e.target.value);e.target.value=prettyPC(c);const G=gs();if(c!==G.postal){G.postal=c;if(c.length<6){G.r='';G.found=G.found==='list'?'list':''}gsave(G)}if(validPC(c))lookup(c);else if(c.length===6)setStatus('That doesn\'t look like a Canadian postal code. It should read like K1P 5H9.',true);else setStatus('')});
+  on('#g-wrong','click',e=>{e.preventDefault();up(G=>{G.found='list'})});
+  if($('#g-list')&&!$('#g-list').hidden)fillList();
+  on('#g-city','change',e=>{const G=gs();G.c=e.target.value;G.r='';G.mp='';G.found='list';if(G.c)G.prov=city(G.c).prov;gsave(G);fillList()});
+  on('#g-rid','change',e=>up(G=>{const row=city(G.c).ridings.find(r=>r.r===e.target.value);if(row)Object.assign(G,{r:row.r,mp:row.mp||'',party:row.p||'',email:'',u:row.u||'',found:'list',edited:false})}));
+  const jump=()=>{const t=$('.go .stepper');if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  on('#g-next','click',()=>{up(G=>{G.step=Math.min(4,G.step+1)});jump()});
+  on('#g-back','click',()=>{up(G=>{G.step=Math.max(1,G.step-1)});jump()});
+  $$('[data-here]').forEach(b=>b.onclick=()=>up(G=>{G.here=b.dataset.here;G.edited=false}));
+  $$('[data-t]').forEach(b=>b.onclick=()=>up(G=>{G.T=Math.max(1,Math.min(40,(+G.T||1)+(+b.dataset.t)));if(G.T===1)G.capMode='';G.edited=false}));
+  $$('[data-s]').forEach(b=>b.onclick=()=>up(G=>{G.s=Math.max(2,Math.min(+G.T||2,(+G.s||2)+(+b.dataset.s)))}));
+  $$('[data-cap]').forEach(b=>b.onclick=()=>up(G=>{G.capMode=b.dataset.cap;G.edited=false}));
+  on('#g-capn','input',e=>{const G=gs();G.capName=e.target.value;gsave(G);const n=$('#g-next');if(n)n.disabled=!G.capName.trim()});
+  $$('[data-lang]').forEach(b=>b.onclick=()=>up(G=>{G.lang=b.dataset.lang;G.edited=false}));
+  const regen=()=>{const G=gs();if(G.edited)return;const t=tpl({...G,kind:isCap(G)?'request':'personal',capName:G.capMode==='other'?G.capName:''});G.subj=t.s;G.body=t.b;gsave(G);$('#g-subj').value=t.s;$('#g-body').value=t.b;const n=$('#g-next');if(n)n.disabled=!((G.why||'').trim().length>15)};
+  ['why','hood','mates'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;gsave(G);regen()}));
+  ['subj','body'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited=true;gsave(G);const n=$('#g-next');if(n)n.disabled=false}));
+  on('#g-reset','click',()=>up(G=>{G.edited=false}));
+  on('#g-cs','click',()=>copy(G.subj,$('#g-cm'),'Subject copied'));on('#g-cb','click',()=>copy(G.body,$('#g-cm'),'Message copied'));
+  on('#g-rc','click',()=>copy($('#g-rec').value,null));
+  on('#g-link','click',()=>copy(SHARE_BASE+'#p-'+enc(payloadFromG(gs())),$('#g-lm'),'Link copied: bookmark it or text it to yourself'));
+  on('#g-restart','click',()=>{const G=gs();gsave({...GDEF,c:G.c,prov:G.prov,d:G.d,here:G.here});renderGo()});
+  on('#g-j2','click',()=>{const G=gs(),j=job2(G);let tg='';if(j.k==='senator'){const m=/^Senator (.+?) \(/.exec(j.t);tg=m?m[1]:''}if(j.k==='ally')tg=j.t;
+    const w=ws();Object.assign(w,{c:G.c,prov:G.prov,r:G.r,mp:G.mp,u:G.u,name:G.name,hood:G.hood,why:G.why,kind:WRITEKIND[j.k],tgt:tg,lang:G.lang});saveW(w);syncWrite()});
+  if(G.step===1&&validPC(G.postal)&&!G.r)lookup(G.postal)}
+
+/* ========== ME (personal link) ========== */
+function roleCard(P){const t=P.d?timeline(pd(P.d)):null,first=(P.n||'').split(' ')[0]||'Hi';
+  const j1=P.cap?`<div class="job"><span class="k">Job 1 · captain for ${esc(P.r)}</span><h3>Get a meeting with ${esc(P.mp||'your MP')}</h3><ol>${t?`<li><b>${fmt(pd(P.d))}:</b> send the riding's meeting request, scheduled for <b>${fmt(t.send)}, 8 am</b>.</li><li><b>${fmt(t.c1)}:</b> phone the constituency office; get the scheduler's name.</li><li><b>${fmt(t.pk[0])} – ${fmt(t.pk[1])}:</b> drop off the packet of signed letters.</li><li><b>${fmt(t.c2)}:</b> call again and email the scheduler by name.</li><li><b>${fmt(t.m[0])} – ${fmt(t.m[1])}:</b> the meeting. Take any yes, staff included.</li>`:'<li>Send the meeting request, call the office the next business day, and take any yes.</li>'}</ol></div>`
+   :`<div class="job"><span class="k">Job 1</span><h3>Email ${esc(P.mp||'your MP')}</h3><ol><li>${t?`Scheduled for <b>${fmt(t.send)}, 8 am</b>`:'Sent on a weekday morning'}, to their Hill and constituency addresses.</li>${P.cn?`<li>Signed copy to your captain, <b>${esc(P.cn)}</b>.</li>`:''}<li>If a meeting gets booked, come if you can.</li></ol></div>`;
+  return`<div class="role"><div class="hd"><h2>${esc(first)}, here's your part</h2><p>${esc(P.r||'')}${P.mp?' · MP '+esc(P.mp):''}</p></div><div class="jobs">${j1}<div class="job"><span class="k">Job 2</span><h3>${esc(ROLE[P.k]||'')}</h3>${P.t?`<p><b>${esc(P.t)}</b></p>`:''}<p>${esc(ROLEHOW[P.k]||'')}</p>${t?`<p class="hint">Aim to finish by ${fmt(add(t.send,7))}.</p>`:''}</div></div>
+   <div class="ft"><a class="pill pill-ink" href="#write" id="me-w">Open the letter writer</a><a class="pill pill-soft" href="#ask">Why we're doing this</a></div></div>`}
+function renderMe(){let P;try{P=dec(location.hash.slice(3))}catch(e){$('#me-out').innerHTML='<p>This personal link looks incomplete. Open the site and go through “Write” again.</p>';return}
+  $('#me-out').innerHTML=`<p class="hint" style="margin:0 0 14px">Your personal page. Bookmark it.</p>`+roleCard(P);
+  $('#me-w').onclick=()=>{const w=ws();Object.assign(w,{c:P.c,prov:P.prov,r:P.r,mp:P.mp,u:P.u,name:P.n,kind:P.cap?'request':'personal',capName:P.cn||'',d:P.d});saveW(w);syncWrite()}}
+
+/* ========== ALL LETTERS ========== */
+const KINDS=[['personal','Email to my MP'],['request','Meeting request (captain)'],['lte','Letter to the editor'],['senator','Letter to a senator'],['ally','Note to a supporter'],['thanks','Thank-you after a meeting'],['followup','Follow-up to a form reply'],['leaders','Group letter to the PM and ministers'],['recruit','Message to recruit a friend']];
+const WDEF={c:'',prov:'',r:'',mp:'',u:'',kind:'personal',lang:'en',name:'',hood:'',capName:'',d:'',why:'',tgt:'',mates:''};
+const ws=()=>store.get('pai-write',WDEF),saveW=w=>store.set('pai-write',w);
+function syncWrite(){const w=ws();$('#w-city').value=w.c||'';fillW();$$('#w-kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===w.kind));$$('#w-langs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(w.lang||'en')));['name','hood','why'].forEach(f=>{$('#w-'+f).value=w[f]||''});renderWrite()}
+function fillW(){const w=ws(),c=w.c&&city(w.c);$('#w-rid').innerHTML='<option value="">Choose your riding…</option>'+(c?c.ridings.map(r=>`<option ${w.r===r.r?'selected':''}>${esc(r.r)}</option>`).join(''):(w.r?`<option selected>${esc(w.r)}</option>`:''))}
+function renderWrite(){const w=ws();const tw=['senator','ally'].includes(w.kind);$('#w-tgtw').hidden=!tw;
+  if(tw){const prov=w.prov||(w.c&&city(w.c).prov)||'ON';const list=w.kind==='senator'?sens(prov).map(x=>x.name):alliesFor(prov).map(a=>a.role==='Senator'?'Senator '+a.name:a.name+', MP');
+    $('#w-tgtl').textContent=w.kind==='senator'?`Senator for ${PROVN[prov]||prov}`:'Supporter';$('#w-tgt').innerHTML='<option value="">Choose…</option>'+list.map(x=>`<option ${w.tgt===x?'selected':''}>${esc(x)}</option>`).join('')}
+  const t=tpl({...w,d:w.d});$('#w-subj').value=t.s;$('#w-body').value=t.b;
+  $('#w-to').innerHTML=w.mp&&!['lte','leaders','recruit','senator','ally'].includes(w.kind)?`<b>To:</b> ${esc(w.mp)} · <a href="${esc(profile(w.mp,w.r,w.u))}" target="_blank" rel="noopener">email address on their profile</a>`:w.kind==='senator'?'<b>To:</b> a senator · <a href="https://sencanada.ca/en/senators/" target="_blank" rel="noopener">Senate directory</a>':''}
+function bindWrite(){$('#w-city').innerHTML='<option value="">City…</option>'+Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+  $('#w-kinds').innerHTML=KINDS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
+  const upd=()=>{const w=ws();w.c=$('#w-city').value;const row=w.c&&city(w.c).ridings.find(r=>r.r===$('#w-rid').value);if(row){w.r=row.r;w.mp=row.mp||'';w.u=row.u||'';w.prov=city(w.c).prov}w.tgt=$('#w-tgt').value;['name','hood','why'].forEach(f=>w[f]=$('#w-'+f).value);saveW(w);renderWrite()};
+  $('#w-city').addEventListener('change',()=>{const w=ws();w.c=$('#w-city').value;w.r='';w.mp='';saveW(w);fillW();renderWrite()});
+  ['#w-rid','#w-tgt','#w-name','#w-hood','#w-why'].forEach(id=>$(id).addEventListener('input',upd));
+  $('#w-kinds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const w=ws();w.kind=b.dataset.k;saveW(w);syncWrite()});
+  $('#w-langs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const w=ws();w.lang=b.dataset.l;saveW(w);syncWrite()});
+  $('#w-cs').onclick=()=>copy($('#w-subj').value,$('#w-cm'),'Subject copied');$('#w-cb').onclick=()=>copy($('#w-body').value,$('#w-cm'),'Message copied');
+  syncWrite()}
+
+/* ========== ORGANIZER ========== */
+const STAGES=['Not contacted','Request sent','Meeting booked','Met','On record','Acting'];
+const PDEF={city:'ottawa',team:40,date:'',here:{},stage:{}};
+const ps=()=>store.get('pai-plan',PDEF),psave=s=>store.set('pai-plan',s);
+function renderPlan(){const s=ps(),c=city(s.city),n=Math.max(1,+s.team||1),meet=pd(s.date)||add(new Date(),4),t=timeline(meet),rs=c.ridings;
+  const here=r=>+(s.here[r.r]||0),stg=r=>+s.stage[r.r]||0,counted=rs.reduce((a,r)=>a+here(r),0),covered=rs.filter(r=>here(r)>0).length,empty=rs.filter(r=>!here(r)),pe=empty.filter(r=>r.pri);
+  const link=SHARE_BASE+'#m-'+enc({c:s.city,d:iso(meet)});
+  const atLeast=k=>rs.filter(r=>stg(r)>=k).length,N=rs.length,goal=f=>Math.max(1,Math.round(N*f));
+  const L=[['Be heard','Every riding gets a joint meeting request backed by constituent emails, plus letters to the editor naming your MPs.',atLeast(1),N,'Request sent'],['Get in the room','Meetings with MPs or their staff. Captains call twice, drop off a packet, take any yes.',atLeast(3),goal(2/3),'Met'],['Get them on record','A written position, or their name on the cross-party statement. Ask in the meeting; follow up within 48 hours.',atLeast(4),Math.max(1,goal(.25)),'On record'],['Get them acting','The MP writes to the Minister of AI, raises it in caucus or committee, or sponsors an e-petition.',atLeast(5),1,'Acting'],['Change policy','Canada proposes that the Technology Stability Board can stop the race to superintelligence. That takes many cities on this path: share this kit.',null,null,'']];
+  let h=`<section class="blk"><div class="door"><div><span class="k">Show this at the door</span><h2>Scan to start writing</h2><p>Everyone scans this with their phone camera. It opens the letter writer set to ${esc(c.name)} and your meetup date, finds their MP from their postal code, and gives each person their role.</p><div class="row"><button class="pill pill-ink" id="p-copy">Copy the link</button><span class="copied" id="p-cm" aria-live="polite"></span></div><p class="hint link">${esc(link)}</p></div><div class="qr" id="p-qr" aria-label="QR code for the meetup link"></div></div></section>`;
+  h+=`<section class="blk"><h2>Your game plan</h2><div class="gp-sum"><span>${n} people expected</span><span>${N} ridings</span><span>Meetup ${fmt(meet)}</span>${counted?`<span>${counted} counted in ${covered} ridings</span>`:''}</div>
+   <ol class="gp"><li><span class="k">At the meetup · ${fmt(meet)}</span><h3>Write, then schedule</h3><p>People scan the code and group by riding; the first in each riding is captain. Everyone writes to their own MP; captains write one meeting request. All of it is scheduled for <b>${fmt(t.send)}, 8 am</b>.</p></li>
+   <li><span class="k">Next 10 days</span><h3>Push for the meeting</h3><p>Captains call on <b>${fmt(t.c1)}</b> and <b>${fmt(t.c2)}</b> and drop off the packet. Everyone finishes job 2 by <b>${fmt(add(t.send,7))}</b>.</p></li>
+   <li><span class="k">Next 6 weeks</span><h3>Climb to policy</h3><p>Meet, get each MP on record, then get them acting. Update each riding's stage below.</p></li></ol>
+   ${pe.length&&counted?`<div class="callout"><b>Top priority:</b> no one counted yet from ${pe.map(r=>`<b>${esc(r.r)}</b> (${esc(r.pri.replace(/^The /,'the '))})`).join(', ')}. Ask the room: who do you know there?</div>`:''}</section>`;
+  h+=`<section class="blk"><h2>Run of show</h2><ol class="agenda"><li><time>0:00</time><span><b>Welcome and the ask</b> (5 min). One sentence: we want a meeting with every MP, and Canada's AI board to be able to stop the race to superintelligence.</span></li><li><time>0:05</time><span><b>Scan and find your MP</b> (5 min). Everyone scans the code and types their postal code.</span></li><li><time>0:10</time><span><b>Group by riding</b> (5 min). Call out each riding; people gather; the first there is captain. Count heads into the table below.</span></li><li><time>0:15</time><span><b>Write</b> (25 min). Captains write the meeting request; everyone else writes to their MP. Buddy-read one another.</span></li><li><time>0:40</time><span><b>Schedule, sign, collect</b> (10 min). Schedule for ${fmt(t.send)}, 8 am. Sign paper copies; captains collect them. Everyone signs the group letter.</span></li><li><time>0:50</time><span><b>Job 2 and recruiting</b> (10 min). Start job 2 together; each person texts two friends.</span></li></ol></section>`;
+  h+=`<section class="blk"><h2>The path to policy</h2><p class="lead">Each step makes the next possible. Most groups stop at step 1; the influence comes from climbing. Targets are for the next six weeks.</p><ol class="ladder">${L.map(([tt,d,v,g,st])=>`<li class="${v!=null&&v>=g?'done':''}"><div><b>${tt}</b><p>${d}</p></div><div class="lv">${v==null?'<span class="tag">The goal</span>':`<b>${v}<small> / ${g}</small></b><span>${g===1?'riding':'ridings'} at “${st}”</span>`}</div></li>`).join('')}</ol></section>`;
+  h+=`<section class="blk"><h2>Ridings in ${esc(c.name)}</h2><p class="lead">Count heads per riding at the meetup, then update each riding's stage as you go.</p><div class="scroll"><table class="stack"><thead><tr><th>Riding</th><th>MP</th><th>Party</th><th>Here</th><th>Stage</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r.r)}${r.pri?`<div class="hint pri">${esc(r.pri)}</div>`:''}${r.n?`<div class="hint">${esc(r.n)}</div>`:''}</td><td>${r.mp?`<a href="${esc(profile(r.mp,r.r,r.u))}" target="_blank" rel="noopener">${esc(r.mp)}</a>`:'—'}</td><td>${esc(r.p||'')}</td><td><input class="hc" type="number" min="0" max="99" inputmode="numeric" aria-label="People here from ${esc(r.r)}" data-h="${esc(r.r)}" value="${here(r)||''}" placeholder="0"></td><td><select class="stg" aria-label="Stage for ${esc(r.r)}" data-stg="${esc(r.r)}">${STAGES.map((x,i)=>`<option value="${i}" ${stg(r)===i?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></section>`;
   const S=sens(c.prov);
   h+=`<section class="blk"><h2>Everyone else worth contacting</h2><p class="lead">Ranked by how much each can move a federal decision. Your own MPs come first.</p><div class="grid2">
-   <div class="card"><h3>Federal decision-makers</h3><ul><li>Prime Minister Mark Carney: proposed the Technology Stability Board</li><li>Evan Solomon, Minister of Artificial Intelligence and Digital Innovation</li><li>Anita Anand, Minister of Foreign Affairs: a treaty is diplomacy</li></ul><div class="hint">One group letter from the campaign lead, signed by everyone, copied to your city's MPs. Individual emails get one form reply.</div></div>
-   <div class="card"><h3>Already on side</h3><ul>${alliesFor(c.prov).slice(0,6).map(a=>`<li>${a.role==='Senator'?'Senator ':''}${esc(a.name)}${a.role==='MP'?', MP':''} <span class="hint">(${esc(a.party)}, ${esc(a.prov)})</span></li>`).join('')}</ul><div class="hint">From the <a href="https://controlai.org/canada-statement/en" target="_blank" rel="noopener">cross-party statement</a>. Thank them and ask which of your MPs are persuadable.</div></div>
-   <div class="card"><h3>Senators for ${esc(PROVN[c.prov]||c.prov)} (${S.length})</h3><ul>${S.slice(0,8).map(x=>`<li>${esc(x.name)} <span class="hint">${esc(x.group)}${D.allies.some(a=>a.name===x.name)?' · supporter':''}</span></li>`).join('')}${S.length>8?`<li class="hint">and ${S.length-8} more</li>`:''}</ul><div class="hint">A few researched letters, not a flood. <a href="https://sencanada.ca/en/senators/" target="_blank" rel="noopener">Senate directory</a></div></div>
-   <div class="card"><h3>Committees</h3><ul><li><a href="https://www.ourcommons.ca/Committees/en/ETHI" target="_blank" rel="noopener">Ethics committee (ETHI)</a>: has studied AI regulation this Parliament</li><li><a href="https://www.ourcommons.ca/Committees/en/INDU" target="_blank" rel="noopener">Industry committee (INDU)</a>: has studied AI</li><li>Opposition critics for AI and industry: find them on each party's site</li></ul></div>
-   <div class="card"><h3>Provincial and city (lower priority)</h3><ul><li>Your provincial representative: ${D.legis[c.prov]?`<a href="${esc(D.legis[c.prov][1])}" target="_blank" rel="noopener">${esc(D.legis[c.prov][0])}</a>`:'see your legislature'}</li><li>Your mayor and councillors</li></ul><div class="hint">They don't negotiate treaties, but a resolution or a public word adds pressure. Do this after the federal round.</div></div>
-   <div class="card"><h3>Media</h3><ul>${mediaFor(M.s.city).map(m=>`<li><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="hint">${esc(m.kind)}</span></li>`).join('')}</ul></div>
-  </div></section>`;
+   <div class="card"><h3>Federal decision-makers</h3><ul><li>Prime Minister Mark Carney: proposed the Technology Stability Board</li><li>Evan Solomon, Minister of Artificial Intelligence and Digital Innovation</li><li>Anita Anand, Minister of Foreign Affairs: a treaty is diplomacy</li></ul><p class="hint">One group letter from the organizer, signed by everyone, copied to your city's MPs.</p></div>
+   <div class="card"><h3>Already on side</h3><ul>${alliesFor(c.prov).slice(0,6).map(a=>`<li>${a.role==='Senator'?'Senator ':''}${esc(a.name)}${a.role==='MP'?', MP':''} <span class="hint">(${esc(a.party)}, ${esc(a.prov)})</span></li>`).join('')}</ul><p class="hint">From the <a href="https://controlai.org/canada-statement/en" target="_blank" rel="noopener">cross-party statement</a>.</p></div>
+   <div class="card"><h3>Senators for ${esc(PROVN[c.prov]||c.prov)} (${S.length})</h3><ul>${S.slice(0,8).map(x=>`<li>${esc(x.name)} <span class="hint">${esc(x.group)}${D.allies.some(a=>a.name===x.name)?' · supporter':''}</span></li>`).join('')}${S.length>8?`<li class="hint">and ${S.length-8} more</li>`:''}</ul></div>
+   <div class="card"><h3>Committees</h3><ul><li><a href="https://www.ourcommons.ca/Committees/en/ETHI" target="_blank" rel="noopener">Ethics committee (ETHI)</a>: has studied AI regulation</li><li><a href="https://www.ourcommons.ca/Committees/en/INDU" target="_blank" rel="noopener">Industry committee (INDU)</a></li></ul></div>
+   <div class="card"><h3>Provincial and city (lower priority)</h3><ul><li>${D.legis[c.prov]?`<a href="${esc(D.legis[c.prov][1])}" target="_blank" rel="noopener">${esc(D.legis[c.prov][0])}</a>`:'Your provincial legislature'}</li><li>Your mayor and councillors</li></ul><p class="hint">After the federal round.</p></div>
+   <div class="card"><h3>Media</h3><ul>${mediaFor(s.city).map(m=>`<li><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="hint">${esc(m.kind)}</span></li>`).join('')}</ul></div></div></section>`;
   $('#plan-out').innerHTML=h;
-  $$('#plan-out .stg').forEach(x=>x.onchange=()=>{const s=planState();s.stage[x.dataset.stg]=+x.value;savePlan(s);renderPlan()});
-  $$('#plan-out [data-pl]').forEach(b=>b.onclick=()=>{const P=payload(M,people[+b.dataset.pl]);navigator.clipboard.writeText(linkFor(P)).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy blocked'})});
-  $('#alllinks').onclick=()=>{const txt=[`${c.name}: your role for our letter campaign (tap your name's link)`,'',...people.filter(p=>!p.anon).map(p=>`${p.name}: ${linkFor(payload(M,p))}`)].join('\n');
-    navigator.clipboard.writeText(txt).then(()=>{$('#al-msg').textContent='Copied: paste it in your group chat'},()=>{$('#al-msg').textContent='Copy blocked by this browser'})};
-}
-function lookHref(pc){const v=(pc||'').replace(/\s+/g,'').toUpperCase();return v.length>=6?'https://www.ourcommons.ca/members/en/search?searchText='+encodeURIComponent(v):'https://www.ourcommons.ca/members/en'}
-let rosterCity=null;
-function rowHTML(m,i,rs){return`<div class="rrow"><span class="ix">${i+1}</span><input aria-label="Name, row ${i+1}" data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Name"><input aria-label="Postal code, row ${i+1}" data-i="${i}" data-f="postal" value="${esc(m.postal||'')}" placeholder="Postal code" autocomplete="off"><a class="fd" id="fd${i}" href="${esc(lookHref(m.postal))}" target="_blank" rel="noopener">Find</a><select class="rid" aria-label="Riding, row ${i+1}" data-i="${i}" data-f="riding"><option value="">Pick riding…</option>${rs.map(r=>`<option ${m.riding===r.r?'selected':''}>${esc(r.r)}</option>`).join('')}<option ${m.riding==='Outside these ridings'?'selected':''}>Outside these ridings</option></select><button class="ghost sm del" data-del="${i}" aria-label="Remove row ${i+1}">×</button></div>`}
-function renderRoster(force){const s=planState(),rs=city(s.city).ridings,n=Math.max(s.roster.length,Math.min(+s.team||0,200));
-  if(s.roster.length<n){while(s.roster.length<n)s.roster.push({name:'',postal:'',riding:''});savePlan(s)}
-  const box=$('#roster'),have=box.querySelectorAll('.rrow').length;
-  if(!force&&rosterCity===s.city&&have<=s.roster.length&&have>0){box.insertAdjacentHTML('beforeend',s.roster.slice(have).map((m,j)=>rowHTML(m,have+j,rs)).join(''));return}
-  rosterCity=s.city;box.innerHTML=s.roster.map((m,i)=>rowHTML(m,i,rs)).join('')}
-function bindPlan(){const s=planState();
-  $('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} riding${v.ridings.length===1?'':'s'})</option>`).join('');
-  $('#p-city').value=s.city;$('#p-team').value=s.team;if(!s.date){s.date=iso(add(new Date(),4));savePlan(s)}$('#p-date').value=s.date;
-  const upd=()=>{const s=planState();s.city=$('#p-city').value;s.date=$('#p-date').value;savePlan(s);renderRoster(true);renderPlan()};
-  ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));$('#p-team').addEventListener('input',()=>{const v=parseInt($('#p-team').value,10);if(!(v>=1))return;const s=planState(),n=Math.min(v,200);s.team=n;
-    while(s.roster.length>n&&!(s.roster[s.roster.length-1].name||'').trim())s.roster.pop();
-    while(s.roster.length<n)s.roster.push({name:'',postal:'',riding:''});
-    savePlan(s);renderRoster(true);renderPlan();
-    const named=s.roster.filter(m=>(m.name||'').trim()).length;$('#team-note').textContent=named>n?`${named} people are already checked in, so their rows stay. Remove a row to drop someone.`:''});
-  $('#roster').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;const s=planState();s.roster[i]=s.roster[i]||{name:'',postal:'',riding:''};s.roster[i][el.dataset.f]=el.value;savePlan(s);if(el.dataset.f==='postal'){$('#fd'+i).href=lookHref(el.value);return}renderPlan()});
-  $('#roster').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const s=planState();s.roster.splice(+b.dataset.del,1);s.team=Math.max(1,(+s.team||1)-1);$('#p-team').value=s.team;savePlan(s);renderRoster(true);renderPlan()});
-  $('#add1').onclick=()=>{const s=planState();s.roster.push({name:'',postal:'',riding:''});s.team=Math.max(+s.team||0,s.roster.length);$('#p-team').value=s.team;savePlan(s);renderRoster();renderPlan()};
-  $('#clr').onclick=()=>{const s=planState();s.roster=[];savePlan(s);renderRoster(true);renderPlan()};
-  $('#me-pick').addEventListener('change',renderPlan);
-  renderRoster();renderPlan()}
-function renderMe(){let P;try{P=dec(location.hash.slice(3));if(!P||!D.cities[P.c])throw 0}catch(e){$('#me-out').innerHTML='<p>This personal link looks incomplete. Ask your organizer to send it again, or use “Plan your city”.</p>';return}
-  $('#me-out').innerHTML=`<p class="hint" style="margin:0 0 12px">Your personal page from your organizer. Bookmark it.</p>${roleCard(P)}<section class="blk" style="margin-top:26px"><h2>Why we're doing this</h2><p class="lead">We're asking every MP for a 20-minute meeting, and asking Canada to make sure the AI board the Prime Minister is proposing can stop the race to superintelligence, not just monitor it. <a href="#ask">Read the ask</a>.</p></section>`;wireCard($('#me-out'),P)}
+  const qr=$('#p-qr');if(window.qrcode){const q=qrcode(0,'M');q.addData(link);q.make();qr.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}else qr.textContent='';
+  $('#p-copy').onclick=()=>copy(link,$('#p-cm'),'Link copied');
+  $$('#plan-out .hc').forEach(x=>x.onchange=()=>{const s=ps();s.here[x.dataset.h]=Math.max(0,+x.value||0);psave(s);renderPlan()});
+  $$('#plan-out .stg').forEach(x=>x.onchange=()=>{const s=ps();s.stage[x.dataset.stg]=+x.value;psave(s);renderPlan()})}
+function bindPlan(){const s=ps();$('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} riding${v.ridings.length===1?'':'s'})</option>`).join('');
+  $('#p-city').value=s.city;$('#p-team').value=s.team;if(!s.date){s.date=iso(add(new Date(),4));psave(s)}$('#p-date').value=s.date;
+  const upd=()=>{const s=ps();s.city=$('#p-city').value;s.team=$('#p-team').value;s.date=$('#p-date').value;psave(s);renderPlan()};
+  ['#p-city','#p-team','#p-date'].forEach(id=>$(id).addEventListener('input',upd));renderPlan()}
 
-/* WRITE */
-const KINDS=[['personal','Email to my MP'],['request','Meeting request (captain)'],['paper','Paper letter to my MP'],['lte','Letter to the editor'],['senator','Letter to a senator'],['ally','Note to a supporter'],['leaders','Group letter to the PM and ministers'],['thanks','Thank-you after a meeting'],['followup','Follow-up to a form reply or no reply']];
-function ws(){return store.get('pai-write',{city:planState().city,riding:'',kind:'personal',lang:'en',name:'',hood:'',cap:'',send:'',why:'',tgt:''})}
-function saveW(s){store.set('pai-write',s)}
-function tpl(s){const c=city(s.city),r=c.ridings.find(x=>x.r===s.riding)||{},fr=s.lang==='fr';
-  const name=s.name||(fr?'[Votre nom]':'[Your name]'),hood=s.hood||(fr?'[votre quartier]':'[your neighbourhood]'),mp=r.mp||(fr?'[nom du député]':'[MP name]'),rid=r.r||(fr?'[circonscription]':'[riding]');
-  const send=pd(s.send)||sendDay(pd(planState().date)||add(new Date(),4)),call=biz(send,1),win=windows(send,s.lang);
-  const why=s.why.trim()||(fr?'[Deux ou trois phrases : qui vous êtes et pourquoi cela vous touche personnellement.]':'[Two or three sentences: who you are and why this matters to you personally.]');
-  const cap=s.cap||(fr?'[capitaine]':'[captain]');const sig=fr?`${name}\n[Adresse complète, téléphone, courriel]`:`${name}\n[Street address, postal code, phone, email]`;
-  const q=Q[s.lang];const team=(s.mates&&s.mates.length?s.mates:planState().roster.filter(m=>m.riding===s.riding&&m.name).map(m=>m.name));const cons=n=>n===1?'constituent':'constituents';
-  const to=(who,how)=>({who,how});
-  const T={
-   personal:fr?{to:to(mp+', député de '+rid,'mp'),s:`Électeur de ${rid} : demande de rencontre sur la sécurité de l'IA`,b:`Bonjour ${mp},\n\nJ'habite ${hood} et je suis l'un de vos électeurs. Je fais partie du groupe qui souhaite vous rencontrer au sujet de l'intelligence artificielle avancée; ${cap} vous a transmis notre demande aujourd'hui.\n\n${why}\n\nLe premier ministre propose un Conseil de stabilité technologique pour l'IA. Pendant qu'il prend forme, j'aimerais que le Canada s'assure qu'il puisse réellement arrêter un développement dangereux, et pas seulement le surveiller.\n\nMa question : ${q}\n\nJ'espère que vous pourrez nous rencontrer et j'apprécierais une réponse indiquant votre position.\n\nCordialement,\n${sig}`}
-     :{to:to(mp+', MP for '+rid,'mp'),s:`Constituent in ${rid}: meeting request on AI safety`,b:`Dear ${mp},\n\nI live in ${hood} and I'm one of your constituents. I'm among the group asking to meet you about advanced AI; ${cap} sent our request today.\n\n${why}\n\nThe Prime Minister has proposed a Technology Stability Board for AI. As it takes shape, I'd like Canada to make sure it can actually stop dangerous development, not only monitor it.\n\nMy question: ${q}\n\nI hope you'll be able to meet us, and I'd be grateful for a reply with your position.\n\nSincerely,\n${sig}`},
-   request:fr?{to:to(mp+' (député et bureau de circonscription)','mp'),s:`Demande de rencontre : ${team.length||'[N]'} électeurs de ${rid}, sécurité de l'IA, 20 minutes`,b:`Bonjour ${mp},\n\nNous sommes ${team.length||'[N]'} de vos électeurs de ${rid} et nous aimerions vous rencontrer 20 minutes au sujet de la position du Canada sur l'IA avancée.\n\nLe premier ministre propose un Conseil de stabilité technologique. Nous aimerions connaître votre position sur ce qu'il devrait pouvoir faire.\n\nNous sommes disponibles ${win.slice(0,-1).join(' ; ')} ; ou ${win[win.length-1]}. Une rencontre virtuelle nous convient aussi, et nous rencontrerions volontiers votre personnel si vous n'êtes pas disponible.\n\nJe téléphonerai à votre bureau de circonscription le ${fmt(call,'fr')} pour fixer un moment.\n\nCordialement,\n${sig}\n\nÉlecteurs qui demandent la rencontre :\n${(team.length?team:['[Nom, code postal]']).map(x=>'- '+x).join('\n')}`}
-     :{to:to(mp+' (MP address and constituency office)','mp'),s:`Meeting request: ${team.length||'[N]'} ${cons(team.length)} in ${rid}, AI safety, 20 minutes`,b:`Dear ${mp},\n\n${team.length===1?`I am one of your constituents in ${rid}`:`We are ${team.length||'[N]'} of your constituents in ${rid}, listed below,`} and we would like 20 minutes with you about Canada's position on advanced AI.\n\nThe Prime Minister is proposing a Technology Stability Board. We'd like to hear where you stand on what it should be able to do.\n\nWe can meet ${win.slice(0,-1).join('; ')}; or ${win[win.length-1]}. Video works too, and we'd gladly meet your staff if you're unavailable.\n\nI'll phone your constituency office on ${fmt(call)} to find a time.\n\nSincerely,\n${sig}\n\nConstituents asking to meet:\n${(team.length?team:['[Name, postal code]']).map(x=>'- '+x).join('\n')}`},
-   lte:fr?{to:to('Le journal choisi, section opinions','media'),s:'Lettre : le Canada doit pouvoir freiner la course à la superintelligence',b:`[Date]\n\nObjet : votre article [titre, date]\n\nLe premier ministre propose un Conseil de stabilité technologique pour l'IA. Bonne idée, mais un organisme qui se contente de surveiller ne suffira pas.\n\n${why}\n\nJ'ai écrit à mon député, ${mp}, pour lui demander d'appuyer un traité international interdisant le développement de la superintelligence tant qu'on ne sait pas le faire de façon sûre. J'invite les lecteurs à en faire autant.\n\n${name}, ${hood}`}
-     :{to:to('The outlet\'s letters editor','media'),s:'Letter: Canada\'s AI board needs a brake, not just a dashboard',b:`Re: [article title, date]\n\nThe Prime Minister is proposing a global Technology Stability Board for AI. It's a good idea, but a body that only monitors incidents won't be enough.\n\n${why}\n\nI've written to my MP, ${mp}, asking them to back an international treaty that prohibits building superintelligence until it can be done safely and controllably. I hope other readers will do the same.\n\n${name}, ${hood}`},
-   senator:{to:to(s.tgt?'Senator '+s.tgt:'[Senator]','sen'),s:`Canada's Technology Stability Board and superintelligence`,b:`Dear Senator ${s.tgt||'[name]'},\n\nI'm a resident of ${hood} and I'm writing about Canada's role in governing advanced AI.\n\n${why}\n\nThe Prime Minister is proposing a Technology Stability Board. I'd like Canada to propose that any such body be mandated to prohibit the development of superintelligence until there is broad scientific consensus it can be done safely and controllably, and strong public buy-in.\n\nWould you consider raising this in the Senate, or supporting a committee study of frontier AI risk? I'd welcome 15 minutes with you or your staff.\n\nSincerely,\n${sig}`},
-   ally:{to:to(s.tgt||'[Supporter]','ally'),s:'Thank you for your stand on superintelligence',b:`Dear ${s.tgt||'[name]'},\n\nThank you for supporting the cross-party statement on superintelligence. It matters to people like me.\n\nOur group in ${c.name} is asking our MPs to meet us about this. Would you or your staff spare 15 minutes to tell us which colleagues are open to it, and how best to approach them?\n\nWith thanks,\n${sig}`},
-   thanks:fr?{to:to(mp,'mp'),s:`Merci pour la rencontre`,b:`Bonjour ${mp},\n\nMerci de nous avoir rencontrés au sujet de l'IA avancée. Nous avons apprécié [ce qui a été dit ou promis].\n\nComme convenu, [ce que le député a accepté de faire]. Pour la prochaine étape, accepteriez-vous [la prochaine demande : signer la déclaration multipartite, écrire au ministre de l'IA, ou soulever la question au caucus]?\n\nNous resterons en contact et nous vous transmettrons toute nouvelle information utile.\n\nCordialement,\n${sig}`}
-     :{to:to(mp,'mp'),s:`Thank you for meeting us`,b:`Dear ${mp},\n\nThank you for meeting us about advanced AI. We appreciated [what they said or offered].\n\nAs discussed, [what the MP agreed to do]. As a next step, would you be willing to [the next ask: add your name to the cross-party statement, write to the Minister of AI on our behalf, or raise it at caucus]?\n\nWe'll stay in touch and send anything useful as it comes up.\n\nWith thanks,\n${sig}`},
-   followup:fr?{to:to(mp,'mp'),s:`Suivi : ma question sur l'IA`,b:`Bonjour ${mp},\n\nMerci pour [votre réponse du (date) / l'attention portée à ma lettre du ${fmt(send,'fr')}].\n\nVotre réponse ne répondait pas à ma question précise, alors je la repose : ${q}\n\nUn oui ou un non suffit, et nous aimerions toujours vous rencontrer 20 minutes.\n\nCordialement,\n${sig}`}
-     :{to:to(mp,'mp'),s:`Following up: my question on AI`,b:`Dear ${mp},\n\nThank you for [your reply of (date) / taking my letter of ${fmt(send)}].\n\nIt didn't answer my specific question, so I'm asking it again: ${q}\n\nA yes or no is all I need, and we'd still welcome 20 minutes with you or your staff.\n\nSincerely,\n${sig}`},
-   leaders:{to:to('Prime Minister Carney, Minister Solomon and Minister Anand (copy your city\'s MPs)','lead'),s:`From ${c.name} residents: give the Technology Stability Board a brake`,b:`Dear Prime Minister, Minister Solomon and Minister Anand,\n\nWe are residents of ${c.name} writing together about the Technology Stability Board the Prime Minister has proposed.\n\nWe welcome it. We ask that Canada propose its mandate include a prohibition on developing superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public buy-in, binding every country able to build it, with each able to verify the others' compliance.\n\nWe would welcome a meeting with policy staff in your offices to discuss this.\n\nRespectfully,\n${name}, on behalf of the undersigned\n\n[Names and neighbourhoods of everyone signing]`}};
-  T.paper={...T.personal,to:to(mp+', by hand to the constituency office','mp'),b:(fr?`[Date]\n\n${mp}\nDéputé de ${rid}\n\n`:`[Date]\n\n${mp}\nMember of Parliament for ${rid}\n\n`)+T.personal.b.replace(fr?'vous a transmis notre demande aujourd\'hui':'sent our request today',fr?'vous a transmis notre demande':'sent our request')};
-  return{t:T[s.kind]||T.personal,r}}
-function renderWrite(){const s=ws(),c=city(s.city);
-  $('#w-riding').innerHTML='<option value="">Choose your riding…</option>'+c.ridings.map(r=>`<option ${s.riding===r.r?'selected':''}>${esc(r.r)}</option>`).join('');
-  const {t,r}=tpl(s);
-  $('#mpcard').innerHTML=r.r?`<div class="card" style="margin-bottom:18px"><h3>${r.mp?esc(r.mp):'Seat to check'}</h3><div>${esc(r.r)}${r.p?' · '+esc(r.p):''}</div>${r.n?`<div class="hint">${esc(r.n)}</div>`:''}<div class="row"><a href="${esc(profile(r))}" target="_blank" rel="noopener">Open the official profile to copy their email and office address</a></div></div>`:'';
-  const tw=['senator','ally'].includes(s.kind);$('#tgt-wrap').hidden=!tw;
-  if(tw){const list=s.kind==='senator'?sens(c.prov).map(x=>x.name):alliesFor(c.prov).map(a=>(a.role==='Senator'?'Senator ':'')+a.name+(a.role==='MP'?', MP':''));
-    $('#w-tgt-l').textContent=s.kind==='senator'?`Senator for ${PROVN[c.prov]||c.prov}`:'Supporter';
-    $('#w-tgt').innerHTML='<option value="">Choose…</option>'+list.map(x=>`<option ${s.tgt===x?'selected':''}>${esc(x)}</option>`).join('')}
-  $('#w-cap').closest('div').hidden=!['personal','paper'].includes(s.kind);
-  $('#o-to').innerHTML=`<b>To:</b> ${esc(t.to.who)}`+(t.to.how==='mp'&&r.r?` · <a href="${esc(profile(r))}" target="_blank" rel="noopener">email address on their profile</a>`:t.to.how==='sen'?' · <a href="https://sencanada.ca/en/senators/" target="_blank" rel="noopener">Senate directory</a>':'');
-  $('#o-subj').value=t.s;$('#o-body').value=t.b;
-  const steps={personal:['Write the “why” in your own words; delete anything that doesn\'t sound like you.','Copy your MP\'s email from their official profile, and the constituency office address too. Send to both.','Schedule it for 8 am on the send day, not right away.','Print and sign a copy for your captain\'s packet.'],
-   request:['List everyone in your riding who is writing, with postal codes.','Send to the MP\'s parl.gc.ca address and the constituency office.','Phone the constituency office the next business day and ask who handles the schedule.','Deliver a packet: this request, the signed letters, a one-page brief.','Take any yes: 15 minutes, a staffer, or video all count.'],
-   paper:['Print, sign, and add your full address so you count as a constituent.','Give it to your captain for the hand-delivered packet; no stamp needed.'],
-   lte:['Reply to a specific recent article and keep it near 150 words.','Check the outlet\'s submission page for limits and the address.','If published, send the link to your MP\'s office the same day.'],
-   senator:['Read the senator\'s profile and mention their work if it fits.','Send it from your personal email.'],
-   ally:['Keep it short and grateful.','Ask one specific thing: which colleagues are persuadable.'],
-   thanks:['Send within 48 hours of the meeting.','Restate exactly what they agreed to; then ask for the next step up.','Set your riding\'s stage in the organizer plan.'],
-   followup:['Wait about ten business days after your first letter.','Quote their reply if they sent one, then repeat your yes/no question.','Stay polite: the goal is a second chance at a meeting.'],
-   leaders:['Collect everyone\'s name and neighbourhood at the meetup.','Send from the lead\'s email, copied to every MP in your city.','Publish it as an open letter a week later.']};
-  $('#w-steps').innerHTML=(steps[s.kind]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}
-function syncWrite(){const s=ws();$('#w-city').value=s.city;$$('input[name=kind]').forEach(x=>x.checked=x.value===s.kind);$$('input[name=lang]').forEach(x=>x.checked=x.value===s.lang);['name','hood','cap','send','why'].forEach(f=>{$('#w-'+f).value=s[f]||''})}
-function bindWrite(){const s=ws();
-  $('#w-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');$('#w-city').value=s.city;
-  $('#kinds').innerHTML=KINDS.map(([k,l])=>`<label><input type="radio" name="kind" value="${k}" ${s.kind===k?'checked':''}><span>${esc(l)}</span></label>`).join('');
-  $$('input[name=lang]').forEach(x=>x.checked=x.value===s.lang);
-  ['name','hood','cap','send','why'].forEach(f=>{$('#w-'+f).value=s[f]||''});
-  const upd=()=>{const s=ws();s.city=$('#w-city').value;s.riding=$('#w-riding').value;if(!city(s.city).ridings.some(r=>r.r===s.riding))s.riding='';s.kind=($('input[name=kind]:checked')||{}).value||'personal';s.lang=($('input[name=lang]:checked')||{}).value||'en';s.tgt=$('#w-tgt').value;['name','hood','cap','send','why'].forEach(f=>s[f]=$('#w-'+f).value);saveW(s);renderWrite()};
-  ['#w-city','#w-riding','#w-tgt','#w-name','#w-hood','#w-cap','#w-send','#w-why'].forEach(id=>$(id).addEventListener('input',upd));
-  $('#kinds').addEventListener('change',upd);$('#langs').addEventListener('change',upd);
-  $('#w-postal').addEventListener('input',e=>{const v=e.target.value.replace(/\s+/g,'').toUpperCase();$('#w-look').href=v.length>=6?'https://www.ourcommons.ca/members/en/search?searchText='+encodeURIComponent(v):'https://www.ourcommons.ca/members/en';$('#w-look').textContent=v.length>=6?`Look up ${v} on ourcommons.ca`:'Look up my MP on ourcommons.ca'});
-  const cp=(sel,msg)=>navigator.clipboard.writeText($(sel).value).then(()=>{$('#c-msg').textContent=msg},()=>{$('#c-msg').textContent='Copy blocked: select the text and copy it'});
-  $('#c-subj').onclick=()=>cp('#o-subj','Subject copied');$('#c-body').onclick=()=>cp('#o-body','Message copied');
-  renderWrite()}
-
-/* router */
-function route(){const h=location.hash.slice(1);const v=h.startsWith('p-')?'me':['plan','write','ask'].includes(h)?h:'plan';
-  ['plan','write','ask','me'].forEach(k=>{$('#v-'+k).hidden=k!==v});$$('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='write')renderWrite();if(v==='plan')renderPlan();if(v==='me')renderMe();window.scrollTo(0,0)}
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('#loading').hidden=true;$('#q-en').textContent=Q.en;bindPlan();bindWrite();route();addEventListener('hashchange',route)})
- .catch(()=>{$('#loading').innerHTML='<p>The riding data didn\'t load. Reload the page; if it persists, use <a href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">ourcommons.ca</a> to find your MP.</p>'});
+/* ========== ROUTER ========== */
+function route(){const h=location.hash.slice(1);
+  if(h.startsWith('m-')){try{const m=dec(h.slice(2));const G=gs();if(G.d!==m.d||G.c!==m.c){gsave({...GDEF,c:m.c,prov:city(m.c).prov,d:m.d,here:'meetup'})}}catch(e){}history.replaceState(null,'','#go');}
+  const k=location.hash.slice(1);const v=k.startsWith('p-')?'me':['go','plan','write','ask'].includes(k)?k:'go';
+  ['go','plan','write','ask','me'].forEach(x=>{$('#v-'+x).hidden=x!==v});$$('nav a').forEach(a=>{if(a.dataset.v===v||(v==='write'&&a.dataset.v==='go'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='go')renderGo();if(v==='plan')renderPlan();if(v==='me')renderMe();if(v==='write')syncWrite();window.scrollTo(0,0)}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const[k,c]of Object.entries(D.cities))for(const row of c.ridings)RIDX.set(norm(row.r),{c:k,row});
+  $('#loading').hidden=true;$('#q-en').textContent=Q.en;bindPlan();bindWrite();route();addEventListener('hashchange',route)})
+ .catch(()=>{$('#loading').innerHTML='<p>The data didn\'t load. Reload the page; if it persists, use <a href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">ourcommons.ca</a> to find your MP.</p>'});
 }
 </script>
 </body>
