@@ -121,6 +121,9 @@ textarea.body{min-height:340px;font-size:16px}textarea.small{min-height:150px;fo
 .roles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.rcard{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:var(--sh)}.rcard .rn{display:inline-block;background:var(--orange);border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}.rcard h3{margin:10px 0 8px;font-size:1.25rem}.rcard ol{margin:0;padding-left:18px;display:grid;gap:8px}
 .ros{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ros li{display:grid;grid-template-columns:56px 1fr;gap:10px}.ros b{color:var(--deep)}
 @media(max-width:560px){.ad{grid-template-columns:1fr;gap:2px}}
+.pick2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.pick{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,30px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}.pick.join{background:var(--orange);color:#17130E}.pick.join .k{color:#17130E;opacity:.75}.pick.join input{background:var(--paper)}
+.pick h2{margin:2px 0 0;font-size:clamp(1.5rem,3vw,2rem)}.pick p{margin:0 0 8px}.pick .big{margin-top:auto;align-self:stretch}.pick label{margin-top:4px}
 .save{border-top:1.5px solid var(--hair);padding-top:18px;margin-top:24px}
 /* role card (personal page) */
 .role{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
@@ -209,9 +212,15 @@ footer p{margin-top:22px;font-size:13.5px;max-width:80ch}footer a{color:#17130E}
 </div></div>
 
 <div id="v-plan" hidden>
- <div class="hero"><h1>Write as a group</h1><p>One organizer. Everyone else scans the code and gets their letters.</p></div>
+ <div class="hero"><h1>Write as a group</h1><p>One organizer runs the meetup. Everyone else just starts their letters.</p></div>
+ <div class="pick2">
+  <div class="pick join"><span class="k">Most people</span><h2>I'm joining a meetup</h2><p>Scan the code at the door, or start here.</p><label for="j-date">Meetup date</label><input id="j-date" type="date"><button class="pill pill-ink big" id="j-go">Start my letters</button></div>
+  <div class="pick"><span class="k">One person</span><h2>I'm the organizer</h2><p>Get the door code and your checklist.</p><button class="pill pill-line big" id="o-go" aria-expanded="false" aria-controls="org">Set up the meetup</button></div>
+ </div>
+ <div id="org" hidden>
  <div class="inputs"><div><label for="p-city">City</label><select id="p-city"></select></div><div><label for="p-date">Meetup date</label><input id="p-date" type="date"></div></div>
  <div id="plan-out"></div>
+ </div>
 </div>
 
 <div id="v-ask" hidden><div class="go" style="max-width:820px">
@@ -465,7 +474,7 @@ function bindWrite(){$('#w-city').innerHTML='<option value="">City…</option>'+
 const STAGES=['Not contacted','Request sent','Meeting booked','Met','On record','Acting'];
 const PDEF={city:'ottawa',team:40,date:'',here:{},stage:{}};
 const ps=()=>store.get('pai-plan',PDEF),psave=s=>store.set('pai-plan',s);
-function renderPlan(){const s=ps(),c=city(s.city),meet=pd(s.date)||add(new Date(),4),t=timeline(meet),rs=c.ridings;
+function renderPlan(){const s=ps(),c=city(s.city),meet=pd(s.date)||nextSat(),t=timeline(meet),rs=c.ridings;
   const stg=r=>+s.stage[r.r]||0,link=SHARE_BASE+'#m-'+enc({d:iso(meet)}),S=fmt(t.send);
   $('#plan-out').innerHTML=`<section class="blk"><div class="door"><div><span class="k">Show this at the door</span><h2>Everyone scans this</h2><p>They type their name and postal code. The app gives them two letters: one to their own MP, and one to a newspaper, senator or MP who hasn't signed the ControlAI statement, picked at random. Each comes with the email and mailing address. They email both on Monday morning and hand you signed paper copies to mail.</p><div class="row"><button class="pill pill-ink" id="p-copy">Copy the link</button><span class="copied" id="p-cm" aria-live="polite"></span></div></div><div class="qr" id="p-qr" aria-label="QR code for the meetup link"></div></div></section>
   <section class="blk"><h2>Your job as the organizer</h2><ol class="joblist">
@@ -480,9 +489,15 @@ function renderPlan(){const s=ps(),c=city(s.city),meet=pd(s.date)||add(new Date(
   $('#p-copy').onclick=()=>copy(link,$('#p-cm'),'Link copied');
   const pre=k=>()=>{const w=ws();Object.assign(w,{c:s.city,prov:c.prov,kind:k,N:'',cityName:c.name,d:iso(meet)});saveW(w);syncWrite()};$('#p-press').onclick=pre('press');$('#p-group').onclick=pre('leaders');
   $$('#plan-out .stg').forEach(x=>x.onchange=()=>{const s=ps();s.stage[x.dataset.stg]=+x.value;psave(s);renderPlan();$('#plan-out .fold').open=true})}
+const nextSat=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((6-d.getDay()+7)%7));return d};
 function bindPlan(){const s=ps();$('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
-  $('#p-city').value=s.city;if(!s.date){s.date=iso(add(new Date(),4));psave(s)}$('#p-date').value=s.date;
-  const upd=()=>{const s=ps();s.city=$('#p-city').value;s.date=$('#p-date').value;psave(s);renderPlan()};
+  $('#p-city').value=s.city;if(!s.date){s.date=iso(nextSat());psave(s)}$('#p-date').value=s.date;$('#j-date').value=s.date;
+  const showOrg=on=>{$('#org').hidden=!on;$('#o-go').setAttribute('aria-expanded',on);$('#o-go').textContent=on?'Hide the organizer tools':'Set up the meetup'};
+  showOrg(s.mode==='org');
+  $('#o-go').onclick=()=>{const s=ps();s.mode=s.mode==='org'?'':'org';psave(s);showOrg(s.mode==='org');if(s.mode==='org')$('#org').scrollIntoView({behavior:'smooth',block:'start'})};
+  $('#j-date').addEventListener('input',e=>{const s=ps();s.date=e.target.value;psave(s);$('#p-date').value=s.date;renderPlan()});
+  $('#j-go').onclick=()=>{const d=$('#j-date').value||iso(nextSat());location.hash='#m-'+enc({d})};
+  const upd=()=>{const s=ps();s.city=$('#p-city').value;s.date=$('#p-date').value;psave(s);$('#j-date').value=s.date;renderPlan()};
   ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));renderPlan()}
 
 /* ========== ROUTER ========== */
