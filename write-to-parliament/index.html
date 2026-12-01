@@ -374,7 +374,7 @@ function renderRoster(force){const s=planState(),rs=city(s.city).ridings,n=Math.
   if(!force&&rosterCity===s.city&&have<=s.roster.length&&have>0){box.insertAdjacentHTML('beforeend',s.roster.slice(have).map((m,j)=>rowHTML(m,have+j,rs)).join(''));return}
   rosterCity=s.city;box.innerHTML=s.roster.map((m,i)=>rowHTML(m,i,rs)).join('')}
 function bindPlan(){const s=planState();
-  $('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} ridings)</option>`).join('');
+  $('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} riding${v.ridings.length===1?'':'s'})</option>`).join('');
   $('#p-city').value=s.city;$('#p-team').value=s.team;if(!s.date){s.date=iso(add(new Date(),4));savePlan(s)}$('#p-date').value=s.date;
   const upd=()=>{const s=planState();s.city=$('#p-city').value;s.team=$('#p-team').value;s.date=$('#p-date').value;savePlan(s);renderRoster();renderPlan()};
   ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));$('#p-team').addEventListener('change',upd);$('#p-team').addEventListener('input',()=>{const s=planState();s.team=$('#p-team').value;savePlan(s);renderPlan()});
