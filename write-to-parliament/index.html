@@ -5,107 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write to Parliament: AI campaign kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm, competent organizer's field kit; plain words, no alarm.
-   IDEA: a riding canvass sheet: the plan is the page, every row a real person and a real office.
-   PICTURE: the live tool itself: city, team, date in, assignments and timeline out.
-   COLOUR and TYPE: white and ink with PauseAI orange as the one accent; Inter Tight headings, Inter body.
-   LAYOUT: tabs, one input band, then results in a single calm column; tables stack on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f1eeea);--mute:light-dark(#5f5a55,#a8a29b);--line:light-dark(#e6e1db,#2d2a27);--soft:light-dark(#fff4e6,#2a1f12);--acc:#ff8a00;--acc-ink:light-dark(#a44f00,#ffb35c);--card:light-dark(#faf8f5,#1a1817);--ok:light-dark(#1f7a4a,#6fd39d);--warn:light-dark(#9a4b00,#ffb35c)}
+/* VOICE: calm, premium, trustworthy, in the Corner Site Co. benchmark manner (Apple, Stripe, Google calm).
+   IDEA: a civic product page: the tool itself is the hero, framed like a well-made app.
+   PICTURE: the working planner, letter writer and role card, set on white surfaces with soft layered shadows.
+   COLOUR and TYPE: navy ink #0b1b2e on near-white, ocean blue #0a66e8 for action, PauseAI amber only on the mark; Inter tight-tracked, Instrument Serif italic accents.
+   LAYOUT: frosted sticky nav, kicker + two-tone headline, generous section rhythm, one calm column, pill controls. */
+:root{color-scheme:light dark;
+  --ink:light-dark(#0b1b2e,#eef3fa);--ink2:light-dark(#31445a,#c3cfdd);--muted:light-dark(#5a6b7e,#93a3b6);--grey:light-dark(#8493a5,#6f8096);
+  --line:light-dark(#d9e2ec,#25344a);--hair:light-dark(rgba(11,27,46,.09),rgba(255,255,255,.08));
+  --bg:light-dark(#fbfcfe,#08111d);--mist:light-dark(#f2f6fb,#0d1828);--sky:light-dark(#e7f1fd,#0f2340);--surf:light-dark(#ffffff,#101d2f);
+  --ocean:#0a66e8;--ocean-d:#0952bd;--link:light-dark(#0a5cd3,#6aa8ff);--amber:#F2A93B;--ok:light-dark(#0c7a3c,#5fd394);--okbg:light-dark(#e2f6ea,#0f2a1d);--warn:light-dark(#8a5300,#f2b45c);--warnbg:light-dark(#fdf1de,#2c200c);
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sh1:0 0 0 1px light-dark(rgba(11,27,46,.06),rgba(255,255,255,.06)),0 1px 2px rgba(11,27,46,.05),0 12px 28px -14px light-dark(rgba(9,60,140,.22),rgba(0,0,0,.6));
+  --sh2:0 0 0 1px light-dark(rgba(11,27,46,.06),rgba(255,255,255,.07)),0 2px 4px rgba(11,27,46,.05),0 28px 60px -28px light-dark(rgba(9,60,140,.38),rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.01em}
-h2{font-size:24px;font-weight:700;margin:0 0 10px}
-h3{font-size:17px;font-weight:700;margin:0 0 6px}
-a{color:var(--acc-ink)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
-header{border-bottom:1px solid var(--line)}
-.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px "Inter Tight",sans-serif}
-.brand i{display:inline-flex;gap:3px}.brand i b{width:5px;height:18px;background:var(--acc);border-radius:1px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
-.hero{padding:clamp(22px,3vw,40px) 0 8px}
-.hero p{color:var(--mute);max-width:64ch;margin:10px 0 0;font-size:17px}
-.band{padding:18px 0 40px}
-.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;background:var(--soft);border-radius:14px;padding:18px;margin:16px 0 22px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.hint{font-size:13px;color:var(--mute);margin-top:4px}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-textarea{min-height:120px;resize:vertical;line-height:1.5}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 16px;min-height:44px;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink)}
-button.sm{min-height:36px;padding:6px 12px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 26px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat b{display:block;font:800 clamp(26px,3.4vw,34px) "Inter Tight",sans-serif;line-height:1}
-.stat span{font-size:14px;color:var(--mute)}
-section.blk{margin:0 0 34px}
-.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-optical-sizing:auto;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5;letter-spacing:-.011em;overflow-x:clip}
+.glow{position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;z-index:0;background:radial-gradient(60% 80% at 100% 0%,light-dark(#cfe4ff,#0f2c55) 0%,light-dark(rgba(207,228,255,.5),rgba(15,44,85,.45)) 32%,transparent 64%),radial-gradient(40% 50% at 0% 10%,light-dark(rgba(242,169,59,.12),rgba(242,169,59,.06)),transparent 70%)}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{margin:0;font-weight:600;color:inherit;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,62px);line-height:1.04;letter-spacing:-.04em}
+h1 span,h2 span{color:var(--grey)}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.032em;margin:0 0 12px}
+h3{font-size:clamp(19px,1.8vw,21px);line-height:1.22;letter-spacing:-.022em;margin:0 0 6px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(10,102,232,.55);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:30;background:light-dark(rgba(251,252,254,.78),rgba(8,17,29,.75));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.022em;white-space:nowrap}
+.brand i{display:inline-flex;gap:3px}.brand i b{width:4.5px;height:16px;background:var(--amber);border-radius:2px}
+nav{display:flex;gap:2px;padding:3px;border-radius:999px;background:light-dark(rgba(11,27,46,.05),rgba(255,255,255,.06))}
+nav a{color:var(--ink2);padding:0 16px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current=page]{background:var(--surf);color:var(--ink);box-shadow:var(--sh1)}
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(20px,3vw,36px)}
+.kick{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.008em;color:var(--ocean);margin-bottom:16px}
+.kick::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;flex:none}
+.hero p{margin:20px 0 0;max-width:600px;font-size:clamp(18px,1.7vw,21px);line-height:1.42;color:var(--ink2);letter-spacing:-.016em;text-wrap:pretty}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;background:var(--surf);border-radius:24px;padding:clamp(20px,2.6vw,30px);margin:8px 0 clamp(48px,6vw,72px);box-shadow:var(--sh2)}
+label{display:block;font-weight:600;font-size:14px;letter-spacing:-.006em;margin-bottom:8px;color:var(--ink)}
+.hint{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:6px;text-wrap:pretty}
+input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 15px;min-height:50px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(10,102,232,.16)}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+button{font:inherit;font-size:16px;font-weight:500;letter-spacing:-.012em;border-radius:999px;border:0;background:var(--ocean);color:#fff;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 22px -10px rgba(10,102,232,.7);transition:background-color .25s,transform .25s var(--ease),box-shadow .25s}
+button:hover{background:var(--ocean-d)}button:active{transform:scale(.97)}
+button.ghost{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.ghost:hover{background:var(--mist)}
+button.sm{min-height:38px;padding:0 16px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin:0 0 clamp(40px,5vw,64px)}
+.stat{background:var(--surf);border-radius:20px;padding:20px 20px 18px;box-shadow:var(--sh1)}
+.stat b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat b small{font-size:.48em;color:var(--grey);font-weight:600;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+section.blk{margin:0 0 clamp(48px,6vw,80px)}
+.lead{color:var(--muted);margin:0 0 20px;max-width:680px;font-size:17px;text-wrap:pretty}
+.scroll{overflow-x:auto;background:var(--surf);border-radius:20px;box-shadow:var(--sh1);padding:6px 6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.n{text-align:right;white-space:nowrap}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.tag.hot{background:var(--acc);border-color:var(--acc);color:#1a0d00}
-.tag.ok{color:var(--ok);border-color:currentColor;background:transparent}
-.tag.warn{color:var(--warn);border-color:currentColor;background:transparent}
-.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--acc)}
-.tl li{display:grid;grid-template-columns:13.5em minmax(0,1fr);gap:14px;padding:8px 0 8px 14px}
-.tl time{font-weight:700}
-.note{border-left:3px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.card ul{margin:6px 0 0;padding-left:18px}.card li{margin:3px 0}
-.roster{display:grid;gap:8px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--ink2);white-space:nowrap}
+.tag.hot{background:var(--ocean);color:#fff}
+.tag.ok{color:var(--ok);background:var(--okbg)}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.tl{list-style:none;padding:8px 0;margin:0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
+.tl li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:18px;padding:14px 22px;position:relative}
+.tl li+li{border-top:1px solid var(--hair)}
+.tl time{font-weight:600;letter-spacing:-.014em;font-variant-numeric:tabular-nums}
+.tl li:first-child time{color:var(--ocean)}
+.note{background:var(--sky);color:var(--ink);padding:14px 18px;border-radius:16px;margin:16px 0;font-size:15px;text-wrap:pretty}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--surf);border-radius:20px;padding:22px 24px;box-shadow:var(--sh1)}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:5px 0}
+.roster{display:grid;gap:10px;background:var(--surf);border-radius:20px;padding:16px;box-shadow:var(--sh1)}
 .rrow{display:grid;grid-template-columns:2em minmax(0,1.2fr) minmax(0,.8fr) auto minmax(0,1.6fr) auto;gap:8px;align-items:center}
-.rrow .ix{color:var(--mute);font-size:14px;text-align:right}
-.rrow .fd{font-weight:600;font-size:14px;padding:0 4px}
-.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#1a0d00;font-size:17px;margin-right:10px;vertical-align:2px}
-.role{border:2px solid var(--ink);border-radius:16px;overflow:hidden}
-.role .hd{background:var(--ink);color:var(--bg);padding:18px 20px}
-.role .hd h2{margin:0;font-size:clamp(24px,3.4vw,34px)}
-.role .hd p{margin:6px 0 0;opacity:.8}
-.role .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.role .job{padding:18px 20px;border-top:1px solid var(--line)}
-.role .job+.job{border-left:1px solid var(--line)}
-.role .job .k{font-size:13px;font-weight:700;color:var(--acc-ink);text-transform:none;margin-bottom:4px}
-.role .job h3{font-size:21px;margin-bottom:8px}
-.role .job ol{margin:8px 0 0;padding-left:20px}.role .job li{margin:4px 0}
-.role .ft{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.pc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.pc b{font-size:16px}.pc .r{font-size:14px;color:var(--mute)}.pc .j{font-size:14px}
-.pc button{margin-top:auto;align-self:flex-start}
+.rrow input,.rrow select{min-height:44px;font-size:16px;padding-block:9px}
+.rrow .ix{color:var(--grey);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.rrow .fd{font-weight:600;font-size:14px;padding:0 6px}
+.rrow .del{min-width:38px;padding:0;color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--ocean);font-size:16px;font-weight:600;margin-right:12px;vertical-align:4px;letter-spacing:0}
+.role{background:var(--surf);border-radius:24px;overflow:hidden;box-shadow:var(--sh2)}
+.role .hd{padding:26px 28px 22px;background:radial-gradient(80% 140% at 100% 0%,light-dark(#cfe4ff,#123360),transparent 60%),var(--mist)}
+.role .hd h2{margin:0;font-size:clamp(28px,3.6vw,42px)}
+.role .hd p{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.role .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.role .job{padding:24px 28px;border-top:1px solid var(--hair)}
+.role .job+.job{border-left:1px solid var(--hair)}
+.role .job .k{display:inline-flex;font-size:12px;font-weight:600;color:var(--ocean-d);background:var(--sky);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.role .job h3{font-size:clamp(21px,2.2vw,25px);letter-spacing:-.026em;margin-bottom:10px}
+.role .job ol{margin:10px 0 0;padding-left:20px;color:var(--ink2)}.role .job li{margin:7px 0}.role .job li b{color:var(--ink)}
+.role .job p{color:var(--ink2);margin:8px 0}
+.role .ft{padding:18px 28px;border-top:1px solid var(--hair);display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--mist)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.pc{background:var(--surf);border-radius:18px;padding:16px 18px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:5px}
+.pc b{font-size:17px;font-weight:600;letter-spacing:-.02em}.pc .r{font-size:14px;color:var(--muted)}.pc .j{font-size:14.5px;color:var(--ink2)}
+.pc button{margin-top:10px;align-self:flex-start}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{margin:0;font-weight:500}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
-.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.out{border:2px solid var(--ink);border-radius:14px;padding:16px;margin-top:8px}
-.out .to{font-size:15px;margin-bottom:10px}
-.out textarea{min-height:360px;font-size:15px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink2);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,color .2s,box-shadow .2s}
+.chips input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
+.chips input:focus-visible+span{outline:3px solid rgba(10,102,232,.55);outline-offset:3px}
+.out{background:var(--surf);border-radius:24px;padding:clamp(20px,2.6vw,28px);margin-top:20px;box-shadow:var(--sh2)}
+.out .to{font-size:15px;margin-bottom:14px;color:var(--ink2)}
+.out textarea{min-height:380px;font-size:16px;background:var(--mist);border-color:transparent}
+.out input{background:var(--mist);border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .copied{color:var(--ok);font-weight:600;font-size:14px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1a0d00;font:700 14px "Inter Tight";display:grid;place-items:center}
-blockquote{margin:12px 0;padding:14px 18px;border-radius:12px;background:var(--soft);font-size:17px}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
-.scroll{overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:6px 0;margin:0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
+.steps li{counter-increment:s;padding:14px 22px 14px 66px;position:relative;color:var(--ink2)}
+.steps li+li{border-top:1px solid var(--hair)}
+.steps li::before{content:counter(s);position:absolute;left:22px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--ocean);font-weight:600;font-size:14px;display:grid;place-items:center}
+blockquote{margin:14px 0 18px;padding:26px 30px;border-radius:24px;background:var(--surf);box-shadow:var(--sh2);font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.005em;color:var(--ink)}
+footer{background:var(--mist);border-top:1px solid var(--hair);padding:28px 0 40px;color:var(--muted);font-size:13px;line-height:1.55;margin-top:40px}
+.ladder{list-style:none;counter-reset:l;margin:0;padding:6px 0;background:var(--surf);border-radius:20px;box-shadow:var(--sh1)}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:18px;align-items:center;padding:16px 22px 16px 70px;position:relative}
+.ladder li+li{border-top:1px solid var(--hair)}
+.ladder li::before{content:counter(l);position:absolute;left:22px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--ocean);font-weight:600;display:grid;place-items:center}
+.ladder li.done::before{content:"✓";background:var(--ok);color:#fff}
+.ladder b{font-size:18px;letter-spacing:-.02em}.ladder p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ladder .lv{text-align:right}.ladder .lv b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1}.ladder .lv small{font-size:.5em;color:var(--grey)}.ladder .lv span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.ladder .lv .tag{display:inline-flex;margin:0;font-size:12px;color:var(--ocean-d);background:var(--sky)}
 [hidden]{display:none!important}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.rrow{grid-template-columns:1.4em minmax(0,1fr) minmax(0,1fr) auto;row-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}.rrow .rid{grid-column:2/4}.rrow .del{grid-column:4/5}.role .job+.job{border-left:0}.tl li{grid-template-columns:1fr;gap:2px}}
-@media(prefers-reduced-motion:no-preference){.out{transition:border-color .2s}}
+@media(max-width:600px){.wrap{padding:0 16px}nav a{padding:0 12px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}
+ .rrow{grid-template-columns:1.4em minmax(0,1fr) minmax(0,1fr) auto;row-gap:6px;padding-bottom:10px;border-bottom:1px solid var(--hair)}.rrow .rid{grid-column:2/4}.rrow .del{grid-column:4/5}
+ .tl li{grid-template-columns:1fr;gap:2px}.ladder li{grid-template-columns:1fr;padding-left:62px}.ladder .lv{text-align:left}.role .job+.job{border-left:0}.role .hd,.role .job,.role .ft{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:no-preference){.out,.role,.card{transition:box-shadow .3s var(--ease)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 <header><div class="wrap top">
   <div class="brand"><i aria-hidden="true"><b></b><b></b></i>Write to Parliament</div>
   <nav aria-label="Sections">
@@ -121,7 +160,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 <!-- PLAN -->
 <div id="v-plan" hidden>
   <div class="hero">
-    <h1>Turn your team into meetings with every MP in your city</h1>
+    <div class="kick">For organizers</div>
+    <h1>Turn your team into meetings <span>with every MP in your city.</span></h1>
     <p>Pick your city, say how many people you have and when you'll meet to write. You get who writes to whom, in what format, on which day, plus every office and outlet worth contacting.</p>
   </div>
   <div class="inputs">
@@ -150,7 +190,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 <!-- WRITE -->
 <div id="v-write" hidden>
   <div class="hero">
-    <h1>Write your letter in five minutes</h1>
+    <div class="kick">For volunteers</div>
+    <h1>Write your letter <span>in <em>five</em> minutes.</span></h1>
     <p>Find your MP, pick what you're writing, add two sentences about why it matters to you. The draft below updates as you type. Change anything you like: letters in your own words carry the most weight.</p>
   </div>
   <div class="inputs">
@@ -184,7 +225,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 <!-- ASK -->
 <div id="v-ask" hidden>
   <div class="hero">
-    <h1>One ask, said the same way by everyone</h1>
+    <div class="kick">The ask</div>
+    <h1>One ask, <span>said the same way by everyone.</span></h1>
     <p>Every message asks for two things: a 20-minute meeting, and Canada's support for an international agreement that stops the race to superintelligence.</p>
   </div>
   <section class="blk">
@@ -266,7 +308,8 @@ function roles(n){const r=[];const push=(k,c)=>{for(let i=0;i<c&&r.length<n;i++)
 const ROLE={lead:'Campaign lead',oped:'Write an op-ed',lte:'Write a letter to the editor',senator:'Write to a senator',ally:'Thank a supporter and ask for advice',committee:'Write to a committee member',pitch:'Pitch reporters',tracker:'Keep the tracker',buddy:'Buddy reader',recruit:'Recruit 2 neighbours'};
 const ROLEHOW={lead:'Send the group letter to the PM and Ministers Solomon and Anand, signed by the whole team and copied to your city\'s MPs. Then keep in touch with PauseAI Canada and the Coalition for an AI Treaty.',oped:'Up to 700 words for The Hill Times, or your city paper. Angle: the PM\'s AI board needs a brake, not just a dashboard.',lte:'About 150 words replying to a recent article, naming your MP. Check the paper\'s submission page for limits.',senator:'One researched letter. Ask them to raise it in the Senate or back a committee study.',ally:'They already back an international prohibition. Thank them and ask which of your MPs are persuadable.',committee:'Cite the member\'s own committee work on AI and ask them to raise loss-of-control risk.',pitch:'Send a four-line pitch to two or three reporters covering AI policy once there\'s news: a meeting held or an MP on record.',tracker:'Keep one shared sheet: who sent, who called, which offices replied, meetings booked.',buddy:'Read every draft before it goes: constituent line, the meeting line, one question, no copied sentences.',recruit:'Ask two friends or family in your riding to send their MP three sentences of their own.'};
 const WRITEKIND={lead:'leaders',oped:'lte',lte:'lte',senator:'senator',ally:'ally'};
-function planState(){const s=store.get('pai-plan',{city:'ottawa',team:40,date:'',roster:[]});s.roster=s.roster||[];return s}
+function planState(){const s=store.get('pai-plan',{city:'ottawa',team:40,date:'',roster:[],stage:{}});s.roster=s.roster||[];s.stage=s.stage||{};return s}
+const STAGES=['Not contacted','Request sent','Meeting booked','Met','On record','Acting'];
 function savePlan(s){store.set('pai-plan',s)}
 function model(){
   const s=planState(),c=city(s.city),n=Math.max(1,+s.team||1),meet=pd(s.date)||add(new Date(),4),t=timeline(meet);
@@ -329,7 +372,16 @@ function renderPlan(){const M=model(),{c,n,meet,t,rs,R,by,capOf,people,caps,asg,
   renderFinder(M);
   const covered=R.length?rs.filter(r=>by[r.r]&&by[r.r].length).length:Math.min(rs.length,Math.floor(n/3));
   const cnt=k=>rl.filter(x=>x===k).length;
-  let h=`<div class="stats">
+  const stg=r=>+M.s.stage[r.r]||0,atLeast=k=>rs.filter(r=>stg(r)>=k).length,N=rs.length,goal=f=>Math.max(1,Math.round(N*f));
+  const L=[['Be heard','Every riding gets a joint meeting request backed by 5+ constituent emails, plus letters to the editor naming your MPs.',atLeast(1),N,'Request sent'],
+   ['Get in the room','Meetings with MPs or their staff. Captains call twice, drop off a packet, and take any yes.',atLeast(3),goal(2/3),'Met'],
+   ['Get them on record','A written position, or their name on the cross-party statement. Ask in the meeting; follow up within 48 hours.',atLeast(4),Math.max(1,goal(.25)),'On record'],
+   ['Get them acting','The MP writes to the Minister of AI, raises it in caucus, asks in committee or Question Period, or sponsors your e-petition.',atLeast(5),1,'Acting'],
+   ['Change policy','Canada proposes that the Technology Stability Board can stop the race to superintelligence. That takes many cities climbing this ladder: share this kit with other chapters.',null,null,'']];
+  let h=`<section class="blk"><h2>The path to policy</h2><p class="lead">Each step makes the next one possible. Most groups stop at step 1; the influence comes from climbing. Targets are for the next six weeks.</p><ol class="ladder">${L.map(([t,d,v,g,stage],i)=>`<li class="${v!=null&&v>=g?'done':''}"><div><b>${t}</b><p>${d}</p></div><div class="lv">${v==null?'<span class="tag">The goal</span>':`<b>${v}<small> / ${g}</small></b><span>${g===1?'riding':'ridings'} at “${stage}”</span>`}</div></li>`).join('')}</ol>
+   <div class="grid2" style="margin-top:16px"><div class="card"><h3>After every meeting</h3><ol style="margin:8px 0 0;padding-left:20px;color:var(--ink2)"><li>Debrief within the hour: what they said, what they agreed to.</li><li>Thank-you within 48 hours that restates it and asks for the next step (“Write my letter” → Thank-you after a meeting).</li><li>Set the riding's stage below.</li><li>Follow up in two weeks if nothing moved.</li></ol></div>
+   <div class="card"><h3>Spread the message every week</h3><ol style="margin:8px 0 0;padding-left:20px;color:var(--ink2)"><li>One letter to the editor naming a local MP.</li><li>Every person recruits two neighbours.</li><li>Send each published piece to the MP's office the same day.</li><li>Pitch reporters when you have news: a meeting held, an MP on record.</li></ol></div></div></section>`;
+  h+=`<div class="stats">
    <div class="stat"><b>${covered}<small style="font-size:.5em;font-weight:700"> / ${rs.length}</small></b><span>${R.length?'ridings with at least one checked-in person':'ridings you could cover with 3+ people each'}</span></div>
    <div class="stat"><b>${covered}</b><span>joint meeting requests</span></div>
    <div class="stat"><b>${people.length}</b><span>personal emails to their own MP</span></div>
@@ -347,10 +399,10 @@ function renderPlan(){const M=model(),{c,n,meet,t,rs,R,by,capOf,people,caps,asg,
   h+=`<section class="blk"><h2>Everyone's jobs</h2><p class="lead">Everyone emails their own MP; captains also run their riding's meeting request. Job 2 is spread across the team so no office gets flooded.</p>
    <div class="row" style="margin:0 0 12px"><button class="sm" id="alllinks">Copy everyone's personal links</button><span id="al-msg" class="copied" aria-live="polite"></span></div>
    <div class="people">${people.map((p,i)=>{const cap=caps.has(p.name),k=asg.get(p);return`<div class="pc"><b>${esc(p.name)}</b><span class="r">${p.riding?esc(p.riding):p.anon?'Not checked in yet':'Riding not picked'}</span><span class="j">${cap?'<span class="tag hot">Captain</span> ':''}${esc(ROLE[k])}${tmap.get(p)?': '+esc(tmap.get(p)):''}</span>${p.anon?'':`<button class="ghost sm" data-pl="${i}">Copy their link</button>`}</div>`}).join('')}</div></section>`;
-  h+=`<section class="blk"><h2>Ridings and MPs in ${esc(c.name)}</h2><p class="lead">One joint meeting request per riding, backed by personal emails from everyone who lives there. The first person checked in for a riding is its captain; reorder rows to change that.</p>
-   <div class="scroll"><table class="stack"><thead><tr><th>Riding</th><th>MP</th><th>Party</th><th>Checked in</th><th>Captain</th><th>Status</th></tr></thead><tbody>${rs.map(r=>{const k=(by[r.r]||[]).length;
+  h+=`<section class="blk"><h2>Ridings and MPs in ${esc(c.name)}</h2><p class="lead">One joint meeting request per riding, backed by personal emails from everyone who lives there. The first person checked in for a riding is its captain. Update each riding's stage as you go: it drives the scoreboard above.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Riding</th><th>MP</th><th>Party</th><th>Checked in</th><th>Captain</th><th>Team</th><th>Stage</th></tr></thead><tbody>${rs.map(r=>{const k=(by[r.r]||[]).length;
    const st=!r.mp?'<span class="tag warn">Check seat</span>':k>=3?'<span class="tag ok">Request ready</span>':k>0?'<span class="tag">Recruit '+(3-k)+' more</span>':'<span class="tag warn">No one yet</span>';
-   return`<tr><td>${esc(r.r)}${r.n?`<div class="hint">${esc(r.n)}</div>`:''}</td><td>${r.mp?`<a href="${esc(profile(r))}" target="_blank" rel="noopener">${esc(r.mp)}</a>`:'—'}</td><td>${esc(r.p||'')}</td><td class="n">${k}</td><td>${esc(capOf[r.r]||'')}</td><td>${st}</td></tr>`}).join('')}</tbody></table></div></section>`;
+   return`<tr><td>${esc(r.r)}${r.n?`<div class="hint">${esc(r.n)}</div>`:''}</td><td>${r.mp?`<a href="${esc(profile(r))}" target="_blank" rel="noopener">${esc(r.mp)}</a>`:'—'}</td><td>${esc(r.p||'')}</td><td class="n">${k}</td><td>${esc(capOf[r.r]||'')}</td><td>${st}</td><td><select class="stg" aria-label="Stage for ${esc(r.r)}" data-stg="${esc(r.r)}" style="min-height:38px;font-size:14px;padding:6px 32px 6px 10px">${STAGES.map((x,i)=>`<option value="${i}" ${(+M.s.stage[r.r]||0)===i?'selected':''}>${x}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div></section>`;
   const S=sens(c.prov);
   h+=`<section class="blk"><h2>Everyone else worth contacting</h2><p class="lead">Ranked by how much each can move a federal decision. Your own MPs come first.</p><div class="grid2">
    <div class="card"><h3>Federal decision-makers</h3><ul><li>Prime Minister Mark Carney: proposed the Technology Stability Board</li><li>Evan Solomon, Minister of Artificial Intelligence and Digital Innovation</li><li>Anita Anand, Minister of Foreign Affairs: a treaty is diplomacy</li></ul><div class="hint">One group letter from the campaign lead, signed by everyone, copied to your city's MPs. Individual emails get one form reply.</div></div>
@@ -361,13 +413,14 @@ function renderPlan(){const M=model(),{c,n,meet,t,rs,R,by,capOf,people,caps,asg,
    <div class="card"><h3>Media</h3><ul>${mediaFor(M.s.city).map(m=>`<li><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="hint">${esc(m.kind)}</span></li>`).join('')}</ul></div>
   </div></section>`;
   $('#plan-out').innerHTML=h;
+  $$('#plan-out .stg').forEach(x=>x.onchange=()=>{const s=planState();s.stage[x.dataset.stg]=+x.value;savePlan(s);renderPlan()});
   $$('#plan-out [data-pl]').forEach(b=>b.onclick=()=>{const P=payload(M,people[+b.dataset.pl]);navigator.clipboard.writeText(linkFor(P)).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy blocked'})});
   $('#alllinks').onclick=()=>{const txt=[`${c.name}: your role for our letter campaign (tap your name's link)`,'',...people.filter(p=>!p.anon).map(p=>`${p.name}: ${linkFor(payload(M,p))}`)].join('\n');
     navigator.clipboard.writeText(txt).then(()=>{$('#al-msg').textContent='Copied: paste it in your group chat'},()=>{$('#al-msg').textContent='Copy blocked by this browser'})};
 }
 function lookHref(pc){const v=(pc||'').replace(/\s+/g,'').toUpperCase();return v.length>=6?'https://www.ourcommons.ca/members/en/search?searchText='+encodeURIComponent(v):'https://www.ourcommons.ca/members/en'}
 let rosterCity=null;
-function rowHTML(m,i,rs){return`<div class="rrow"><span class="ix">${i+1}</span><input aria-label="Name, row ${i+1}" data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Name"><input aria-label="Postal code, row ${i+1}" data-i="${i}" data-f="postal" value="${esc(m.postal||'')}" placeholder="Postal code" autocomplete="off"><a class="fd" id="fd${i}" href="${esc(lookHref(m.postal))}" target="_blank" rel="noopener">Find</a><select class="rid" aria-label="Riding, row ${i+1}" data-i="${i}" data-f="riding"><option value="">Pick riding…</option>${rs.map(r=>`<option ${m.riding===r.r?'selected':''}>${esc(r.r)}</option>`).join('')}<option ${m.riding==='Outside these ridings'?'selected':''}>Outside these ridings</option></select><button class="ghost sm del" data-del="${i}" aria-label="Remove row ${i+1}">✕</button></div>`}
+function rowHTML(m,i,rs){return`<div class="rrow"><span class="ix">${i+1}</span><input aria-label="Name, row ${i+1}" data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Name"><input aria-label="Postal code, row ${i+1}" data-i="${i}" data-f="postal" value="${esc(m.postal||'')}" placeholder="Postal code" autocomplete="off"><a class="fd" id="fd${i}" href="${esc(lookHref(m.postal))}" target="_blank" rel="noopener">Find</a><select class="rid" aria-label="Riding, row ${i+1}" data-i="${i}" data-f="riding"><option value="">Pick riding…</option>${rs.map(r=>`<option ${m.riding===r.r?'selected':''}>${esc(r.r)}</option>`).join('')}<option ${m.riding==='Outside these ridings'?'selected':''}>Outside these ridings</option></select><button class="ghost sm del" data-del="${i}" aria-label="Remove row ${i+1}">×</button></div>`}
 function renderRoster(force){const s=planState(),rs=city(s.city).ridings,n=Math.max(s.roster.length,Math.min(+s.team||0,200));
   if(s.roster.length<n){while(s.roster.length<n)s.roster.push({name:'',postal:'',riding:''});savePlan(s)}
   const box=$('#roster'),have=box.querySelectorAll('.rrow').length;
@@ -376,7 +429,7 @@ function renderRoster(force){const s=planState(),rs=city(s.city).ridings,n=Math.
 function bindPlan(){const s=planState();
   $('#p-city').innerHTML=Object.entries(D.cities).map(([k,v])=>`<option value="${k}">${esc(v.name)} (${v.ridings.length} riding${v.ridings.length===1?'':'s'})</option>`).join('');
   $('#p-city').value=s.city;$('#p-team').value=s.team;if(!s.date){s.date=iso(add(new Date(),4));savePlan(s)}$('#p-date').value=s.date;
-  const upd=()=>{const s=planState();s.city=$('#p-city').value;s.team=$('#p-team').value;s.date=$('#p-date').value;savePlan(s);renderRoster();renderPlan()};
+  const upd=()=>{const s=planState(),cityChanged=s.city!==$('#p-city').value;s.city=$('#p-city').value;s.team=$('#p-team').value;s.date=$('#p-date').value;const n=Math.max(1,+s.team||1);while(s.roster.length>n&&!(s.roster[s.roster.length-1].name||'').trim())s.roster.pop();savePlan(s);renderRoster(true);renderPlan()};
   ['#p-city','#p-date'].forEach(id=>$(id).addEventListener('input',upd));$('#p-team').addEventListener('change',upd);$('#p-team').addEventListener('input',()=>{const s=planState();s.team=$('#p-team').value;savePlan(s);renderPlan()});
   $('#roster').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;const s=planState();s.roster[i]=s.roster[i]||{name:'',postal:'',riding:''};s.roster[i][el.dataset.f]=el.value;savePlan(s);if(el.dataset.f==='postal'){$('#fd'+i).href=lookHref(el.value);return}renderPlan()});
   $('#roster').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const s=planState();s.roster.splice(+b.dataset.del,1);s.team=Math.max(1,(+s.team||1)-1);$('#p-team').value=s.team;savePlan(s);renderRoster(true);renderPlan()});
@@ -388,7 +441,7 @@ function renderMe(){let P;try{P=dec(location.hash.slice(3));if(!P||!D.cities[P.c
   $('#me-out').innerHTML=`<p class="hint" style="margin:0 0 12px">Your personal page from your organizer. Bookmark it.</p>${roleCard(P)}<section class="blk" style="margin-top:26px"><h2>Why we're doing this</h2><p class="lead">We're asking every MP for a 20-minute meeting, and asking Canada to make sure the AI board the Prime Minister is proposing can stop the race to superintelligence, not just monitor it. <a href="#ask">Read the ask</a>.</p></section>`;wireCard($('#me-out'),P)}
 
 /* WRITE */
-const KINDS=[['personal','Email to my MP'],['request','Meeting request (captain)'],['paper','Paper letter to my MP'],['lte','Letter to the editor'],['senator','Letter to a senator'],['ally','Note to a supporter'],['leaders','Group letter to the PM and ministers']];
+const KINDS=[['personal','Email to my MP'],['request','Meeting request (captain)'],['paper','Paper letter to my MP'],['lte','Letter to the editor'],['senator','Letter to a senator'],['ally','Note to a supporter'],['leaders','Group letter to the PM and ministers'],['thanks','Thank-you after a meeting'],['followup','Follow-up to a form reply or no reply']];
 function ws(){return store.get('pai-write',{city:planState().city,riding:'',kind:'personal',lang:'en',name:'',hood:'',cap:'',send:'',why:'',tgt:''})}
 function saveW(s){store.set('pai-write',s)}
 function tpl(s){const c=city(s.city),r=c.ridings.find(x=>x.r===s.riding)||{},fr=s.lang==='fr';
@@ -407,6 +460,10 @@ function tpl(s){const c=city(s.city),r=c.ridings.find(x=>x.r===s.riding)||{},fr=
      :{to:to('The outlet\'s letters editor','media'),s:'Letter: Canada\'s AI board needs a brake, not just a dashboard',b:`Re: [article title, date]\n\nThe Prime Minister is proposing a global Technology Stability Board for AI. It's a good idea, but a body that only monitors incidents won't be enough.\n\n${why}\n\nI've written to my MP, ${mp}, asking them to back an international treaty that prohibits building superintelligence until it can be done safely and controllably. I hope other readers will do the same.\n\n${name}, ${hood}`},
    senator:{to:to(s.tgt?'Senator '+s.tgt:'[Senator]','sen'),s:`Canada's Technology Stability Board and superintelligence`,b:`Dear Senator ${s.tgt||'[name]'},\n\nI'm a resident of ${hood} and I'm writing about Canada's role in governing advanced AI.\n\n${why}\n\nThe Prime Minister is proposing a Technology Stability Board. I'd like Canada to propose that any such body be mandated to prohibit the development of superintelligence until there is broad scientific consensus it can be done safely and controllably, and strong public buy-in.\n\nWould you consider raising this in the Senate, or supporting a committee study of frontier AI risk? I'd welcome 15 minutes with you or your staff.\n\nSincerely,\n${sig}`},
    ally:{to:to(s.tgt||'[Supporter]','ally'),s:'Thank you for your stand on superintelligence',b:`Dear ${s.tgt||'[name]'},\n\nThank you for supporting the cross-party statement on superintelligence. It matters to people like me.\n\nOur group in ${c.name} is asking our MPs to meet us about this. Would you or your staff spare 15 minutes to tell us which colleagues are open to it, and how best to approach them?\n\nWith thanks,\n${sig}`},
+   thanks:fr?{to:to(mp,'mp'),s:`Merci pour la rencontre`,b:`Bonjour ${mp},\n\nMerci de nous avoir rencontrés au sujet de l'IA avancée. Nous avons apprécié [ce qui a été dit ou promis].\n\nComme convenu, [ce que le député a accepté de faire]. Pour la prochaine étape, accepteriez-vous [la prochaine demande : signer la déclaration multipartite, écrire au ministre de l'IA, ou soulever la question au caucus]?\n\nNous resterons en contact et nous vous transmettrons toute nouvelle information utile.\n\nCordialement,\n${sig}`}
+     :{to:to(mp,'mp'),s:`Thank you for meeting us`,b:`Dear ${mp},\n\nThank you for meeting us about advanced AI. We appreciated [what they said or offered].\n\nAs discussed, [what the MP agreed to do]. As a next step, would you be willing to [the next ask: add your name to the cross-party statement, write to the Minister of AI on our behalf, or raise it at caucus]?\n\nWe'll stay in touch and send anything useful as it comes up.\n\nWith thanks,\n${sig}`},
+   followup:fr?{to:to(mp,'mp'),s:`Suivi : ma question sur l'IA`,b:`Bonjour ${mp},\n\nMerci pour [votre réponse du (date) / l'attention portée à ma lettre du ${fmt(send,'fr')}].\n\nVotre réponse ne répondait pas à ma question précise, alors je la repose : ${q}\n\nUn oui ou un non suffit, et nous aimerions toujours vous rencontrer 20 minutes.\n\nCordialement,\n${sig}`}
+     :{to:to(mp,'mp'),s:`Following up: my question on AI`,b:`Dear ${mp},\n\nThank you for [your reply of (date) / taking my letter of ${fmt(send)}].\n\nIt didn't answer my specific question, so I'm asking it again: ${q}\n\nA yes or no is all I need, and we'd still welcome 20 minutes with you or your staff.\n\nSincerely,\n${sig}`},
    leaders:{to:to('Prime Minister Carney, Minister Solomon and Minister Anand (copy your city\'s MPs)','lead'),s:`From ${c.name} residents: give the Technology Stability Board a brake`,b:`Dear Prime Minister, Minister Solomon and Minister Anand,\n\nWe are residents of ${c.name} writing together about the Technology Stability Board the Prime Minister has proposed.\n\nWe welcome it. We ask that Canada propose its mandate include a prohibition on developing superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public buy-in, binding every country able to build it, with each able to verify the others' compliance.\n\nWe would welcome a meeting with policy staff in your offices to discuss this.\n\nRespectfully,\n${name}, on behalf of the undersigned\n\n[Names and neighbourhoods of everyone signing]`}};
   T.paper={...T.personal,to:to(mp+', by hand to the constituency office','mp'),b:(fr?`[Date]\n\n${mp}\nDéputé de ${rid}\n\n`:`[Date]\n\n${mp}\nMember of Parliament for ${rid}\n\n`)+T.personal.b.replace(fr?'vous a transmis notre demande aujourd\'hui':'sent our request today',fr?'vous a transmis notre demande':'sent our request')};
   return{t:T[s.kind]||T.personal,r}}
@@ -427,6 +484,8 @@ function renderWrite(){const s=ws(),c=city(s.city);
    lte:['Reply to a specific recent article and keep it near 150 words.','Check the outlet\'s submission page for limits and the address.','If published, send the link to your MP\'s office the same day.'],
    senator:['Read the senator\'s profile and mention their work if it fits.','Send it from your personal email.'],
    ally:['Keep it short and grateful.','Ask one specific thing: which colleagues are persuadable.'],
+   thanks:['Send within 48 hours of the meeting.','Restate exactly what they agreed to; then ask for the next step up.','Set your riding\'s stage in the organizer plan.'],
+   followup:['Wait about ten business days after your first letter.','Quote their reply if they sent one, then repeat your yes/no question.','Stay polite: the goal is a second chance at a meeting.'],
    leaders:['Collect everyone\'s name and neighbourhood at the meetup.','Send from the lead\'s email, copied to every MP in your city.','Publish it as an open letter a week later.']};
   $('#w-steps').innerHTML=(steps[s.kind]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}
 function syncWrite(){const s=ws();$('#w-city').value=s.city;$$('input[name=kind]').forEach(x=>x.checked=x.value===s.kind);$$('input[name=lang]').forEach(x=>x.checked=x.value===s.lang);['name','hood','cap','send','why'].forEach(f=>{$('#w-'+f).value=s[f]||''})}
