@@ -296,7 +296,8 @@ const copy=(text,el,ok)=>navigator.clipboard.writeText(text).then(()=>{if(el)el.
 
 /* roles */
 /* letters */
-function tpl(s){const fr=s.lang==='fr';
+const shortCity=n=>String(n||'').replace(/ and .*$| area$| City$/,'').split('–')[0].trim();
+function tpl(s){const fr=s.lang==='fr';s={...s,cityName:shortCity(s.cityName)};
   const name=s.name||(fr?'[Votre nom]':'[Your name]'),hood=s.hood||s.r||(fr?'[votre quartier]':'[your neighbourhood]'),mp=s.mp||(fr?'[nom du député]':'[MP name]'),rid=s.r||(fr?'[circonscription]':'[riding]');
   const send=pd(s.send)||sendDay(pd(s.d)||new Date()),call=biz(send,4),win=windows(send,s.lang);
   const why=(s.why||'').trim()||(fr?'[Deux ou trois phrases : qui vous êtes et pourquoi cela vous touche personnellement.]':'[Two or three sentences: who you are and why this matters to you personally.]');
