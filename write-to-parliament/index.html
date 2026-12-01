@@ -124,6 +124,11 @@ textarea.body{min-height:340px;font-size:16px}textarea.small{min-height:150px;fo
 .pick2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:clamp(36px,5vw,56px)}
 .pick{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,30px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}.pick.join{background:var(--orange);color:#17130E}.pick.join .k{color:#17130E;opacity:.75}.pick.join input{background:var(--paper)}
 .pick h2{margin:2px 0 0;font-size:clamp(1.5rem,3vw,2rem)}.pick p{margin:0 0 8px}.pick .big{margin-top:auto;align-self:stretch}.pick label{margin-top:4px}
+.letter{margin-top:14px;background:#fff;border:1.5px solid var(--hair);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}
+.lt-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.lt-n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.lt-meta{border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:14px;display:grid;gap:4px;font-size:14px;word-break:break-word}.lt-meta span{display:inline-block;width:64px;color:var(--ink2);font-weight:600}
+.lt-body{white-space:pre-wrap;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.55;word-break:break-word}.lt-body mark{background:var(--peach);border-radius:4px;padding:0 2px}
+.lt-edit textarea.body{min-height:320px}
 .save{border-top:1.5px solid var(--hair);padding-top:18px;margin-top:24px}
 /* role card (personal page) */
 .role{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
@@ -386,6 +391,11 @@ function payloadFromG(G){const tg=pickFor(G);return{c:G.c,r:G.r,mp:G.mp,prov:G.p
 function draft1(G){const sg=isSigner(G.mp,G.party);return tpl({...G,kind:'personal',capName:'',signed:sg,sp:sg?'':socialProof(G.party,G.lang==='fr')})}
 function draft2(G,tg){const fr=tg.lang==='fr'||G.lang==='fr';return tpl({...G,kind:tg.kind,tgt:tg.name,lang:fr?'fr':'en',cityName:(city(G.c)||{}).name||'',sp:tg.kind==='nonsigner'?socialProof(tg.party,fr):tg.kind==='senator'?socialProof('',fr,true):''})}
 const STEPS=['Your letters','Write','Send'];
+const hl=t=>esc(t).replace(/\[[^\]\n]{2,140}\]/g,m=>`<mark>${m}</mark>`);
+function letterBox(k,toName,toAddr,subj,body,n){return `<div class="letter" id="lt${n}"><div class="lt-hd"><span class="lt-n">Letter ${n}</span><button class="tiny" data-edit="${n}" aria-expanded="false">Edit</button></div>
+  <div class="lt-meta"><div><span>To</span><b>${esc(toName)}</b>${toAddr?` &lt;${esc(toAddr)}&gt;`:''}</div><div><span>Subject</span><b id="g-ps${k}">${esc(subj)}</b></div></div>
+  <div class="lt-body" id="g-pb${k}">${hl(body)}</div>
+  <div class="lt-edit" hidden><label for="g-subj${k}">Subject</label><input id="g-subj${k}" value="${esc(subj)}"><label for="g-body${k}" style="margin-top:12px">Message</label><textarea id="g-body${k}" class="body">${esc(body)}</textarea></div></div>`}
 function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
   const stepper=`<ol class="stepper">${STEPS.map((t,i)=>`<li class="${i+1<G.step?'is-done':''}" ${i+1===G.step?'aria-current="step"':''}><b>${i+1}</b>${t}</li>`).join('')}</ol>`;
   let body='';
@@ -402,8 +412,9 @@ function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
     <label for="g-why">Why does this matter to you?</label><textarea id="g-why" placeholder="Two or three sentences in your own words. Who you are, and what worries you.">${esc(G.why)}</textarea>
     <p class="hint" style="margin-top:10px">Your words go into both letters. The rest is written for you.</p>
     <div class="row" style="margin-top:6px"><button class="chip" data-lang="en" aria-pressed="${G.lang!=='fr'}">English</button><button class="chip" data-lang="fr" aria-pressed="${G.lang==='fr'}">Français</button></div>
-    <details class="peek"${G.edited?' open':''}><summary>Letter 1: to ${esc(G.mp||'your MP')}</summary><label for="g-subj" style="margin-top:12px">Subject</label><input id="g-subj" value="${esc(G.subj)}"><label for="g-body" style="margin-top:12px">Message</label><textarea id="g-body" class="body">${esc(G.body)}</textarea></details>
-    ${tg?`<details class="peek"${G.edited2?' open':''}><summary>Letter 2: to ${esc(tgLabel(tg))}</summary><label for="g-subj2" style="margin-top:12px">Subject</label><input id="g-subj2" value="${esc(G.subj2)}"><label for="g-body2" style="margin-top:12px">Message</label><textarea id="g-body2" class="body">${esc(G.body2)}</textarea></details>`:''}
+    <h3 class="q" style="margin-top:26px">Exactly what you'll send</h3>
+    ${letterBox('',`${G.mp||'Your MP'}`,mpEmail(G),G.subj,G.body,1)}
+    ${tg?letterBox('2',tgLabel(tg).replace(/^the editor/,'The editor'),tg.email||'their letters form',G.subj2,G.body2,2):''}
     <div class="row"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-ink" id="g-next" ${G.why.trim().length>15||G.edited?'':'disabled'}>Next</button></div>`}
   else{const P=payloadFromG(G),meet=pd(G.d),t=meet?timeline(meet):null,dates=myDates(P),when=t?`${fmt(t.send)} at 8 am`:'a weekday morning',em=mpEmail(G);
     const items=[`<b>Email letter 1 to ${esc(em||G.mp)}, scheduled for ${when}.</b> ${t?'In Gmail or Outlook, use the arrow next to Send and pick that time.':''}<div class="row" style="margin-top:10px"><a class="pill pill-orange" href="${esc(mailHref(em,G.subj,G.body))}">Open letter 1 in my email</a><button class="pill pill-soft" id="g-cb">Copy it</button></div>`];
@@ -426,11 +437,13 @@ function bindGo(G){const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev
   on('#g-rid','change',e=>up(G=>{const row=city(G.c).ridings.find(r=>r.r===e.target.value);if(row)Object.assign(G,{r:row.r,mp:row.mp||'',party:row.p||'',email:'',u:row.u||'',office:'',found:'list',edited:false,edited2:false})}));
   on('#g-next','click',()=>{up(G=>{G.step=Math.min(3,G.step+1)});jump()});
   $$('#g-back').forEach(b=>b.onclick=()=>{up(G=>{G.step=Math.max(1,G.step-1)});jump()});
-  const regen=()=>{const G=gs(),tg=pickFor(G);if(!G.edited){const t=draft1(G);G.subj=t.s;G.body=t.b;$('#g-subj').value=t.s;$('#g-body').value=t.b}if(tg&&!G.edited2&&$('#g-body2')){const t=draft2(G,tg);G.subj2=t.s;G.body2=t.b;$('#g-subj2').value=t.s;$('#g-body2').value=t.b}gsave(G)};
+  const paint=()=>{const G=gs();[['',G.subj,G.body],['2',G.subj2,G.body2]].forEach(([k,s,b])=>{const ps=$('#g-ps'+k),pb=$('#g-pb'+k);if(ps)ps.textContent=s;if(pb)pb.innerHTML=hl(b)})};
+  const regen=()=>{const G=gs(),tg=pickFor(G);if(!G.edited){const t=draft1(G);G.subj=t.s;G.body=t.b;$('#g-subj').value=t.s;$('#g-body').value=t.b}if(tg&&!G.edited2&&$('#g-body2')){const t=draft2(G,tg);G.subj2=t.s;G.body2=t.b;$('#g-subj2').value=t.s;$('#g-body2').value=t.b}gsave(G);paint()};
+  $$('[data-edit]').forEach(b=>b.onclick=()=>{const box=$('#lt'+b.dataset.edit),ed=box.querySelector('.lt-edit'),open=ed.hidden;ed.hidden=!open;box.querySelector('.lt-body').hidden=open;box.querySelector('.lt-meta div:nth-child(2)').hidden=open;b.textContent=open?'Done':'Edit';b.setAttribute('aria-expanded',open);if(open){const t=ed.querySelector('textarea');t.style.height=Math.min(900,t.scrollHeight+4)+'px';t.focus()}else paint()});
   const gate=()=>{const G=gs(),n=$('#g-next');if(n)n.disabled=!(G.why.trim().length>15||G.edited)};
   on('#g-why','input',e=>{const G=gs();G.why=e.target.value;gsave(G);regen();gate()});
-  ['subj','body'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited=true;gsave(G);gate()}));
-  ['subj2','body2'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited2=true;gsave(G)}));
+  ['subj','body'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited=true;gsave(G);gate();paint()}));
+  ['subj2','body2'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited2=true;gsave(G);paint()}));
   $$('[data-lang]').forEach(b=>b.onclick=()=>up(G=>{G.lang=b.dataset.lang;G.edited=G.edited2=false}));
   on('#g-cb','click',()=>copy(G.subj+'\n\n'+G.body,$('#g-cm'),'Letter 1 copied'));
   on('#g-cb2','click',()=>copy(G.subj2+'\n\n'+G.body2,$('#g-cm'),'Letter 2 copied'));
