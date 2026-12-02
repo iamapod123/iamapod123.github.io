@@ -32,8 +32,6 @@ button,input{font:inherit;color:inherit}
 .logo i{width:18px;height:18px;border-radius:50%;background:conic-gradient(#0a84ff,#2bb3c0,#30d158,#ffcc00,#ff9f0a,#ff375f,#0a84ff)}
 .links{display:flex;gap:20px;font-size:14px}
 .links a{color:var(--ink);opacity:.8}
-.hero{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
-.mesh{position:absolute;inset:-10% -10% 30%;pointer-events:none;background:radial-gradient(38% 55% at 12% 25%,rgb(10 132 255/.30),transparent 70%),radial-gradient(32% 50% at 88% 12%,rgb(255 55 95/.24),transparent 70%),radial-gradient(36% 55% at 55% 85%,rgb(48 209 88/.20),transparent 70%),radial-gradient(28% 45% at 96% 70%,rgb(255 159 10/.22),transparent 70%);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 .hero .wrap{position:relative}
 h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 0 12px;text-wrap:balance}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
@@ -167,6 +165,37 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bibc h4{font-size:15px;margin:16px 0 4px;display:flex;gap:8px;align-items:baseline}
 .bibc h4 span{color:var(--mut);font-weight:500;font-size:13px}
 .bibc li{font-size:14px}
+.hero{position:relative;overflow:hidden;padding-top:clamp(20px,3vw,40px);background:linear-gradient(light-dark(#a7cdf4,#02040c) 0%,light-dark(#c4dff9,#071433) 24%,light-dark(#e3effc,#0b1a3a) 52%,var(--bg) 80%)}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:-14%;top:-30%;width:min(1100px,90vw);aspect-ratio:1;background:radial-gradient(closest-side,light-dark(rgb(255 224 165/.9),rgb(120 150 255/.22)),light-dark(rgb(255 236 205/.4),rgb(90 120 230/.08)) 45%,transparent 72%)}
+.rays{position:absolute;right:-30%;top:-60%;width:160vw;aspect-ratio:1;background:repeating-conic-gradient(from 200deg at 50% 50%,light-dark(rgb(255 255 255/.16),transparent) 0deg 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 62%);mask:radial-gradient(closest-side,#000 10%,transparent 62%);animation:turn 160s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.stars{position:absolute;inset:0 0 40%;--st:light-dark(transparent,#fff);--st2:light-dark(transparent,#cfe0ff);background-image:radial-gradient(1.2px 1.2px at 12% 18%,var(--st),transparent),radial-gradient(1px 1px at 28% 8%,var(--st),transparent),radial-gradient(1.4px 1.4px at 44% 22%,var(--st2),transparent),radial-gradient(1px 1px at 61% 12%,var(--st),transparent),radial-gradient(1.2px 1.2px at 76% 30%,var(--st),transparent),radial-gradient(1px 1px at 88% 6%,var(--st2),transparent),radial-gradient(1px 1px at 6% 40%,var(--st),transparent),radial-gradient(1.3px 1.3px at 35% 44%,var(--st),transparent),radial-gradient(1px 1px at 53% 36%,var(--st),transparent),radial-gradient(1px 1px at 94% 42%,var(--st),transparent),radial-gradient(1px 1px at 20% 30%,var(--st),transparent),radial-gradient(1.1px 1.1px at 68% 48%,var(--st),transparent);background-size:520px 420px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,48px);align-items:center}
+.ic{position:relative;z-index:3;padding-block:clamp(12px,3vw,40px)}
+.hero h1{text-shadow:0 2px 30px light-dark(rgb(255 255 255/.6),rgb(0 0 0/.4))}
+.hero .lede{color:light-dark(#1f3550,#c9d6ee)}
+.gcap{display:block;font-size:14px;color:light-dark(#31445a,#b8c6e0);margin:-12px 0 0;max-width:34em}
+.gcap .sw{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:0}
+.gcap .sb{margin-left:6px}
+.gw{position:relative;z-index:1;justify-self:center;width:min(600px,100%);aspect-ratio:1;margin-bottom:clamp(-140px,-10vw,-60px)}
+#globe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(#000 64%,transparent 97%);mask:linear-gradient(#000 64%,transparent 97%)}
+#globe.drag{cursor:grabbing}
+.ghint{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:12px;font-weight:600;color:light-dark(#31445a,#b8c6e0);background:light-dark(rgb(255 255 255/.7),rgb(20 30 60/.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:4px 10px;transition:opacity .6s;pointer-events:none}
+.ghint.off{opacity:0}
+.clouds{position:relative;z-index:2;height:150px;margin:-110px -10vw -40px;pointer-events:none;--c0:light-dark(#fff,rgb(110 140 220/.2));--c1:light-dark(rgb(255 255 255/.85),rgb(110 140 220/.1))}
+.clouds i{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(closest-side,var(--c0) 0%,var(--c1) 45%,transparent 100%);filter:blur(6px);animation:drift 46s ease-in-out infinite alternate}
+.clouds i:nth-child(1){left:-4%;width:38%;height:150px;animation-duration:52s}
+.clouds i:nth-child(2){left:18%;width:30%;height:110px;bottom:20px;animation-duration:40s}
+.clouds i:nth-child(3){left:38%;width:34%;height:140px;animation-duration:58s}
+.clouds i:nth-child(4){left:58%;width:28%;height:120px;bottom:16px;animation-duration:44s}
+.clouds i:nth-child(5){left:74%;width:36%;height:150px;animation-duration:50s}
+.clouds i:nth-child(6){left:8%;width:24%;height:80px;bottom:60px;opacity:.7;animation-duration:36s}
+.clouds i:nth-child(7){left:62%;width:22%;height:80px;bottom:70px;opacity:.7;animation-duration:42s}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.hero .calc{position:relative;z-index:4}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.gw{width:min(460px,96vw);margin:-10px auto -90px}.gcap{margin:0}}
+@media(prefers-reduced-motion:reduce){.rays,.clouds i{animation:none}}
 footer{font-size:13px;color:var(--mut);padding:28px max(5vw,16px) 96px;text-align:center}
 .mbar{display:none}
 @media(max-width:820px){.calc,.split{grid-template-columns:minmax(0,1fr)}.result{order:-1}.links a:nth-child(n+3){display:none}}
@@ -186,10 +215,17 @@ footer{font-size:13px;color:var(--mut);padding:28px max(5vw,16px) 96px;text-alig
 <nav class="nav"><div class="wrap"><span class="logo"><i></i>Impact</span><div class="links"><a href="#compare">Compare</a><a href="#split">Split</a><a href="#costs">Costs</a><a href="#cuts">Aid cuts</a><a href="#sources">Sources</a></div></div></nav>
 
 <section class="band hero" id="top">
- <div class="mesh" aria-hidden="true"></div>
+ <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="rays"></div></div>
  <div class="wrap">
-  <h1>See what your giving does.</h1>
-  <p class="lede">Choose an amount and how often you give. Every figure comes from published research, backed by <a href="#bib" id="srcCount">sources</a> you can check, in Canadian dollars.</p>
+  <div class="intro">
+   <div class="ic">
+    <h1>See what your giving does.</h1>
+    <p class="lede">Choose an amount and how often you give. Every figure comes from published research, backed by <a href="#bib" id="srcCount">sources</a> you can check, in Canadian dollars.</p>
+    <p class="gcap" id="gcap"></p>
+   </div>
+   <div class="gw"><canvas id="globe" role="img" aria-label="A turning globe with arcs flying from Toronto to where the chosen cause works"></canvas><span class="ghint" id="ghint">Drag to spin</span></div>
+  </div>
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="calc">
    <div class="panel">
     <label class="lab" for="amt">Amount</label>
@@ -359,6 +395,11 @@ const SRC = [
  ['te_fx','Canadian dollar hits 20-month low','Trading Economics',2026,'Official','https://tradingeconomics.com/canada/currency/news/601620','The loonie weakened toward C$1.43 per US dollar in mid-November 2026.'],
  ['thl_half','Fifty cents to spare a hen','The Humane League',2025,'Charity','https://thehumaneleague.org/article/fifty-cents-to-spare-a-hen','About two hens spared from cages per dollar on its cage-free campaigns.'],
  ['thl_forum','Cost-effectiveness of THL’s corporate cage-free campaigns','The Humane League',2025,'Charity','https://forum.effectivealtruism.org/posts/Fbx9hf2e6MaLfoNwD/cost-effectiveness-of-thl-s-corporate-cage-free-campaigns','Covers 2015–24; notes ACE’s independent estimate of about 11 hens per dollar.'],
+ ['gw_tcf','Top Charities Fund grants','GiveWell',2026,'Evaluator','https://www.givewell.org/top-charities-fund','Grants include Against Malaria Foundation net campaigns in DRC (2024) and Malaria Consortium’s SMC expansion in Chad (2025).'],
+ ['gw_2026','How we’re searching for the best ways to help in 2026','GiveWell',2026,'Evaluator','https://blog.givewell.org/2026/05/18/how-were-searching-for-the-best-ways-to-help-in-2026/','Notes Malaria Consortium net campaigns funded in parts of Nigeria.'],
+ ['gw_smc_sheet','Seasonal malaria chemoprevention grant impact metrics','GiveWell',2024,'Evaluator','https://docs.google.com/spreadsheets/d/1z065ab9PPMu9i5KiQ4yLyQJPFQCfEzHSgtHulPiZeBo/edit?gid=0','Lists SMC extensions in Nigeria and Togo through 2026.'],
+ ['gw_new','Newly published GiveWell materials','GiveWell',2025,'Evaluator','https://groups.google.com/g/newly-published-givewell-materials?pli=1','Includes Helen Keller Intl vitamin A grants in Mali and Guinea, and vitamin A delivered alongside SMC in Nigeria.'],
+ ['thl_uk','The Humane League named 2021 Top Charity','The Humane League UK',2021,'Charity','https://thehumaneleague.org.uk/article/the-humane-league-named-top-charity','The Humane League also operates in the UK.'],
  ['gavi_ni','The (modest) price of protection','Gavi VaccinesWork',2022,'News','https://www.gavi.org/vaccineswork/modest-price-protection-conditional-cash-transfers-boost-vaccination-nigeria','Explains the 167-clinic trial across Katsina, Zamfara and Jigawa states.'],
  ['gazette','Treating children for worms yields health and financial gains','Harvard Gazette',2020,'News','https://news.harvard.edu/gazette/story/2020/08/treating-children-for-worms-yields-health-and-financial-gains','Treatment can cost as little as 50 cents per child per year.'],
  ['aol_fa','How Trump has brutally reshaped foreign aid since returning to the White House','AOL News, citing ForeignAssistance.gov','','News','https://www.aol.com/news/trump-brutally-reshaped-foreign-aid-122945024.html','About $20B in US aid commitments in the first 11 months of 2025, against $82B in 2024; over 80% of programs ended.'],
@@ -392,9 +433,10 @@ const G = {
  deaths_lancet:['lancet','npr_14m'],
  dispute:['npr_rubio','npr_rubio25'],
  malfund:['gw_cuts','who_wmr'],
+ places:['gw_tcf','gw_2026','gw_smc_sheet','gw_new','gavi_ni','gw_dtw','gw_gd2','thl_forum','thl_uk'],
  lux:['p_rolex','p_tesla','p_tesla2','p_porsche','p_rbc','p_cl']
 };
-const GN = {nets:'Malaria nets',smc:'Malaria medicine',vita:'Vitamin A',vacc:'Vaccinations',worm:'Deworming',cash:'Cash transfers',hens:'Cage-free hens',costs:'Cost per life',fx:'Exchange rate',aid:'US aid figures',deaths_bu:'Boston University estimate',deaths_cgd:'CGD estimate',deaths_lancet:'Lancet projection',dispute:'Administration response',malfund:'Charity response and malaria funding',lux:'Luxury prices'};
+const GN = {nets:'Malaria nets',smc:'Malaria medicine',vita:'Vitamin A',vacc:'Vaccinations',worm:'Deworming',cash:'Cash transfers',hens:'Cage-free hens',costs:'Cost per life',fx:'Exchange rate',aid:'US aid figures',deaths_bu:'Boston University estimate',deaths_cgd:'CGD estimate',deaths_lancet:'Lancet projection',dispute:'Administration response',malfund:'Charity response and malaria funding',lux:'Luxury prices',places:'Where programs run'};
 const KIND = [['Evaluator','Charity evaluators and funders'],['Peer-reviewed','Peer-reviewed studies and trials'],['Research','Independent research and analysis'],['Official','Official and market data'],['Charity','Charities’ own figures'],['News','Reporting'],['Price','Prices']];
 const sb = g => `<button type="button" class="sb" data-g="${g}" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3V13.5H3z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7.5h5M5.5 10h5" stroke="currentColor" stroke-width="1.4"/></svg>${G[g].length} ${G[g].length === 1 ? 'source' : 'sources'}</button>`;
 
@@ -492,7 +534,79 @@ function sync() {
  $('hz').value = st.hz; $('hzv').textContent = st.hz + (st.hz === 1 ? ' year' : ' years');
 }
 
-function render(rebuild) { sync(); renderResult(); renderCards(); renderSplit(rebuild); renderCut(); try { localStorage.setItem('impact-v1', JSON.stringify(st)); } catch (e) {} }
+
+const GM = {step:1, lat0:-56, lat1:82, m:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAAAHCAAAAAAAAAAAwAcAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAGABgAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAYAIABAAAAAAAAAAAA4BcAAAAAAAAAAAAAAAAAAAAAAAAAAgDAAQAAAAAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAEgAABgAAAAAAAAAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAD8PwAAAAAAAAAAAAAAAAAAAAAAAADcAADgAAAAAAAAAAAAAMD/BwAAAAAAAAAAAAAAAAAAAAAAAAD/AAAQAAAAAAAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAD9BwBAAAAAAAAAAAAAAAD4fwAAAAAAAAAAAAAAAAAAAAAAIACA/wEACAAAAAAAAAAAAAAA/P8DAAAAAAAA4AUAAAAAAAAAAOABQP8HAAAAAAAAAAAAAAAAAMD/PwAAAAAAAAD/AQAAAAAAAAAA/AH8/wAAAAAAAAAAAAAAAAAA8P8fAAAAAAAAAP8BAAAAAAAAAAD4H/7/AwAAAAAAAAAAAAAAAADA//8AAAAAAAAA/B8AAAAAAAAAAMD///8/AAAAAAAAAAAAAAAAAAD4/x8AAAAAAACA/wcAAAAAAAAAAPD///8fAAAAAAAAAAAAAAAAAAD4/z8AAAAAAAAA/x8AAAAAAAAAAOD///9/AAAAAAAAAAAAAAAAAADA//8DAAAAAAAA/P8BAAAAAAAAAAD+////DwAAAAAAAAAAAAAAAAAA8P//AAAAAAAAAP7/AAAAAAAAAAAA/////wcAAAAAAAAAAAAAAAAAAOD//wEAAAAAAAD8/wMAAAAAAAAAAPz///8/AAAAAAAAAAAAAAAAAAAA/v8/AAAAAAAAwP//AA4AAAAAAAAA/////wcAAAAAAAAAAAAAAAAAAAD//z8AAAAAAADg//8ABwAAAAAAAID/////AwAAAAAAAAAAAAAAAAAAAP7//wMAAAAAAID//wMeAAAAAAAAAPz///8PAAAAAAAAAAAAAAAAAAAA4P///wAAAAAAAPj/P8ADAAAAAAAAgP////8AgAAAAAAAAAAAAAAAAAAA+P//PwAAAAAAAP7/H+ABAAAAAAAAAP///38AAAAAAAAAAAAAAAAAAAAA+P//fwAAAAAAAP7/P4AHAAAAAAAAAOD///8AAAAAAAAAAAAAAAAAAAAAwP///wMAAAAAAPD//wM8AAAAAAAAAAD4//8DAAAAAQAAAAAAAAAAAAAAAPz//38AAAAAAAD///+ADwAAAAAAAAAA/v//AAAAYAAAAAAAAAAAAAAAAID///9/AAAAAACA////wQcAAAAAAAAAAP7/eQAAAAAAAAAAAAAAAAAAAADA/////wAAAIAAAP///w8fAAAAAAAAAADg/+EBAAAAAAAAAAAAAAAAAAAAgP////8DAAAAAAD4//9/4AAAAAAAAAAAAP8DDwAAAQAAAAAAAAAAAAAAAAD8////PwAAAAAAAP///wcMAAAAAAAAAABAfmAAAAAAAAAAAAAAAAAAAAAAgP////8HAAAAAADA////AAIAAAAAAAAAAAA/GAAAAAAAAAAAAAAAAAAAAADg/////wcAAAAAAOD///8AAAAAAAAAAAAAACQIAAAAAAAAAAAAAAAAAAAAAPD/////DwAAAAAAwP///wAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAA4P////9/AAAAAACA////AQAAAAAAAAAAABEAAFgAAAAAAAAAAAAAAAAAAACA//////8DAAAAAAD+//8HAAAAAAAAAAAAAAGAYwAAAAAAAAAAAAAAAAAAAAD8/////z8AAAAAAOD//38AAAAAAAAAAOABAAA7AyAAAAAAAAAAAAAAAAAAAOD//////wMAAAAAAP7//w8AAAAAAAAAwD8AAMA/AAAAAAAAAAAAAAAAAAAAAP7/////fwAAAAAAgP///wEAAAAAAAAAGAAAAPDfEAAAAAAAAAAAAAAAAAAAgP//////BwAAAAAA8P///wAAAAAAAACAAYAAAP5BAAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAA/P//PwAAAAAAAADgAEAB4H8AAAAAAAAAAAAAAAAAAAAA4P////8/AAAAAAAA////PwAAAAAAAAB64FHg7AcQAAAAAAAAAAAAAAAAAAAA8P////8AAAAAAADA////HwAAAAAAAAA+/DkAYwAAAAAAAAAAAAAAAAAAAAAB+P///x4AAAAAAADw////HwAAAAAAAAAH/mjAAQAAAAAAAAAAAAAAAAAAAIAA+P///wIAAAAAAADw////PwAAAAAAAIAH/wAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wEAAAAAAADw////PwAAAAAAAOCA/1kEAAAAAAAAAAAQAAAAAAAAAAAA+P//fwAAAAAAAAD4////fwAAAAAAAHABfwAAAAAAAAAAAAAAAAAAAAAAAAAA+P//PwAAAAAAAAD8////fwAAAAAAAOwAPgAAAAAAAAAAAAAAAAAAAAAAAAAA/P//DwAAAAAAAAD+////fwAAAAAAAHMIHgAAAAAAAAAAAAAAAAAAAAAAAAAA/v//AwAAAADgCPj/////PwAAAAAAYBwADgAAAAAAAAAAAAAAAAAAAAAAAACA//8HAAAAAAD8H/7/////HwAAAAAAAAOAEQAAAAAAAAAAAAAAAAAAAAAAAADw/38AAAAAAMD/////////AwAAAAZAEAAAdAAAAAAAAAAAAAAAAAAAAAAAAGD//w8AAAAAAP7///////9/AAAAYACAAQCABwAAAAAAAAAAAAAAAAAAAAAAgNz/HwAAAAAA8P////////8HAABgAQAMACAgAAAAAAAAAAAAAAAAAAAAAAAAAtx/AAAAAADA/////////z8AAIADACAYAKAAAAAAAAAAAAAAAAAAAAAAAAAGYEMAAAAAAID/////////8AAAAA8AQPgAIAAAAAAAAAAAAAAAAAAAAAAAAA6AAgAAAAAAwP////////8AAAAADwDA/AFAAQAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAADg/////////wEAAMAHAKB/ACQAAAAAAAAAAAAAAAAAAAAAAPwDAAAAAAAAAPz////////3AQAA+AAA/A+AAwAAAAAAAAAAAAAAAAAAAADgPwAAAAAAAADA////////H38AAMAPAOD/AAwAAAAAAAAAAAAAAAAAAAAAmE8AAAAAAAAAAP7//////3/8BwAAfwCQ/wEwAAAAAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAD8//////9/+D8AAP8B8P8AYAAAAAAAAAAAAAAAAAAAAAD/H4ABAgAAAAAA/P//////P/5/AMD/APg/ABgAAAAAAAAAAAAAAAAAAADwBwcAHgAAAAAAgP///////+H/HwD4P4D/IwAAAAAAAAAAAAAAAAAAAADAP3AABwAAAAAAAPz//////4//fwDg/wP+HwEAAAAAAAAAAAAAAAAAAAAAf8ABJgAAAAAAAPz//////5///wHQ/wf/PwEAAAAAAAAAAAAAAAAAAACAPwDEAQAAAAAAAP7//////+f//wD3/+v//wEAAAAAAAAAAAAAAAAAAID4BwADAAAAAAAAwP//////H///B/D//////wgAAAAAAAAAAAAAAAAAAPIfAAAAAAAAAAAA//////9//t8D+P//////EQAAAAAAAAAAAAAAAACA+R8AAAAAAAAAAAD//////5//jwD+//////8BAAAAAAAAAAAAAAAAAKD/AwADAAAAAAAA8P///////L/g////////DwAAAAAAAAAAAAAAAABA/g8ADAAAAAAAAID///////l/3P///////z8AAAAAAAAAAAAAAAAAIP8PAAYAAAAAAADA///////+j/////////8PAAAAAAAAAAAAAAAAAPr/AyAAAAAAAAAA8P/////9f/7///////9/AAAAAAAAAAAAAAAAAPb//3AAAAAAAAAA4P////////7///////9/AAAAAAAAAAAAAAAAgP3//x8AAAAAAAAA+P//8/////////////8HAAAAAAAAAAAAAAAA+P///wEAAAAAAADA///HA/j//////////xcQAAAAAAAAAAAAAAD8////AwAAAAAAAOD/fwAA/P//////////AwwAAAAAAAAAAAAA0P////8AAAAAAAAA/P8AAOD//////////w8AAQAAAAAAAAAAAOD/////AQAAAAAAAPj/ARDs//////////+B8AMAAAAAAAAAAAD8////PwAAAAAAAADgHwAA/P////////8/GDwAAAAAAAAAAADw/////wAAAAAAAgAPKILw/z/+//////9/GDgAAAAAAAAAAAD8////PwAAAAAAAPADcAj//+H////////gAAEAAAAAAAAAAPD/////AwAAAAAA8AcAMf//4f//////f2AAAQAAAAAAAAAA/P////8AAAAAAAD8iVDn/z/+//////9PAxgAAAAAAAAAAPD/////AwAAAAAA+AMx/z9/+P///////wcAAAAAAAAAAAD8/////wMAAAAAAP+h4wfh4////////39AAAAAAAAAAADg/////w8AAAAAAP6D8w/g4//////////BAQAAAAAAAAD4/////yMAAAAAAPib/wE//////////x8UAAAAAAAAAPD/////3wAAAAAA+J//0Z//////////DwEAAAAAAAAA/P////8/AAAAAID//5/84/////////8AAAAAAAAAAPj/////BwoAAADA/////fv///////8/AQAAAAAAAID/////N3wAAACA//////////////9/AAAAAAAAAED/////NxwAAACA//////////////8vAAAAAAAAAP////9/EAAAAAD8/////////////y8AAAAAAADA//////8FAAAA+P////////////+/AAAAAAAAgP///+//BwAAgD3/////////////H0AABAAAAPz//3/+PwAAAOz4////////////P0AAAAAAgP7//5//DwAAABP4//////////+/AAYAAAAA8P//f/4PAAAAHgj8/////////weABwAAAQD///+BfwAAAIBA4/////////8/AA8AAARA//9/wH8AAABgoPH/////////D+ABAEAA/v//AP8AAABggMP/////////BzAAAD7A//8P8AkAAAAAPf7///////8fhACA/vH//w/wBAAAAMAP/P////////8wAPD3//8/wANgAADAz/////////9/eAD8////DxgADwAA/P7/////////7wP4////D+CABwAAvv//////////f4D///8/w4EPMAB83/////////9H/P///5cPfMAD4Hn+////////D////////////wM4AAAAAAAAAP7//////////wFQAAEAAAAA+P//////////B1AAAQAAAADAfz+75cB/AIDBPwkAAAAggD/AT3zgfwDAAWD///8f8P//////////////////AQD05IP/AQAAw/z/UAAAAKc28D8AABDwfwMAAACDAfgPAAAA/AAAAABgOPAfAAAC/kAAAIBZwP8AABj4AAAAIDD/DwgAQAAAACDZ/wEDAAIAAAC9/8AAwAAAAPD9AwMgAAAA/i8AQwAAAO4DAAAA'};
+const GP = {
+ nets:{t:'Democratic Republic of the Congo and Nigeria', p:[[-4.32,15.31],[-5.9,22.42],[-6.13,23.59],[0.52,25.2],[12.0,8.52],[7.38,3.94]]},
+ smc:{t:'Nigeria, Chad and Togo', p:[[13.06,5.24],[12.0,8.52],[12.13,15.05],[9.55,1.19],[6.13,1.22]]},
+ vita:{t:'Mali, Guinea and Nigeria', p:[[12.64,-8.0],[11.32,-5.67],[9.64,-13.58],[10.39,-9.31],[13.06,5.24]]},
+ vacc:{t:'Katsina, Zamfara and Jigawa states in Nigeria', p:[[12.99,7.6],[12.17,6.66],[11.76,9.34]]},
+ worm:{t:'Kenya and India', p:[[-1.29,36.82],[-0.09,34.77],[26.91,75.79],[28.61,77.21]]},
+ cash:{t:'Kenya, Uganda and Rwanda', p:[[-0.09,34.77],[0.06,34.29],[0.35,32.58],[-1.95,30.06]]},
+ hens:{t:'the US and the UK', p:[[39.95,-75.17],[40.71,-74.0],[51.51,-0.13]]}
+};
+const Globe = (() => {
+ const cv = $('globe'), g = cv.getContext('2d'), D = Math.PI / 180;
+ const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const bin = atob(GM.m), P = []; let k = 0;
+ for (let lat = GM.lat0; lat <= GM.lat1 + 1e-9; lat += GM.step) { const n = Math.max(1, Math.floor(360 * Math.cos(lat * D) / GM.step)); for (let i = 0; i < n; i++, k++) if (bin.charCodeAt(k >> 3) >> (k & 7) & 1) P.push(lat * D, (-180 + (i + .5) * 360 / n) * D); }
+ const NP = P.length / 2, OR = [43.65 * D, -79.38 * D];
+ let W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0, c0 = -30 * D, base = -30 * D, user = 0, vel = 0, p0 = 14 * D, t = 0, last = 0, raf = 0, vis = true, arcs = [], next = .3, seq = 0;
+ let cause = 'nets', col = '#0a84ff', dest = [];
+ const isDark = () => { const a = document.documentElement.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+ const o = {x: 0, y: 0, z: 0}; let cp = 1, sp = 0;
+ function pj(lat, lon, e) { const cl = Math.cos(lat), dl = lon - c0, x = cl * Math.sin(dl), y = Math.sin(lat) * cp - cl * sp * Math.cos(dl), z = Math.sin(lat) * sp + cl * cp * Math.cos(dl); e = e || 1; o.x = cx + R * e * x; o.y = cy - R * e * y; o.z = z; return z; }
+ const v3 = a => { const cl = Math.cos(a[0]); return [cl * Math.cos(a[1]), cl * Math.sin(a[1]), Math.sin(a[0])]; };
+ const ll = v => [Math.asin(Math.max(-1, Math.min(1, v[2]))), Math.atan2(v[1], v[0])];
+ function size() { const b = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = Math.round(b.width * dpr); H = Math.round(b.height * dpr); cv.width = W; cv.height = H; R = W * .4; cx = W * .5; cy = H * .5; }
+ function mkArc(di, t0) { const A = v3(OR), B = v3(dest[di]), d = Math.acos(Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])); if (d < .03) return; const n = Math.max(16, Math.round(d / D * 1.1)), pts = [], sn = Math.sin(d);
+  for (let q = 0; q <= n; q++) { const p = q / n, w0 = Math.sin((1 - p) * d) / sn, w1 = Math.sin(p * d) / sn, L = ll([A[0] * w0 + B[0] * w1, A[1] * w0 + B[1] * w1, A[2] * w0 + B[2] * w1]); pts.push(L[0], L[1], 1 + Math.min(.26, d * .3) * Math.sin(Math.PI * p)); }
+  arcs.push({p: pts, n, t: t0, d: 1.1 + d * 1.3, c: di}); }
+ function draw() {
+  const dk = isDark(); cp = Math.cos(p0); sp = Math.sin(p0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  let gr = g.createRadialGradient(cx, cy, R * .95, cx, cy, R * 1.25);
+  gr.addColorStop(0, dk ? 'rgba(90,150,255,.45)' : 'rgba(255,255,255,.75)'); gr.addColorStop(.3, dk ? 'rgba(70,120,255,.14)' : 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(150,200,250,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.25, 0, 6.2832); g.fill();
+  gr = g.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+  if (dk) { gr.addColorStop(0, 'rgba(32,52,104,1)'); gr.addColorStop(.6, 'rgba(14,26,58,1)'); gr.addColorStop(1, 'rgba(6,12,30,1)'); } else { gr.addColorStop(0, 'rgba(255,255,255,.98)'); gr.addColorStop(.6, 'rgba(243,248,255,.95)'); gr.addColorStop(1, 'rgba(210,229,252,.94)'); }
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill(); g.lineWidth = 1.2 * dpr; g.strokeStyle = dk ? 'rgba(120,170,255,.5)' : 'rgba(255,255,255,.95)'; g.stroke();
+  const pa = [new Path2D(), new Path2D()], r0 = 1.25 * dpr;
+  for (let q = 0; q < NP; q++) { const z = pj(P[q * 2], P[q * 2 + 1]); if (z < .02) continue; const r = r0 * (.5 + .5 * z); const b = z > .35 ? 0 : 1; pa[b].moveTo(o.x + r, o.y); pa[b].arc(o.x, o.y, r, 0, 6.2832); }
+  g.fillStyle = dk ? 'rgba(124,196,255,.95)' : 'rgba(10,102,232,.92)'; g.fill(pa[0]); g.fillStyle = dk ? 'rgba(124,196,255,.45)' : 'rgba(48,74,110,.42)'; g.fill(pa[1]);
+  for (let q = arcs.length - 1; q >= 0; q--) { const A = arcs[q], e = (t - A.t) / A.d, hp = Math.min(1, Math.max(0, e)), tp = Math.min(1, Math.max(0, (t - A.t - A.d - 1.4) / 1)), n = A.n; if (tp >= 1) { arcs.splice(q, 1); continue; }
+   const a0 = Math.floor(tp * n), a1 = Math.floor(hp * n); if (a1 <= a0) continue; g.beginPath(); let st0 = false, hx = 0, hy = 0;
+   for (let z2 = a0; z2 <= a1; z2++) { const zz = pj(A.p[z2 * 3], A.p[z2 * 3 + 1], A.p[z2 * 3 + 2]); if (zz < -.05) { st0 = false; continue; } if (!st0) { g.moveTo(o.x, o.y); st0 = true; } else g.lineTo(o.x, o.y); hx = o.x; hy = o.y; }
+   g.lineCap = 'round'; g.strokeStyle = dk ? 'rgba(6,12,30,.7)' : 'rgba(255,255,255,.8)'; g.lineWidth = 4.2 * dpr; g.stroke(); g.strokeStyle = col; g.lineWidth = 2 * dpr; g.stroke();
+   if (e < 1) { const hg = g.createRadialGradient(hx, hy, 0, hx, hy, 11 * dpr); hg.addColorStop(0, 'rgba(255,255,255,.95)'); hg.addColorStop(.35, col); hg.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = .9; g.fillStyle = hg; g.fillRect(hx - 11 * dpr, hy - 11 * dpr, 22 * dpr, 22 * dpr); g.globalAlpha = 1; }
+   else if (!A.hit) A.hit = t;
+   if (A.hit && t - A.hit < 1.3 && dest[A.c] && pj(dest[A.c][0], dest[A.c][1]) > 0) { const rr = (3 + (t - A.hit) * 18) * dpr; g.beginPath(); g.arc(o.x, o.y, rr, 0, 6.2832); g.globalAlpha = .7 * (1 - (t - A.hit) / 1.3); g.strokeStyle = col; g.lineWidth = 1.6 * dpr; g.stroke(); g.globalAlpha = 1; } }
+  for (const d of dest) { if (pj(d[0], d[1]) < .05) continue; g.beginPath(); g.arc(o.x, o.y, 2.4 * dpr, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.4 * dpr; g.strokeStyle = col; g.stroke(); }
+  if (pj(OR[0], OR[1]) > 0) { const pp = rm ? .4 : (t * .6) % 1; g.beginPath(); g.arc(o.x, o.y, (5 + pp * 16) * dpr, 0, 6.2832); g.strokeStyle = 'rgba(242,169,59,' + (.75 * (1 - pp)) + ')'; g.lineWidth = 1.6 * dpr; g.stroke(); g.beginPath(); g.arc(o.x, o.y, 4.6 * dpr, 0, 6.2832); g.fillStyle = '#F2A93B'; g.fill(); g.lineWidth = 2 * dpr; g.strokeStyle = '#fff'; g.stroke(); }
+ }
+ let dragging = false, lx = 0, ly = 0;
+ function frame(now) { raf = 0; if (!vis || document.hidden) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt;
+  if (!dragging) { user += vel * dt; vel *= Math.pow(.04, dt); }
+  base += (tgt - base) * Math.min(1, dt * 1.6);
+  c0 = base + user + (rm ? 0 : 16 * D * Math.sin(t * .07));
+  if (t >= next && arcs.length < 12 && dest.length) { mkArc(seq++ % dest.length, t); next = t + .42; }
+  draw(); raf = requestAnimationFrame(frame); }
+ function kick() { if (rm) { arcs = []; dest.forEach((_, i) => mkArc(i, -4)); t = 0; c0 = tgt; draw(); return; } if (!raf) raf = requestAnimationFrame(frame); }
+ let tgt = base;
+ function set(id) { if (id === cause && dest.length) return; cause = id; const c = byId[id]; col = c.col === '#ffcc00' ? '#e0a800' : c.col; dest = GP[id].p.map(([a, b]) => [a * D, b * D]); arcs = []; seq = 0; next = t + .15;
+  let lo = OR[1] / D, mean = GP[id].p.reduce((s, x) => s + x[1], 0) / GP[id].p.length; tgt = ((lo + mean) / 2 + (mean - lo > 120 ? 20 : 0)) * D; user = user % (2 * Math.PI);
+  $('gcap').innerHTML = `<span class="sw" style="--c:${c.col}"></span>Arcs fly from Toronto to where ${esc(c.n.toLowerCase())} programs have run: ${esc(GP[id].t)}.${sb('places')}`;
+  if (rm) kick(); }
+ cv.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; vel = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); $('ghint').classList.add('off'); });
+ cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; const k2 = 1 / (R / dpr); user -= dx * k2; vel = -dx * k2 * 60; p0 = Math.max(-25 * D, Math.min(50 * D, p0 + dy * k2)); if (rm) draw(); });
+ const up = () => { dragging = false; cv.classList.remove('drag'); };
+ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+ size(); addEventListener('resize', () => { size(); if (rm) draw(); });
+ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }); io.observe(cv); } else kick();
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+ return {set};
+})();
+function render(rebuild) { Globe.set(st.cause); sync(); renderResult(); renderCards(); renderSplit(rebuild); renderCut(); try { localStorage.setItem('impact-v1', JSON.stringify(st)); } catch (e) {} }
 
 $('amt').addEventListener('input', e => { const v = parseFloat(e.target.value); st.amt = isFinite(v) && v > 0 ? Math.min(v, 1e9) : 0; render(); });
 $('hz').addEventListener('input', e => { st.hz = +e.target.value; render(); });
