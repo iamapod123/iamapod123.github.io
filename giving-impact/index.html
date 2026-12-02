@@ -165,16 +165,15 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bibc h4{font-size:15px;margin:16px 0 4px;display:flex;gap:8px;align-items:baseline}
 .bibc h4 span{color:var(--mut);font-weight:500;font-size:13px}
 .bibc li{font-size:14px}
-.hero{position:relative;overflow:hidden;padding-top:clamp(20px,3vw,40px);background:linear-gradient(light-dark(#a7cdf4,#02040c) 0%,light-dark(#c4dff9,#071433) 24%,light-dark(#e3effc,#0b1a3a) 52%,var(--bg) 80%)}
-.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.sun{position:absolute;right:-14%;top:-30%;width:min(1100px,90vw);aspect-ratio:1;background:radial-gradient(closest-side,light-dark(rgb(255 224 165/.9),rgb(120 150 255/.22)),light-dark(rgb(255 236 205/.4),rgb(90 120 230/.08)) 45%,transparent 72%)}
-.rays{position:absolute;right:-30%;top:-60%;width:160vw;aspect-ratio:1;background:repeating-conic-gradient(from 200deg at 50% 50%,light-dark(rgb(255 255 255/.16),transparent) 0deg 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 62%);mask:radial-gradient(closest-side,#000 10%,transparent 62%);animation:turn 160s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-.stars{position:absolute;inset:0 0 40%;--st:light-dark(transparent,#fff);--st2:light-dark(transparent,#cfe0ff);background-image:radial-gradient(1.2px 1.2px at 12% 18%,var(--st),transparent),radial-gradient(1px 1px at 28% 8%,var(--st),transparent),radial-gradient(1.4px 1.4px at 44% 22%,var(--st2),transparent),radial-gradient(1px 1px at 61% 12%,var(--st),transparent),radial-gradient(1.2px 1.2px at 76% 30%,var(--st),transparent),radial-gradient(1px 1px at 88% 6%,var(--st2),transparent),radial-gradient(1px 1px at 6% 40%,var(--st),transparent),radial-gradient(1.3px 1.3px at 35% 44%,var(--st),transparent),radial-gradient(1px 1px at 53% 36%,var(--st),transparent),radial-gradient(1px 1px at 94% 42%,var(--st),transparent),radial-gradient(1px 1px at 20% 30%,var(--st),transparent),radial-gradient(1.1px 1.1px at 68% 48%,var(--st),transparent);background-size:520px 420px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.hero{position:relative;overflow:hidden;padding-top:clamp(20px,3vw,40px);background:var(--bg)}
+.sky{position:absolute;left:0;right:0;top:0;height:clamp(640px,74vw,1000px);pointer-events:none;background:linear-gradient(light-dark(rgb(251 252 254/0),rgb(2 6 18/.62)) 0%,light-dark(rgb(251 252 254/0),rgb(2 6 18/.4)) 62%,var(--bg) 100%),url("https://cornersiteco.ca/assets/sky/dawn-over-canada-1376.jpg") center 55%/cover no-repeat,linear-gradient(#a7cdf4,#e3effc);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);transform-origin:50% 60%;animation:skyDrift 40s ease-in-out infinite alternate}
+@keyframes skyDrift{from{transform:scale(1.02) translate3d(-1%,0,0)}to{transform:scale(1.08) translate3d(1%,-1%,0)}}
+.ic::before{content:"";position:absolute;inset:-6% -14% -8%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,light-dark(rgb(251 252 254/.6),rgb(2 6 18/.45)) 0%,light-dark(rgb(251 252 254/.32),rgb(2 6 18/.2)) 55%,transparent 100%)}
+@media(max-width:700px){.sky{height:max(88vh,620px);background-image:linear-gradient(light-dark(rgb(251 252 254/0),rgb(2 6 18/.62)) 0%,light-dark(rgb(251 252 254/0),rgb(2 6 18/.4)) 62%,var(--bg) 100%),url("https://cornersiteco.ca/assets/sky/dawn-over-canada-800.jpg"),linear-gradient(#a7cdf4,#e3effc);background-position:center,38% 55%,center}}
 .intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,48px);align-items:center}
 .ic{position:relative;z-index:3;padding-block:clamp(12px,3vw,40px)}
 .hero h1{text-shadow:0 2px 30px light-dark(rgb(255 255 255/.6),rgb(0 0 0/.4))}
-.hero .lede{color:light-dark(#1f3550,#c9d6ee)}
+.hero .lede{color:light-dark(#0b1b2e,#dfe7f5);font-weight:500;text-shadow:0 1px 10px light-dark(rgb(255 255 255/.9),rgb(0 0 0/.5))}
 .gcap{display:block;font-size:14px;color:light-dark(#31445a,#b8c6e0);margin:-12px 0 0;max-width:34em}
 .gcap .sw{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:0}
 .gcap .sb{margin-left:6px}
@@ -183,19 +182,9 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #globe.drag{cursor:grabbing}
 .ghint{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:12px;font-weight:600;color:light-dark(#31445a,#b8c6e0);background:light-dark(rgb(255 255 255/.7),rgb(20 30 60/.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:4px 10px;transition:opacity .6s;pointer-events:none}
 .ghint.off{opacity:0}
-.clouds{position:relative;z-index:2;height:150px;margin:-110px -10vw -40px;pointer-events:none;--c0:light-dark(#fff,rgb(110 140 220/.2));--c1:light-dark(rgb(255 255 255/.85),rgb(110 140 220/.1))}
-.clouds i{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(closest-side,var(--c0) 0%,var(--c1) 45%,transparent 100%);filter:blur(6px);animation:drift 46s ease-in-out infinite alternate}
-.clouds i:nth-child(1){left:-4%;width:38%;height:150px;animation-duration:52s}
-.clouds i:nth-child(2){left:18%;width:30%;height:110px;bottom:20px;animation-duration:40s}
-.clouds i:nth-child(3){left:38%;width:34%;height:140px;animation-duration:58s}
-.clouds i:nth-child(4){left:58%;width:28%;height:120px;bottom:16px;animation-duration:44s}
-.clouds i:nth-child(5){left:74%;width:36%;height:150px;animation-duration:50s}
-.clouds i:nth-child(6){left:8%;width:24%;height:80px;bottom:60px;opacity:.7;animation-duration:36s}
-.clouds i:nth-child(7){left:62%;width:22%;height:80px;bottom:70px;opacity:.7;animation-duration:42s}
-@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 .hero .calc{position:relative;z-index:4}
-@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.gw{width:min(460px,96vw);margin:-10px auto -90px}.gcap{margin:0}}
-@media(prefers-reduced-motion:reduce){.rays,.clouds i{animation:none}}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.gw{width:min(460px,96vw);margin:-10px auto -70px}.gcap{margin:0}}
+@media(prefers-reduced-motion:reduce){.sky{animation:none}}
 footer{font-size:13px;color:var(--mut);padding:28px max(5vw,16px) 96px;text-align:center}
 .mbar{display:none}
 @media(max-width:820px){.calc,.split{grid-template-columns:minmax(0,1fr)}.result{order:-1}.links a:nth-child(n+3){display:none}}
@@ -215,7 +204,7 @@ footer{font-size:13px;color:var(--mut);padding:28px max(5vw,16px) 96px;text-alig
 <nav class="nav"><div class="wrap"><span class="logo"><i></i>Impact</span><div class="links"><a href="#compare">Compare</a><a href="#split">Split</a><a href="#costs">Costs</a><a href="#cuts">Aid cuts</a><a href="#sources">Sources</a></div></div></nav>
 
 <section class="band hero" id="top">
- <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="rays"></div></div>
+ <div class="sky" aria-hidden="true"></div>
  <div class="wrap">
   <div class="intro">
    <div class="ic">
@@ -225,7 +214,6 @@ footer{font-size:13px;color:var(--mut);padding:28px max(5vw,16px) 96px;text-alig
    </div>
    <div class="gw"><canvas id="globe" role="img" aria-label="A turning globe with arcs flying from Toronto to where the chosen cause works"></canvas><span class="ghint" id="ghint">Drag to spin</span></div>
   </div>
-  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="calc">
    <div class="panel">
     <label class="lab" for="amt">Amount</label>
