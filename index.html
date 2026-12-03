@@ -197,19 +197,19 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 
   <!-- GIVING -->
   <details class="row" id="giving">
-    <summary><span class="t">Giving</span><span class="lead"></span><span class="n" id="givingN">C$9,976</span><span class="pm" aria-hidden="true">+</span></summary>
-    <ul class="peek"><li>10 gifts</li><li>7 organizations</li><li>AI safety, global health, animal welfare, kids' health</li></ul>
+    <summary><span class="t">Giving</span><span class="lead"></span><span class="n" id="givingN">C$11,426</span><span class="pm" aria-hidden="true">+</span></summary>
+    <ul class="peek"><li>13 gifts</li><li>6 organizations</li><li>AI safety, global health, animal welfare, kids' health</li></ul>
     <div class="panel">
       <div class="hero-stat">
         <div class="mono">Given since September 2026</div>
-        <div class="big" aria-label="About 9,976 Canadian dollars"><small>C$</small><span id="count">9,976</span></div>
+        <div class="big" aria-label="About 11,426 Canadian dollars"><small>C$</small><span id="count">11,426</span></div>
         <p class="stat-sub">Every gift below comes from a donation receipt. US-dollar gifts are converted at C$1.43 per US$1 (Bank of Canada, November 20, 2026).</p>
       </div>
 
       <div class="kpis">
-        <div class="kpi"><b>10</b><span>gifts</span></div>
-        <div class="kpi"><b>7</b><span>organizations and funds</span></div>
-        <div class="kpi"><b>55%</b><span>to AI safety</span></div>
+        <div class="kpi"><b id="kGifts">13</b><span>gifts</span></div>
+        <div class="kpi"><b id="kOrgs">6</b><span>organizations</span></div>
+        <div class="kpi"><b id="kAI">61%</b><span>to AI safety</span></div>
         <div class="kpi"><b>3×</b><span>Giving Tuesday match on one gift</span></div>
       </div>
 
@@ -335,12 +335,15 @@ var CAUSES = [
 var GIFTS = [
   {d:"2026-09-06", org:"Campfire Circle", via:"Direct", cause:"kids", amt:257.50, cur:"CAD"},
   {d:"2026-10-10", org:"Campfire Circle", via:"Direct", cause:"kids", amt:515.00, cur:"CAD"},
+  {d:"2026-10-21", org:"PauseAI Canada", via:"Interac e-Transfer", cause:"ai", amt:300.00, cur:"CAD"},
+  {d:"2026-10-22", org:"PauseAI Canada", via:"Interac e-Transfer", cause:"ai", amt:500.00, cur:"CAD"},
   {d:"2026-10-22", org:"Transformative AI Fund", via:"EA Funds, via Giving What We Can", cause:"ai", amt:1600.00, cur:"USD"},
   {d:"2026-10-22", org:"Transformative AI Fund", via:"EA Funds, via Every.org", cause:"ai", amt:100.00, cur:"USD"},
   {d:"2026-10-23", org:"Transformative AI Fund", via:"EA Funds, via Every.org", cause:"ai", amt:700.00, cur:"USD"},
   {d:"2026-10-24", org:"Transformative AI Fund", via:"EA Funds, via Every.org", cause:"ai", amt:700.00, cur:"USD"},
   {d:"2026-11-06", org:"Manifund", via:"Manifold for Charity, regranting", cause:"rg", amt:100.00, cur:"USD"},
   {d:"2026-11-17", org:"PauseAI US", via:"Direct", cause:"ai", amt:750.00, cur:"USD"},
+  {d:"2026-11-18", org:"PauseAI Canada", via:"Interac e-Transfer", cause:"ai", amt:650.00, cur:"CAD"},
   {d:"2026-12-01", org:"Campfire Circle", via:"Giving Tuesday, tripled by a sponsor", cause:"kids", amt:430.00, cur:"CAD", tag:"3× match"},
   {d:"2026-12-02", org:"Rethink Charity", via:"Global Health Fund C$1,500 · Animal Welfare Fund C$1,500 · fees C$125.26", cause:"split", amt:3125.26, cur:"CAD", tag:"pending",
     parts:[{cause:"gh",cad:1500},{cause:"aw",cad:1500},{cause:"fee",cad:125.26}]}
@@ -359,6 +362,9 @@ function fmtDate(s){ var p=s.split("-"); return MONTHS[+p[1]-1]+" "+(+p[2])+", "
 
 document.getElementById("givingN").textContent = "C$"+money(total);
 document.getElementById("count").textContent = money(total);
+document.getElementById("kGifts").textContent = GIFTS.length;
+document.getElementById("kOrgs").textContent = GIFTS.map(function(g){return g.org;}).filter(function(o,i,a){return a.indexOf(o)===i;}).length;
+document.getElementById("kAI").textContent = Math.round(byCause.ai/total*100)+"%";
 
 /* ---- split bar + legend ---- */
 var bar=document.getElementById("bar"), legend=document.getElementById("legend"), tip=document.getElementById("tip"), split=document.getElementById("split");
@@ -401,16 +407,16 @@ GIFTS.slice().reverse().forEach(function(g){
   tb.appendChild(tr);
 });
 var tt=document.createElement("tr"); tt.className="total";
-tt.innerHTML='<td colspan="2">Total, 10 gifts</td><td class="hide-s"></td><td class="r">C$'+money(total,2)+'</td>'; tb.appendChild(tt);
+tt.innerHTML='<td colspan="2">Total, '+GIFTS.length+' gifts</td><td class="hide-s"></td><td class="r">C$'+money(total,2)+'</td>'; tb.appendChild(tt);
 
 /* ---- timeline ---- */
 function drawTimeline(){
   var el=document.getElementById("tl"); var W=el.clientWidth||700, H=230, padL=46, padR=14, padT=34, padB=28;
   var t0=Date.parse("2026-09-01"), t1=Date.parse("2026-12-10");
   function X(d){ return padL+(Date.parse(d)-t0)/(t1-t0)*(W-padL-padR); }
-  var yMax=10000; function Y(v){ return padT+(1-v/yMax)*(H-padT-padB); }
+  var yMax=12500; function Y(v){ return padT+(1-v/yMax)*(H-padT-padB); }
   var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative giving from September to December 2026, rising to C$'+money(total)+'">';
-  [0,2500,5000,7500,10000].forEach(function(v){ var y=Y(v); svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y+'" y2="'+y+'" stroke="var(--rule)" stroke-width="1"'+(v?' stroke-dasharray="2 4"':'')+'/><text x="'+(padL-8)+'" y="'+(y+3)+'" text-anchor="end">'+(v?(v/1000)+'K':'0')+'</text>'; });
+  [0,2500,5000,7500,10000,12500].forEach(function(v){ var y=Y(v); svg+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y+'" y2="'+y+'" stroke="var(--rule)" stroke-width="1"'+(v?' stroke-dasharray="2 4"':'')+'/><text x="'+(padL-8)+'" y="'+(y+3)+'" text-anchor="end">'+(v?(v/1000)+'K':'0')+'</text>'; });
   ["2026-09-01","2026-10-01","2026-11-01","2026-12-01"].forEach(function(m){ var x=X(m); svg+='<text x="'+x+'" y="'+(H-8)+'">'+MONTHS[+m.split("-")[1]-1].toUpperCase()+'</text>'; });
   var cum=0, path="M"+X("2026-09-01")+" "+Y(0), pts=[];
   GIFTS.forEach(function(g){ var x=X(g.d); path+=" H"+x; cum+=g.cad; path+=" V"+Y(cum); pts.push({g:g,x:x,y:Y(cum),cum:cum}); });
