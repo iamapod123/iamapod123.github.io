@@ -343,7 +343,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 /* ---- contact: fill these in; an empty value shows "coming soon" (phone stays hidden until set) ---- */
 var CONTACT = {
   email: "pacblood22@proton.me",
-  phone: "",          // e.g. "+1 613 555 0123"
+  phone: "613-314-9323",
   x: "",              // handle without @, e.g. "michaelbraden"
   instagram: "",      // handle without @
   pauseai: "https://pauseai.ca/en/groups"
@@ -353,7 +353,7 @@ var CONTACT = {
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   var rows=[];
   rows.push({l:"Email", v:CONTACT.email, href:"mailto:"+CONTACT.email, copy:CONTACT.email});
-  if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
+  if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+(/^\+/.test(CONTACT.phone)?"":"+1")+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
   rows.push(CONTACT.x ? {l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1} : {l:"X", soon:1});
   rows.push(CONTACT.instagram ? {l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1} : {l:"Instagram", soon:1});
   rows.push({l:"PauseAI Canada", v:"Find a local group", href:CONTACT.pauseai, ext:1});
