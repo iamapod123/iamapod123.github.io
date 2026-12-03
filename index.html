@@ -349,6 +349,7 @@ var CONTACT = {
   instagram: "",      // handle without @
   spotify: "https://open.spotify.com/artist/0Ja4XEksRpUnpNRoSlP1zZ",
   youtube: "https://www.youtube.com/@rootbeer22-t8h",
+  substack: "https://substack.com/@michael659173",
   pauseai: "https://pauseai.ca/en/groups"
 };
 (function(){
@@ -360,6 +361,7 @@ var CONTACT = {
   if(CONTACT.x) rows.push({l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1});
   if(CONTACT.instagram) rows.push({l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1});
   if(CONTACT.spotify) rows.push({l:"Spotify", v:"Michael Braden", href:CONTACT.spotify, ext:1});
+  if(CONTACT.substack) rows.push({l:"Substack", v:"@michael659173", href:CONTACT.substack, ext:1});
   if(CONTACT.youtube) rows.push({l:"YouTube", v:"@rootbeer22-t8h", href:CONTACT.youtube, ext:1});
   rows.push({l:"PauseAI Canada", v:"pauseai.ca/en/groups", href:CONTACT.pauseai, ext:1});
   ul.innerHTML=rows.map(function(r){
