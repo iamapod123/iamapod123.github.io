@@ -70,7 +70,7 @@ h1 em{font-style:italic}
 .row>summary:hover .t{transform:translateX(6px)}
 .row[open] .pm{transform:rotate(45deg)}
 .peek{margin:-6px 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;color:var(--ink-2)}
-.peek li::before{content:"↳ ";color:var(--muted)}
+.peek li+li::before{content:"·";margin-right:18px;color:var(--dots)}
 .row[open] .peek{display:none}
 .panel{padding:4px 0 40px;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -177,16 +177,17 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 .links span{color:var(--muted);font-size:.9rem;text-align:right}
 
 .contact{list-style:none;padding:0;margin:4px 0 0}
-.contact li{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
-.contact .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.contact .val{font-family:var(--serif);font-size:1.45rem;line-height:1.2;word-break:break-word}
+.contact li{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.contact .lbl{font-size:.9rem;color:var(--muted)}
+.contact .val{font-size:1rem;line-height:1.4;word-break:break-word}
 .contact a.val{text-decoration:none}
-.contact a.val:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.contact .soon{color:var(--muted);font-style:italic}
-.contact .go{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.contact button.copy{background:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.contact a.val{text-decoration:underline;text-decoration-color:var(--dots);text-underline-offset:3px}
+.contact a.val:hover{text-decoration-color:currentColor}
+.contact button.copy{background:none;border:0;padding:0;font:inherit;font-size:.85rem;color:var(--muted);cursor:pointer}
 .contact button.copy:hover{color:var(--ink);border-color:var(--dots)}
 @media (max-width:560px){.contact li{grid-template-columns:1fr auto}.contact .lbl{grid-column:1/-1}}
+footer .foot{font-size:.85rem;color:var(--muted)}
+footer .foot a{color:inherit}
 footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
@@ -202,7 +203,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 </header>
 
 <h1>Trying to help the future <em>go well.</em></h1>
-<p class="lede">I work full time on reducing extinction risk from advanced AI, lead the PauseAI chapter in Ottawa, and <b>earn to give</b> to the most effective charities I can find. Here is what I've given, what I'm working on, and the tools I've built along the way.</p>
+<p class="lede">I work full time on reducing extinction risk from advanced AI, lead the PauseAI chapter in Ottawa, and earn to give to the most effective charities I can find. Here is what I've given, what I'm working on, and the tools I've built along the way.</p>
 
 <nav class="index" aria-label="Contents">
 
@@ -255,20 +256,20 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 
   <!-- EFFORTS -->
   <details class="row" id="efforts">
-    <summary><span class="t">Current efforts</span><span class="lead"></span><span class="n">3 active</span><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><span class="t">Current efforts</span><span class="lead"></span><span class="n">3</span><span class="pm" aria-hidden="true">+</span></summary>
     <ul class="peek"><li>PauseAI Ottawa</li><li>Earning to give</li><li>Campfire Circle</li></ul>
     <div class="panel">
       <div class="efforts">
-        <div class="eff"><span class="k">01</span><h4>PauseAI Ottawa <span class="status">Active</span></h4><p>I lead the Ottawa chapter of PauseAI Canada: meetups, letters to Parliament, and pushing for an international pause on the most powerful AI systems.</p></div>
-        <div class="eff"><span class="k">02</span><h4>Earning to give <span class="status">Active</span></h4><p>Alongside the x-risk work, I earn to give. Most of it goes to AI safety, and the rest to global health, animal welfare and kids' health. The full record is under Giving.</p></div>
-        <div class="eff"><span class="k">03</span><h4>Campfire Circle <span class="status">Active</span></h4><p>Volunteering at camps and community programs for kids living with cancer and other serious illnesses.</p></div>
+        <div class="eff"><span class="k">01</span><h4>PauseAI Ottawa</h4><p>I lead the Ottawa chapter of PauseAI Canada: meetups, letters to Parliament, and pushing for an international pause on the most powerful AI systems.</p></div>
+        <div class="eff"><span class="k">02</span><h4>Earning to give</h4><p>Alongside the x-risk work, I earn to give. Most of it goes to AI safety, and the rest to global health, animal welfare and kids' health. The full record is under Giving.</p></div>
+        <div class="eff"><span class="k">03</span><h4>Campfire Circle</h4><p>Volunteering at camps and community programs for kids living with cancer and other serious illnesses.</p></div>
       </div>
     </div>
   </details>
 
   <!-- TOOLS -->
   <details class="row" id="tools">
-    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">6 built</span><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">6</span><span class="pm" aria-hidden="true">+</span></summary>
     <ul class="peek"><li>Giving Impact</li><li>AI Risk on the Record</li><li>X risk</li><li>X risk AI</li><li>Extinction Risk Calculator</li><li>Write to Parliament</li></ul>
     <div class="panel">
       <div class="tools">
@@ -302,7 +303,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 
   <!-- ABOUT -->
   <details class="row" id="about">
-    <summary><span class="t">About</span><span class="lead"></span><span class="n">iamapod</span><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><span class="t">About</span><span class="lead"></span><span class="n"></span><span class="pm" aria-hidden="true">+</span></summary>
     <div class="panel about">
       <p>I think the next few years of AI development may matter more than almost anything else, and I'd rather spend them helping than watching.</p>
       <p>I'm based in Ottawa. I organize with PauseAI, give through effective-altruism funds and direct charities, and build small, carefully sourced tools that make big numbers easier to feel. Everything here is a work in progress.</p>
@@ -311,7 +312,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 
   <!-- CONTACT -->
   <details class="row" id="contact">
-    <summary><span class="t">Contact</span><span class="lead"></span><span class="n">say hi</span><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><span class="t">Contact</span><span class="lead"></span><span class="n"></span><span class="pm" aria-hidden="true">+</span></summary>
     <div class="panel">
       <ul class="contact" id="contactList"></ul>
     </div>
@@ -319,7 +320,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 
   <!-- ELSEWHERE -->
   <details class="row" id="elsewhere">
-    <summary><span class="t">Elsewhere</span><span class="lead"></span><span class="n">links</span><span class="pm" aria-hidden="true">+</span></summary>
+    <summary><span class="t">Elsewhere</span><span class="lead"></span><span class="n"></span><span class="pm" aria-hidden="true">+</span></summary>
     <div class="panel">
       <ul class="links">
         <li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">GitHub</a><span>source for every tool</span></li>
@@ -332,15 +333,15 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 </nav>
 
 <footer>
-  <span class="mono">iamapod · updated Dec 2, 2026</span>
-  <span class="mono">Built by hand, sourced by receipt</span>
+  <span class="foot">Updated December 3, 2026</span>
+  <span class="foot"><a href="https://github.com/iamapod123">Source on GitHub</a></span>
 </footer>
 </div>
 
 <script>
 (function(){
 "use strict";
-/* ---- contact: fill these in; an empty value shows "coming soon" (phone stays hidden until set) ---- */
+/* ---- contact: fill these in; empty values are simply left off the page ---- */
 var CONTACT = {
   email: "pacblood22@proton.me",
   phone: "613-314-9323",
@@ -354,13 +355,12 @@ var CONTACT = {
   var rows=[];
   rows.push({l:"Email", v:CONTACT.email, href:"mailto:"+CONTACT.email, copy:CONTACT.email});
   if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+(/^\+/.test(CONTACT.phone)?"":"+1")+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
-  rows.push(CONTACT.x ? {l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1} : {l:"X", soon:1});
-  rows.push(CONTACT.instagram ? {l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1} : {l:"Instagram", soon:1});
-  rows.push({l:"PauseAI Canada", v:"Find a local group", href:CONTACT.pauseai, ext:1});
+  if(CONTACT.x) rows.push({l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1});
+  if(CONTACT.instagram) rows.push({l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1});
+  rows.push({l:"PauseAI Canada", v:"pauseai.ca/en/groups", href:CONTACT.pauseai, ext:1});
   ul.innerHTML=rows.map(function(r){
-    if(r.soon) return '<li><span class="lbl">'+r.l+'</span><span class="val soon">Coming soon</span><span></span></li>';
     var a='<a class="val" href="'+esc(r.href)+'"'+(r.ext?' target="_blank" rel="noopener"':'')+'>'+esc(r.v)+'</a>';
-    var right=r.copy?'<button class="copy" type="button" data-copy="'+esc(r.copy)+'">Copy</button>':(r.ext?'<span class="go">↗</span>':'<span></span>');
+    var right=r.copy?'<button class="copy" type="button" data-copy="'+esc(r.copy)+'">Copy</button>':'<span></span>';
     return '<li><span class="lbl">'+r.l+'</span>'+a+right+'</li>';
   }).join("");
   ul.addEventListener("click",function(e){ var b=e.target.closest("button.copy"); if(!b) return;
