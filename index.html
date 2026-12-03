@@ -176,6 +176,17 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 .links a:hover{text-decoration:underline;text-underline-offset:3px}
 .links span{color:var(--muted);font-size:.9rem;text-align:right}
 
+.contact{list-style:none;padding:0;margin:4px 0 0}
+.contact li{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.contact .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact .val{font-family:var(--serif);font-size:1.45rem;line-height:1.2;word-break:break-word}
+.contact a.val{text-decoration:none}
+.contact a.val:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.contact .soon{color:var(--muted);font-style:italic}
+.contact .go{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.contact button.copy{background:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.contact button.copy:hover{color:var(--ink);border-color:var(--dots)}
+@media (max-width:560px){.contact li{grid-template-columns:1fr auto}.contact .lbl{grid-column:1/-1}}
 footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
@@ -298,6 +309,14 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
     </div>
   </details>
 
+  <!-- CONTACT -->
+  <details class="row" id="contact">
+    <summary><span class="t">Contact</span><span class="lead"></span><span class="n">say hi</span><span class="pm" aria-hidden="true">+</span></summary>
+    <div class="panel">
+      <ul class="contact" id="contactList"></ul>
+    </div>
+  </details>
+
   <!-- ELSEWHERE -->
   <details class="row" id="elsewhere">
     <summary><span class="t">Elsewhere</span><span class="lead"></span><span class="n">links</span><span class="pm" aria-hidden="true">+</span></summary>
@@ -321,6 +340,32 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 <script>
 (function(){
 "use strict";
+/* ---- contact: fill these in; an empty value shows "coming soon" (phone stays hidden until set) ---- */
+var CONTACT = {
+  email: "pacblood22@proton.me",
+  phone: "",          // e.g. "+1 613 555 0123"
+  x: "",              // handle without @, e.g. "michaelbraden"
+  instagram: "",      // handle without @
+  pauseai: "https://pauseai.ca/en/groups"
+};
+(function(){
+  var ul=document.getElementById("contactList"); if(!ul) return;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var rows=[];
+  rows.push({l:"Email", v:CONTACT.email, href:"mailto:"+CONTACT.email, copy:CONTACT.email});
+  if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
+  rows.push(CONTACT.x ? {l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1} : {l:"X", soon:1});
+  rows.push(CONTACT.instagram ? {l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1} : {l:"Instagram", soon:1});
+  rows.push({l:"PauseAI Canada", v:"Find a local group", href:CONTACT.pauseai, ext:1});
+  ul.innerHTML=rows.map(function(r){
+    if(r.soon) return '<li><span class="lbl">'+r.l+'</span><span class="val soon">Coming soon</span><span></span></li>';
+    var a='<a class="val" href="'+esc(r.href)+'"'+(r.ext?' target="_blank" rel="noopener"':'')+'>'+esc(r.v)+'</a>';
+    var right=r.copy?'<button class="copy" type="button" data-copy="'+esc(r.copy)+'">Copy</button>':(r.ext?'<span class="go">↗</span>':'<span></span>');
+    return '<li><span class="lbl">'+r.l+'</span>'+a+right+'</li>';
+  }).join("");
+  ul.addEventListener("click",function(e){ var b=e.target.closest("button.copy"); if(!b) return;
+    var t=b.dataset.copy; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent="Copied"; setTimeout(function(){b.textContent="Copy";},1400); },function(){ b.textContent="Select it"; }); });
+})();
 var FX = 1.43;
 var CAUSES = [
   {id:"ai",   name:"AI safety",             c:"--s1"},
