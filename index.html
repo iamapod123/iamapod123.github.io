@@ -195,7 +195,7 @@ footer{padding:56px 0 64px;display:flex;justify-content:space-between;gap:20px;f
 <div class="wrap">
 
 <header class="top">
-  <div class="mono"><a href="#">iamapod</a> · Ottawa, Canada</div>
+  <div class="mono"><a href="#">Michael Braden</a> · iamapod · Ottawa, Canada</div>
   <div class="top-r">
     <canvas id="orb" aria-label="A slowly turning dotted globe with Ottawa marked" role="img"></canvas>
     <button class="theme mono" id="theme" type="button" aria-label="Switch light or dark theme">Dark</button>
@@ -347,6 +347,8 @@ var CONTACT = {
   phone: "613-314-9323",
   x: "",              // handle without @, e.g. "michaelbraden"
   instagram: "",      // handle without @
+  spotify: "https://open.spotify.com/artist/0Ja4XEksRpUnpNRoSlP1zZ",
+  youtube: "https://www.youtube.com/@rootbeer22-t8h",
   pauseai: "https://pauseai.ca/en/groups"
 };
 (function(){
@@ -357,6 +359,8 @@ var CONTACT = {
   if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+(/^\+/.test(CONTACT.phone)?"":"+1")+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
   if(CONTACT.x) rows.push({l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1});
   if(CONTACT.instagram) rows.push({l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1});
+  if(CONTACT.spotify) rows.push({l:"Spotify", v:"Michael Braden", href:CONTACT.spotify, ext:1});
+  if(CONTACT.youtube) rows.push({l:"YouTube", v:"@rootbeer22-t8h", href:CONTACT.youtube, ext:1});
   rows.push({l:"PauseAI Canada", v:"pauseai.ca/en/groups", href:CONTACT.pauseai, ext:1});
   ul.innerHTML=rows.map(function(r){
     var a='<a class="val" href="'+esc(r.href)+'"'+(r.ext?' target="_blank" rel="noopener"':'')+'>'+esc(r.v)+'</a>';
