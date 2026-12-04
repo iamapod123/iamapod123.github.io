@@ -122,6 +122,17 @@ pre.mail{margin-top:8px;padding:10px 12px;background:var(--card);border:1px soli
 .joblist li{counter-increment:j;position:relative;padding:16px 0 16px 42px;border-top:1px solid var(--hair)}
 .joblist li:first-child{border-top:0}
 .joblist li::before{content:counter(j) ".";position:absolute;left:0;top:14px;font:600 22px var(--serif);color:var(--deep)}
+.joblist li.job h3{font-size:1.2rem;margin-bottom:8px}
+.joblist li.is-done::before{content:"✓";color:#2F6B2F}
+.joblist li.is-done h3{color:var(--ink2)}
+.toline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15.5px;margin-bottom:4px}.toline span{color:var(--ink2);width:28px}.toline b{font-weight:650;word-break:break-all}
+.alt{font-size:14.5px;color:var(--ink2);margin:10px 0 0}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:650;font-size:16px;cursor:pointer;min-height:44px}
+.check input{width:24px;height:24px;min-height:0;accent-color:#2F6B2F;margin:0}
+.donebox{margin-top:18px;border:2px solid #2F6B2F;background:#F1F6EC;padding:16px 18px;border-radius:4px}.donebox h3{margin-bottom:6px}.donebox p{margin:6px 0 0}
+.bigview{position:fixed;inset:0;background:#FFFEFA;z-index:50;overflow:auto;padding:16px clamp(16px,5vw,48px) 40px}
+.bigview .bv-top{position:sticky;top:0;background:#FFFEFA;padding:6px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--hair)}
+#bv-body{white-space:pre-wrap;font:22px/1.65 var(--serif);max-width:34em;margin:18px auto 0}
 .save{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px}
 
 /* group page */
@@ -189,7 +200,7 @@ footer p{max-width:62ch}
 <div id="loading" class="hero"><p>Loading…</p></div>
 
 <div id="v-go" hidden><div class="go">
- <div class="hero"><h1 id="go-h">Write to your MP</h1><p class="sub">Ask Parliament to back an international pause on the most powerful AI. Two short letters, about ten minutes.</p><p class="note">We fill in the addresses and the formal parts. You add a few sentences that only you can write: why this matters to you.</p></div>
+ <div class="hero"><h1 id="go-h">Write to your MP</h1><p class="sub">Ask Parliament to back an international pause on the most powerful AI. Two short letters, about 20 minutes.</p><p class="note">We fill in the addresses and the formal parts. You add a few sentences that only you can write: why this matters to you.</p></div>
  <div id="go"></div>
 </div></div>
 
@@ -239,6 +250,7 @@ footer p{max-width:62ch}
  <p class="hint" style="margin-top:14px">Sources: Congressional Management Foundation surveys (reported by <a href="https://clickz.com/?p=52975" target="_blank" rel="noopener">ClickZ</a> and <a href="https://www.pressreader.com/usa/usa-today-us-edition/20170213/281625305053989" target="_blank" rel="noopener">USA Today</a>); <a href="https://www.cogitatiopress.com/politicsandgovernance/article/download/10646/4732" target="_blank" rel="noopener">Cloutier, Politics and Governance (2026)</a>.</p></section>
 </div></div>
 </main>
+<div class="bigview" id="bigview" hidden role="dialog" aria-modal="true" aria-label="Letter 1 for copying"><div class="bv-top"><span class="hint">Copy this onto paper and sign it.</span><button class="pill pill-ink" id="bv-close">Done</button></div><div id="bv-body"></div></div>
 <footer><div class="wrap"><div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF9416"/><rect x="12.5" y="11" width="5" height="18" rx="2.2" fill="#1B1712"/><rect x="22.5" y="11" width="5" height="18" rx="2.2" fill="#1B1712"/></svg>PauseAI</div>
 <p>Made by PauseAI Ottawa volunteers for our letter-writing nights, and free for any group in Canada to use. Your postal code is looked up in your browser with <a href="https://represent.opennorth.ca/" target="_blank" rel="noopener">Open North's Represent</a>. Nothing is saved on a server. We compiled the MP and senator lists on Dec 1, 2026, so check your MP's official page before you send. <a href="https://pauseai.ca/" target="_blank" rel="noopener">PauseAI Canada</a> · <a href="https://coalitionaitreaty.ca/" target="_blank" rel="noopener">Coalition for an AI Treaty</a> · <a href="#ask">Why this works</a></p></div></footer>
 <script>/* qrcode-generator 1.4.4, MIT licence, Kazuhiko Arase */
@@ -352,6 +364,9 @@ function tpl(s){const fr=s.lang==='fr';s={...s,cityName:shortCity(s.cityName)};
    recruit:{s:'Can you send our MP three sentences?',b:`Hi! I'm writing to our MP, ${mp}, asking for a meeting about AI safety: Canada is designing a global AI board right now, and we want it to be able to stop the race to superintelligence, not just watch it.\n\nMPs count letters from people who live in their riding, and a meeting request with three or more of us behind it is much harder to ignore. Could you send ${mp} three sentences of your own? It takes five minutes:\n${SHARE_BASE}\n\nThank you!`}};
   return T[s.kind]||T.personal}
 function icsHref(evs){const d=x=>iso(x).replace(/-/g,'');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PauseAI//Write to Parliament//EN',...evs.flatMap((e,i)=>['BEGIN:VEVENT',`UID:pai-${d(e.d)}-${i}@write-to-parliament`,`DTSTAMP:${d(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${d(e.d)}`,`DTEND;VALUE=DATE:${d(add(e.end||e.d,1))}`,`SUMMARY:${e.t.replace(/[,;]/g,' ')}`,`DESCRIPTION:${(e.x||'').replace(/[,;\n]/g,' ')}`,'END:VEVENT']),'END:VCALENDAR'];return'data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'))}
+const cleanTo=t=>String(t||'').replace(/[^A-Za-z0-9._%+@-]/g,'');
+const gmailHref=(to,s,b)=>`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cleanTo(to))}&su=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+const outlookHref=(to,s,b)=>`https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(cleanTo(to))}&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 function mailHref(to,subj,body){return`mailto:${String(to||'').replace(/[^A-Za-z0-9._%+@-]/g,'')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`}
 
 /* ========== VOLUNTEER FLOW ========== */
@@ -444,11 +459,11 @@ function tgWhy(tg){return (tg.why||'')+(tg.kind==='nonsigner'?' Hasn\'t signed t
 const adRow=(k,v)=>v?`<div class="ad"><span>${k}</span><div>${v}</div></div>`:'';
 function mpCard(G){const em=mpEmail(G);return `<div class="addr"><div class="ad-n">1</div><div><div class="ad-to">${esc(G.mp||'Your MP')}, MP for ${esc(G.r)}</div><p class="hint" style="margin:0 0 6px">Your MP. ${isSigner(G.mp,G.party)?(/bloc/i.test(G.party||'')?'Their caucus has signed the cross-party statement.':'Has signed the cross-party statement.')+' Your letter asks for a meeting.':'Hasn\'t signed the cross-party statement yet. Your letter asks for a meeting.'}</p>
   ${adRow('Email',em?`<b>${esc(em)}</b>`:`On <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their official page</a>`)}
-  ${adRow('Mail, no stamp',`<pre>${esc(HOUSE(G.mp||'[MP name]'))}</pre>`)}</div></div>`}
+</div></div>`}
 function tgCard(G,tg){if(!tg)return'';return `<div class="addr"><div class="ad-n">2</div><div><div class="ad-to">${esc(tg.kind==='lte'?tg.name+', letters to the editor':tg.kind==='pitch'?tg.name+' newsroom':tgLabel(tg))}</div><p class="hint" style="margin:0 0 6px"><b>Why them:</b> ${tgWhy(tg)}</p>
   ${adRow('Email',tg.email?`<b>${esc(tg.email)}</b>`:`Use the form on <a href="${esc(tg.url)}" target="_blank" rel="noopener">their website</a>`)}
   
-  ${tg.kind!=='lte'&&tg.email?`<p class="hint" style="margin:6px 0 0">Standard Parliament email format. If it bounces, check <a href="${esc(tg.url)}" target="_blank" rel="noopener">their official page</a>.</p>`:''}</div></div>`}
+</div></div>`}
 function payloadFromG(G){const tg=pickFor(G);return{c:G.c,r:G.r,mp:G.mp,prov:G.prov,n:G.name,e:mpEmail(G),t:tg?tgLabel(tg):'',te:tg?tg.email:'',d:G.d||iso(new Date()),u:G.u,m:G.meet?1:0}}
 function draft1(G){const sg=isSigner(G.mp,G.party),fr=G.lang==='fr';return tpl({...G,kind:'personal',capName:'',cityName:(city(G.c)||{}).name||'',sp:sg?thanksSigned(G.party,fr):socialProof(G.party,fr),spThanks:sg})}
 function draft2(G,tg){const fr=tg.lang==='fr'||G.lang==='fr';return tpl({...G,kind:tg.kind,tgt:(fr?tg.salFr:tg.sal)||tg.name,hook:tg.hook&&HOOK[tg.hook]?HOOK[tg.hook][fr?'fr':'en']:'',lang:fr?'fr':'en',cityName:(city(G.c)||{}).name||'',sp:tg.kind==='nonsigner'?socialProof(tg.party,fr):tg.kind==='senator'?socialProof('',fr,true):''})}
@@ -478,16 +493,23 @@ function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
     ${letterBox('',`${G.mp||'Your MP'}`,mpEmail(G),G.subj,G.body,1)}
     ${tg?letterBox('2',tgLabel(tg).replace(/^the editor/,'The editor'),tg.email||'their letters form',G.subj2,G.body2,2):''}
     <div class="row"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-ink" id="g-next" ${G.why.trim().length>15||G.edited?'':'disabled'}>Next: send them</button><span class="hint" id="g-need" ${G.why.trim().length>15||G.edited?'hidden':''}>Add a sentence or two in your own words first.</span></div>`}
-  else{const P=payloadFromG(G),meet=pd(G.d)||new Date(),t=timeline(meet),dates=myDates(P),when=t?`${fmt(t.send)} at 8 am`:'a weekday morning',em=mpEmail(G);
-    const items=[`<b>Email letter 1 to ${esc(em||G.mp)}, scheduled for ${when}.</b> ${t?'In Gmail or Outlook, use the arrow next to Send and pick that time.':''}<div class="row" style="margin-top:10px"><a class="pill pill-orange" href="${esc(mailHref(em,G.subj,G.body))}">Open letter 1 in my email</a><button class="pill pill-soft" id="g-cb">Copy it</button></div>`];
-    if(tg)items.push(tg.email?`<b>Email letter 2 to ${esc(tg.email)}, scheduled for ${when}.</b><div class="row" style="margin-top:10px"><a class="pill pill-orange" href="${esc(mailHref(tg.email,G.subj2,G.body2))}">Open letter 2 in my email</a><button class="pill pill-soft" id="g-cb2">Copy it</button></div>`
-      :`<b>On ${when}, paste letter 2 into <a href="${esc(tg.url)}" target="_blank" rel="noopener">${esc(tg.name)}'s letters form</a>.</b> Include your full name and neighbourhood.<div class="row" style="margin-top:10px"><button class="pill pill-orange" id="g-cb2">Copy letter 2</button></div>`);
-    items.push(G.meet?`<b>Before you leave: copy letter 1 onto paper.</b> Write it out by hand (best) or print it, sign it, and give it to the organizer, who mails them all ${t?fmt(t.c1):'the next day'}. Letter 2 is email only. The paper copy reaches ${esc(G.mp||'your MP')} a week after the email, as a second reminder.`
-      :`<b>${t?fmt(t.c1):'The next day'}: mail letter 1 on paper too.</b> Write it out by hand or print it, sign it and mail it. No stamp needed:<pre class="mail">${esc(HOUSE(G.mp||'[MP name]'))}</pre>Letter 2 is email only.`);
-    items.push(`<b>If anyone replies offering a meeting or interview,</b> forward it to ${G.meet?'your organizer':'PauseAI Canada'}${G.team?` (${esc(G.team)})`:''}. You don't have to go yourself; PauseAI Canada's representatives take it from there.`);
-    if(t)items.push(`<b>${fmt(t.fu)}:</b> no reply from ${esc(G.mp||'your MP')}? Send the follow-up email.<div class="row" style="margin-top:10px"><a class="pill pill-soft" href="#write" id="g-fu">Open the follow-up letter</a></div>`);
-    body=`<h2>Send</h2><ol class="joblist">${items.map(x=>`<li>${x}</li>`).join('')}</ol><span class="copied" id="g-cm" aria-live="polite"></span>
-    <div class="row save">${dates.length?`<a class="pill pill-line" href="${icsHref(dates)}" download="pauseai-dates.ics">Add these dates to my calendar</a>`:''}<button class="pill pill-line" id="g-link">Save my page</button><button class="pill pill-line" id="g-back">Back</button><button class="tiny" id="g-restart">Start over</button><span class="copied" id="g-lm" aria-live="polite"></span></div>`}
+  else{const P=payloadFromG(G),meet=pd(G.d)||new Date(),t=timeline(meet),dates=myDates(P),em=mpEmail(G),D=G.done||{},first=(G.name||'').trim().split(/\s+/)[0]||'';
+    const box=(n,to,label,subj,body,url,note)=>`<li class="job${D['l'+n]?' is-done':''}"><h3>Send letter ${n} to ${esc(label)}</h3>
+      ${to?`<div class="toline"><span>To</span><b>${esc(to)}</b><button class="tiny" data-cp="to${n}">Copy</button></div>`:''}
+      <div class="row">${to?`<a class="pill pill-orange big" href="${esc(mailHref(to,subj,body))}">Open in my email app</a>`:`<a class="pill pill-orange big" href="${esc(url)}" target="_blank" rel="noopener">Open their letters form</a>`}</div>
+      <p class="alt">${to?`Email in a browser? <a href="${esc(gmailHref(to,subj,body))}" target="_blank" rel="noopener">Gmail</a> · <a href="${esc(outlookHref(to,subj,body))}" target="_blank" rel="noopener">Outlook.com</a> · `:''}<button class="tiny" data-cp="s${n}">Copy subject</button> · <button class="tiny" data-cp="b${n}">Copy letter</button></p>
+      ${note?`<p class="alt">${note}</p>`:''}
+      <label class="check"><input type="checkbox" data-done="l${n}" ${D['l'+n]?'checked':''}> I sent it</label></li>`;
+    const items=[box(1,em,G.mp||'your MP',G.subj,G.body,'',em&&!G.email?`If it bounces, find the address on <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their official page</a>.`:'')];
+    if(tg)items.push(box(2,tg.email,tg.kind==='pitch'?tg.name:tg.kind==='lte'?tg.name:(tg.sal||tg.name),G.subj2,G.body2,tg.url,tg.kind==='nonsigner'?`If it bounces, find the address on <a href="${esc(tg.url)}" target="_blank" rel="noopener">their official page</a>.`:tg.kind==='lte'?'Include your full name and neighbourhood.':''));
+    items.push(`<li class="job${D.paper?' is-done':''}"><h3>${G.meet?'Copy letter 1 onto paper':'Mail letter 1 on paper too'}</h3><p>${G.meet?`Write it out by hand (best) or print it, sign it, and hand it to the organizer. They mail them all to Parliament, no stamp needed.`:`Write it out by hand or print it, sign it, and mail it this week. No stamp needed:`}</p>${G.meet?'':`<pre class="mail">${esc(HOUSE(G.mp||'[MP name]'))}</pre>`}<div class="row"><button class="pill pill-soft" id="g-big">Show letter 1 large for copying</button></div><label class="check"><input type="checkbox" data-done="paper" ${D.paper?'checked':''}> ${G.meet?'I handed it in':'I mailed it'}</label></li>`);
+    const all=D.l1&&(!tg||D.l2)&&D.paper;
+    const fwd=`If anyone replies offering a meeting or interview, forward it to ${G.meet?'your organizer':'PauseAI Canada'}${G.team?` (${esc(G.team)})`:''}. You don't have to go yourself; PauseAI Canada's representatives take it from there.`;
+    const fu=t?`No reply from ${esc(G.mp||'your MP')} by ${fmt(t.fu)}? <a href="#write" id="g-fu">Send the follow-up</a>${dates.length?` · <a href="${icsHref(dates)}" download="pauseai-reminder.ics">Add a reminder</a>`:''}.`:'';
+    body=`<h2>Send your letters</h2><p class="lead" style="margin-bottom:6px">Send them now, while you're here. MP offices read weekend email first thing Monday, so yours lands with everyone else's.</p>
+    <ol class="joblist">${items.join('')}</ol><span class="copied" id="g-cm" aria-live="polite"></span>
+    ${all?`<div class="donebox"><h3>That's it${first?`, ${esc(first)}`:''}. Thank you.</h3><p>${fwd}</p>${fu?`<p>${fu}</p>`:''}</div>`:`<p class="hint" style="margin-top:14px">${fwd}</p>`}
+    <div class="row save"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-line" id="g-restart">Next person: start over</button><button class="tiny" id="g-link">Save a link to my letters</button><span class="copied" id="g-lm" aria-live="polite"></span></div>`}
   v.innerHTML=stepper+`<div class="stepcard">${body}</div>`;bindGo(G)}
 function bindGo(G){const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};const up=f=>{const G=gs();f(G);gsave(G);renderGo()};
   const jump=()=>{const t=$('.go .stepper');if(t)t.scrollIntoView({block:'start'})};
@@ -507,15 +529,17 @@ function bindGo(G){const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev
   ['subj','body'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited=true;gsave(G);gate();paint()}));
   ['subj2','body2'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited2=true;gsave(G);paint()}));
   $$('[data-lang]').forEach(b=>b.onclick=()=>up(G=>{G.lang=b.dataset.lang;G.edited=G.edited2=false}));
-  on('#g-cb','click',()=>copy(G.subj+'\n\n'+G.body,$('#g-cm'),'Letter 1 copied'));
-  on('#g-cb2','click',()=>copy(G.subj2+'\n\n'+G.body2,$('#g-cm'),'Letter 2 copied'));
+  $$('[data-cp]').forEach(b=>b.onclick=()=>{const G=gs(),tg=pickFor(G),k=b.dataset.cp,n=k.slice(-1),T={to1:mpEmail(G),to2:tg?tg.email:'',s1:G.subj,s2:G.subj2,b1:G.body,b2:G.body2}[k];copy(T||'',$('#g-cm'),{to:'Address',s:'Subject',b:'Letter'}[k.replace(/\d$/,'')]+' '+n+' copied')});
+  $$('[data-done]').forEach(c=>c.onchange=()=>{const G=gs();G.done={...(G.done||{}),[c.dataset.done]:c.checked};gsave(G);const y=window.scrollY;renderGo();window.scrollTo(0,y)});
+  on('#g-big','click',()=>{const G=gs();$('#bv-body').textContent=G.body;$('#bigview').hidden=false;document.body.style.overflow='hidden';$('#bv-close').focus()});
+  
   on('#g-fu','click',()=>{const w=ws();Object.assign(w,{c:G.c,prov:G.prov,r:G.r,mp:G.mp,u:G.u,name:G.name,kind:'followup',d:G.d});saveW(w);syncWrite()});
   on('#g-link','click',()=>copy(SHARE_BASE+'#p-'+enc(payloadFromG(gs())),$('#g-lm'),'Link copied: text it to yourself'));
-  on('#g-restart','click',()=>{const G=gs();gsave({...GDEF,d:G.d,meet:G.meet});renderGo();jump()});
+  on('#g-restart','click',()=>{const G=gs();gsave({...GDEF,d:G.d,meet:G.meet,team:G.team});renderGo();jump()});
   if(G.step===1&&validPC(G.postal)&&!G.r&&G.found!=='list'){if(lookBusy===G.postal)setStatus('Finding your MP…');else lookup(G.postal)}}
 
 /* ========== ME (personal link) ========== */
-function myDates(P){const t=P.d?timeline(pd(P.d)):null;if(!t)return[];return[{d:t.send,t:`Your letters go out at 8 am: to ${P.mp||'your MP'}${P.t?' and '+P.t:''}`,x:'Check they were scheduled.'},{d:t.fu,t:`No reply from ${P.mp||'your MP'}? Send the follow-up email`,x:'Use the follow-up letter in Write to Parliament.'}]}
+function myDates(P){const t=P.d?timeline(pd(P.d)):null;if(!t)return[];return[{d:t.fu,t:`No reply from ${P.mp||'your MP'}? Send the follow-up email`,x:'Open Write to Parliament and use the follow-up letter.'}]}
 function renderMe(){let P;try{P=dec(location.hash.slice(3))}catch(e){$('#me-out').innerHTML='<p>This link looks incomplete. Open the site and start again.</p>';return}
   const first=(P.n||'').split(' ')[0]||'Hi',dates=myDates(P);
   $('#me-out').innerHTML=`<div class="role"><div class="hd"><h2>${esc(first)}, here are your letters</h2><p>${esc(P.r||'')}</p></div><div class="jobs"><div class="job"><ul class="plain">
@@ -551,12 +575,12 @@ const PDEF={city:'ottawa',team:40,date:'',contact:'',here:{},stage:{}};
 const ps=()=>store.get('pai-plan',PDEF),psave=s=>store.set('pai-plan',s);
 function renderPlan(){const s=ps(),c=city(s.city),meet=pd(s.date)||nextSat(),t=timeline(meet),rs=c.ridings;
   const stg=r=>+s.stage[r.r]||0,link=SHARE_BASE+'#m-'+enc(s.contact?{d:iso(meet),e:s.contact}:{d:iso(meet)}),S=fmt(t.send);
-  $('#plan-out').innerHTML=`<section class="blk"><div class="door"><div><h2>Show this at the door</h2><p>They type their name and postal code and get two letters with addresses: one to their MP, one to a decision-maker or newsroom we've chosen for impact. They email both, and hand you a signed paper copy of the letter to their own MP.</p><div class="row"><button class="pill pill-ink" id="p-copy">Copy the link</button><span class="copied" id="p-cm" aria-live="polite"></span></div></div><div class="qr" id="p-qr" aria-label="QR code for the meetup link"></div></div></section>
+  $('#plan-out').innerHTML=`<section class="blk"><div class="door"><div><h2>Show this at the door</h2><p>They type their name and postal code and get two letters with addresses: one to their MP, one to a decision-maker or newsroom we've chosen for impact. They send both emails on the spot, and hand you a signed paper copy of the letter to their own MP.</p><div class="row"><button class="pill pill-ink" id="p-copy">Copy the link</button><span class="copied" id="p-cm" aria-live="polite"></span></div></div><div class="qr" id="p-qr" aria-label="QR code for the meetup link"></div></div></section>
   <section class="blk"><h2>Your job as the organizer</h2><ol class="joblist">
    <li><b>Bring:</b> paper, pens and a few large envelopes.</li>
    <li><b>At the start, read the ask aloud:</b> “We're PauseAI. Tonight we ask every MP to meet us, and ask Canada to push for an international pause on the most powerful AI.” Then everyone scans the code (or taps “I'm joining” on the site) and writes for about 30 minutes.</li>
    <li><b>Before people leave:</b> collect everyone's signed paper copy of letter 1 (the one to their own MP).</li>
-   <li><b>${S}, 8 am:</b> everyone's emails go out. Send these two yourself:<div class="row" style="margin-top:10px"><a class="pill pill-orange" href="#write" id="p-group">Group letter to the PM and ministers</a><a class="pill pill-soft" href="#write" id="p-press">Media note</a></div></li>
+   <li><b>${S}, morning:</b> everyone's emails went out at the meetup. Send these two yourself:<div class="row" style="margin-top:10px"><a class="pill pill-orange" href="#write" id="p-group">Group letter to the PM and ministers</a><a class="pill pill-soft" href="#write" id="p-press">Media note</a></div></li>
    <li><b>${fmt(t.c1)}:</b> sort the paper letters by MP and mail them, one envelope per MP. No stamp needed:<pre class="mail" style="max-width:320px">[MP name]\nHouse of Commons\nOttawa ON  K1A 0A6</pre></li>
    <li><b>When a reply offers a meeting or interview:</b> writers forward it to you${s.contact?` or it goes straight to ${esc(s.contact)}`:''}. Book it by email and choose who represents PauseAI Canada. Mark it in the tracker below.</li></ol></section>
   <section class="blk"><details class="fold"><summary>Track replies (${rs.filter(r=>stg(r)>=1).length} of ${rs.length} ridings started)</summary><div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Riding</th><th>MP</th><th>Stage</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(r.r)}</td><td>${r.mp?`<a href="${esc(profile(r.mp,r.r,r.u))}" target="_blank" rel="noopener">${esc(r.mp)}</a>`:'Seat to check'}</td><td><select class="stg" aria-label="Stage for ${esc(r.r)}" data-stg="${esc(r.r)}">${STAGES.map((x,i)=>`<option value="${i}" ${stg(r)===i?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></details></section>`;
@@ -587,6 +611,7 @@ function route(){const h=location.hash.slice(1);
   $('#go-h').textContent=G.meet?'Write with your group':'Write to your MP';
   
   if(v==='go')renderGo();if(v==='plan')renderPlan();if(v==='me')renderMe();if(v==='write')syncWrite();window.scrollTo(0,0)}
+{const cl=()=>{$('#bigview').hidden=true;document.body.style.overflow=''};$('#bv-close').onclick=cl;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bigview').hidden)cl()})}
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const[k,c]of Object.entries(D.cities))for(const row of c.ridings)RIDX.set(norm(row.r),{c:k,row});
   $('#loading').hidden=true;$('#q-en').textContent=Q.en;bindPlan();bindWrite();route();addEventListener('hashchange',route)})
  .catch(()=>{$('#loading').innerHTML='<p>The page didn\'t load. Reload it; if it persists, find your MP on <a href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">ourcommons.ca</a>.</p>'});
