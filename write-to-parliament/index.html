@@ -133,6 +133,7 @@ pre.mail{margin-top:8px;padding:10px 12px;background:var(--card);border:1px soli
 .bigview{position:fixed;inset:0;background:#FFFEFA;z-index:50;overflow:auto;padding:16px clamp(16px,5vw,48px) 40px}
 .bigview .bv-top{position:sticky;top:0;background:#FFFEFA;padding:6px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--hair)}
 #bv-body{white-space:pre-wrap;font:22px/1.65 var(--serif);max-width:34em;margin:18px auto 0}
+.lt-hd{flex-wrap:wrap;gap:4px 16px}.lt-n{flex:1 1 100%}.lt-act{display:flex;gap:18px;flex-wrap:wrap}.ad-how{font-size:14px;font-weight:600;color:var(--deep);margin:1px 0 4px}
 .save{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px}
 
 /* group page */
@@ -457,10 +458,10 @@ const mpEmail=G=>G.email||nameEmail(G.mp,'parl.gc.ca');
 function tgLabel(tg){return tg.kind==='lte'?`the editor of ${tg.name}`:tg.kind==='pitch'?`${tg.name} newsroom`:tg.kind==='senator'||tg.title==='Senator'?`Senator ${tg.name}`:`${tg.name}${tg.role?', '+tg.role:', MP'}`}
 function tgWhy(tg){return (tg.why||'')+(tg.kind==='nonsigner'?' Hasn\'t signed the cross-party statement yet.':tg.kind==='pitch'?' Your letter offers them a story and an interview with PauseAI Canada\'s spokespeople.':'')}
 const adRow=(k,v)=>v?`<div class="ad"><span>${k}</span><div>${v}</div></div>`:'';
-function mpCard(G){const em=mpEmail(G);return `<div class="addr"><div class="ad-n">1</div><div><div class="ad-to">${esc(G.mp||'Your MP')}, MP for ${esc(G.r)}</div><p class="hint" style="margin:0 0 6px">Your MP. ${isSigner(G.mp,G.party)?(/bloc/i.test(G.party||'')?'Their caucus has signed the cross-party statement.':'Has signed the cross-party statement.')+' Your letter asks for a meeting.':'Hasn\'t signed the cross-party statement yet. Your letter asks for a meeting.'}</p>
+function mpCard(G){const em=mpEmail(G);return `<div class="addr"><div class="ad-n">1</div><div><div class="ad-to">${esc(G.mp||'Your MP')}, MP for ${esc(G.r)}</div><div class="ad-how">By email and as a signed paper letter</div><p class="hint" style="margin:0 0 6px">Your MP. ${isSigner(G.mp,G.party)?(/bloc/i.test(G.party||'')?'Their caucus has signed the cross-party statement.':'Has signed the cross-party statement.')+' Your letter asks for a meeting.':'Hasn\'t signed the cross-party statement yet. Your letter asks for a meeting.'}</p>
   ${adRow('Email',em?`<b>${esc(em)}</b>`:`On <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their official page</a>`)}
 </div></div>`}
-function tgCard(G,tg){if(!tg)return'';return `<div class="addr"><div class="ad-n">2</div><div><div class="ad-to">${esc(tg.kind==='lte'?tg.name+', letters to the editor':tg.kind==='pitch'?tg.name+' newsroom':tgLabel(tg))}</div><p class="hint" style="margin:0 0 6px"><b>Why them:</b> ${tgWhy(tg)}</p>
+function tgCard(G,tg){if(!tg)return'';return `<div class="addr"><div class="ad-n">2</div><div><div class="ad-to">${esc(tg.kind==='lte'?tg.name+', letters to the editor':tg.kind==='pitch'?tg.name+' newsroom':tgLabel(tg))}</div><div class="ad-how">By email</div><p class="hint" style="margin:0 0 6px"><b>Why them:</b> ${tgWhy(tg)}</p>
   ${adRow('Email',tg.email?`<b>${esc(tg.email)}</b>`:`Use the form on <a href="${esc(tg.url)}" target="_blank" rel="noopener">their website</a>`)}
   
 </div></div>`}
@@ -469,7 +470,7 @@ function draft1(G){const sg=isSigner(G.mp,G.party),fr=G.lang==='fr';return tpl({
 function draft2(G,tg){const fr=tg.lang==='fr'||G.lang==='fr';return tpl({...G,kind:tg.kind,tgt:(fr?tg.salFr:tg.sal)||tg.name,hook:tg.hook&&HOOK[tg.hook]?HOOK[tg.hook][fr?'fr':'en']:'',lang:fr?'fr':'en',cityName:(city(G.c)||{}).name||'',sp:tg.kind==='nonsigner'?socialProof(tg.party,fr):tg.kind==='senator'?socialProof('',fr,true):''})}
 const STEPS=['Your letters','Write','Send'];
 const hl=t=>esc(t).replace(/\[[^\]\n]{2,140}\]/g,m=>`<mark>${m}</mark>`);
-function letterBox(k,toName,toAddr,subj,body,n){return `<div class="letter" id="lt${n}"><div class="lt-hd"><span class="lt-n">Letter ${n}</span><button class="tiny" data-edit="${n}" aria-expanded="false">Edit</button></div>
+function letterBox(k,toName,toAddr,subj,body,n,own){return `<div class="letter" id="lt${n}"><div class="lt-hd"><span class="lt-n">Letter ${n} · ${n===1?'email + signed paper letter':'email'}</span><span class="lt-act"><button class="tiny" data-edit="${n}" aria-expanded="false">Edit</button>${own?`<button class="tiny" data-reset="${n}">Use our draft instead</button>`:`<button class="tiny" data-own="${n}">Write my own</button>`}</span></div>
   <div class="lt-meta"><div><span>To</span><b>${esc(toName)}</b>${toAddr?` &lt;${esc(toAddr)}&gt;`:''}</div><div><span>Subject</span><b id="g-ps${k}">${esc(subj)}</b></div></div>
   <div class="lt-body" id="g-pb${k}">${hl(body)}</div>
   <div class="lt-edit" hidden><label for="g-subj${k}">Subject</label><input id="g-subj${k}" value="${esc(subj)}"><label for="g-body${k}" style="margin-top:12px">Message</label><textarea id="g-body${k}" class="body">${esc(body)}</textarea></div></div>`}
@@ -482,19 +483,19 @@ function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
     <label for="g-pc" style="margin-top:14px">Your postal code</label><input id="g-pc" autocomplete="postal-code" value="${esc(prettyPC(G.postal))}" placeholder="K1P 5H9" maxlength="7" style="text-transform:uppercase;letter-spacing:.04em">
     <p id="g-status" class="status" aria-live="polite"></p>
     <div id="g-list" ${G.found==='list'?'':'hidden'}><div class="grid2"><div><label for="g-city">City</label><select id="g-city"></select></div><div><label for="g-rid">Riding</label><select id="g-rid"></select></div></div></div>
-    ${ready?`<div class="rolecard"><h3>Your two letters</h3><p class="hint">Both go by email. Letter 1 also goes on paper.</p>${mpCard(G)}${tgCard(G,tg)}<a class="tiny" href="#" id="g-wrong">Wrong riding?</a></div>`:''}
+    ${ready?`<div class="rolecard"><h3>Your two letters</h3><p class="hint">Letter 1 goes to your MP twice: by email today, then as a signed paper letter that arrives about a week later. Two touches make it much harder to ignore. Letter 2 goes by email.</p>${mpCard(G)}${tgCard(G,tg)}<a class="tiny" href="#" id="g-wrong">Wrong riding?</a></div>`:''}
     <div class="row"><button class="pill pill-ink" id="g-next" ${ready?'':'disabled'}>Write my letters</button></div>`}
   else if(G.step===2){if(!G.edited){const t=draft1(G);G.subj=t.s;G.body=t.b}if(tg&&!G.edited2){const t=draft2(G,tg);G.subj2=t.s;G.body2=t.b}gsave(G);
     body=`<h2>Write your letters</h2>
     <label for="g-why">Why does this matter to you?</label><textarea id="g-why" placeholder="Two or three sentences in your own words. Who you are, and what worries you.">${esc(G.why)}</textarea>
-    <p class="hint" style="margin-top:10px">Your words go into both letters. The rest is written for you.</p>
+    <p class="hint" style="margin-top:10px">Your words go into both letters, and we fill in the rest. Rather write your own? Tap <b>Write my own</b> on either letter below.</p>
     <div class="row" style="margin-top:6px"><button class="chip" data-lang="en" aria-pressed="${G.lang!=='fr'}">English</button><button class="chip" data-lang="fr" aria-pressed="${G.lang==='fr'}">Français</button></div>
     <h3 class="q" style="margin-top:26px">Exactly what you'll send</h3>
-    ${letterBox('',`${G.mp||'Your MP'}`,mpEmail(G),G.subj,G.body,1)}
-    ${tg?letterBox('2',tgLabel(tg).replace(/^the editor/,'The editor'),tg.email||'their letters form',G.subj2,G.body2,2):''}
+    ${letterBox('',`${G.mp||'Your MP'}`,mpEmail(G),G.subj,G.body,1,G.edited)}
+    ${tg?letterBox('2',tgLabel(tg).replace(/^the editor/,'The editor'),tg.email||'their letters form',G.subj2,G.body2,2,G.edited2):''}
     <div class="row"><button class="pill pill-line" id="g-back">Back</button><button class="pill pill-ink" id="g-next" ${G.why.trim().length>15||G.edited?'':'disabled'}>Next: send them</button><span class="hint" id="g-need" ${G.why.trim().length>15||G.edited?'hidden':''}>Add a sentence or two in your own words first.</span></div>`}
   else{const P=payloadFromG(G),meet=pd(G.d)||new Date(),t=timeline(meet),dates=myDates(P),em=mpEmail(G),D=G.done||{},first=(G.name||'').trim().split(/\s+/)[0]||'';
-    const box=(n,to,label,subj,body,url,note)=>`<li class="job${D['l'+n]?' is-done':''}"><h3>Send letter ${n} to ${esc(label)}</h3>
+    const box=(n,to,label,subj,body,url,note)=>`<li class="job${D['l'+n]?' is-done':''}"><h3>${n===1?`Letter 1, by email: send it to ${esc(label)}`:`Letter 2, by email: send it to ${esc(label)}`}</h3>
       ${to?`<div class="toline"><span>To</span><b>${esc(to)}</b><button class="tiny" data-cp="to${n}">Copy</button></div>`:''}
       <div class="row">${to?`<a class="pill pill-orange big" href="${esc(mailHref(to,subj,body))}">Open in my email app</a>`:`<a class="pill pill-orange big" href="${esc(url)}" target="_blank" rel="noopener">Open their letters form</a>`}</div>
       <p class="alt">${to?`Email in a browser? <a href="${esc(gmailHref(to,subj,body))}" target="_blank" rel="noopener">Gmail</a> · <a href="${esc(outlookHref(to,subj,body))}" target="_blank" rel="noopener">Outlook.com</a> · `:''}<button class="tiny" data-cp="s${n}">Copy subject</button> · <button class="tiny" data-cp="b${n}">Copy letter</button></p>
@@ -502,7 +503,7 @@ function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
       <label class="check"><input type="checkbox" data-done="l${n}" ${D['l'+n]?'checked':''}> I sent it</label></li>`;
     const items=[box(1,em,G.mp||'your MP',G.subj,G.body,'',em&&!G.email?`If it bounces, find the address on <a href="${esc(profile(G.mp,G.r,G.u))}" target="_blank" rel="noopener">their official page</a>.`:'')];
     if(tg)items.push(box(2,tg.email,tg.kind==='pitch'?tg.name:tg.kind==='lte'?tg.name:(tg.sal||tg.name),G.subj2,G.body2,tg.url,tg.kind==='nonsigner'?`If it bounces, find the address on <a href="${esc(tg.url)}" target="_blank" rel="noopener">their official page</a>.`:tg.kind==='lte'?'Include your full name and neighbourhood.':''));
-    items.push(`<li class="job${D.paper?' is-done':''}"><h3>${G.meet?'Copy letter 1 onto paper':'Mail letter 1 on paper too'}</h3><p>${G.meet?`Write it out by hand (best) or print it, sign it, and hand it to the organizer. They mail them all to Parliament, no stamp needed.`:`Write it out by hand or print it, sign it, and mail it this week. No stamp needed:`}</p>${G.meet?'':`<pre class="mail">${esc(HOUSE(G.mp||'[MP name]'))}</pre>`}<div class="row"><button class="pill pill-soft" id="g-big">Show letter 1 large for copying</button></div><label class="check"><input type="checkbox" data-done="paper" ${D.paper?'checked':''}> ${G.meet?'I handed it in':'I mailed it'}</label></li>`);
+    items.push(`<li class="job${D.paper?' is-done':''}"><h3>Letter 1, on paper: ${G.meet?'copy it out and sign it':'mail it this week'}</h3><p>${G.meet?`The same letter, on paper. Write it out by hand (best) or print it, sign it, and hand it to the organizer. They mail them all to Parliament, no stamp needed. It arrives about a week after your email, as a second reminder.`:`Write it out by hand or print it, sign it, and mail it this week. No stamp needed:`}</p>${G.meet?'':`<pre class="mail">${esc(HOUSE(G.mp||'[MP name]'))}</pre>`}<div class="row"><button class="pill pill-soft" id="g-big">Show letter 1 large for copying</button></div><label class="check"><input type="checkbox" data-done="paper" ${D.paper?'checked':''}> ${G.meet?'I handed it in':'I mailed it'}</label></li>`);
     const all=D.l1&&(!tg||D.l2)&&D.paper;
     const fwd=`If anyone replies offering a meeting or interview, forward it to ${G.meet?'your organizer':'PauseAI Canada'}${G.team?` (${esc(G.team)})`:''}. You don't have to go yourself; PauseAI Canada's representatives take it from there.`;
     const fu=t?`No reply from ${esc(G.mp||'your MP')} by ${fmt(t.fu)}? <a href="#write" id="g-fu">Send the follow-up</a>${dates.length?` · <a href="${icsHref(dates)}" download="pauseai-reminder.ics">Add a reminder</a>`:''}.`:'';
@@ -523,12 +524,19 @@ function bindGo(G){const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev
   $$('#g-back').forEach(b=>b.onclick=()=>{up(G=>{G.step=Math.max(1,G.step-1)});jump()});
   const paint=()=>{const G=gs();[['',G.subj,G.body],['2',G.subj2,G.body2]].forEach(([k,s,b])=>{const ps=$('#g-ps'+k),pb=$('#g-pb'+k);if(ps)ps.textContent=s;if(pb)pb.innerHTML=hl(b)})};
   const regen=()=>{const G=gs(),tg=pickFor(G);if(!G.edited){const t=draft1(G);G.subj=t.s;G.body=t.b;$('#g-subj').value=t.s;$('#g-body').value=t.b}if(tg&&!G.edited2&&$('#g-body2')){const t=draft2(G,tg);G.subj2=t.s;G.body2=t.b;$('#g-subj2').value=t.s;$('#g-body2').value=t.b}gsave(G);paint()};
+  const frame=n=>{const G=gs(),fr=G.lang==='fr',tg=pickFor(G),pc=validPC(G.postal||'')?'\n'+prettyPC(G.postal):'';
+    const to=n===1?(G.mp||(fr?'[nom du député]':'[MP name]')):tg?(tg.kind==='pitch'||tg.kind==='lte'?'':(fr?tg.salFr:tg.sal)||tg.name):'';
+    const hi=fr?(to?`Bonjour ${to},`:'Bonjour,'):(to?`Dear ${to},`:'Hello,');
+    return `${hi}\n\n\n\n${fr?'Cordialement,':'Sincerely,'}\n${G.name||''}${pc}\nPauseAI Canada`};
+  $$('[data-own]').forEach(b=>b.onclick=()=>{const n=+b.dataset.own,G=gs();if(n===1){G.body=frame(1);G.edited=true}else{G.body2=frame(2);G.edited2=true}gsave(G);renderGo();
+    const e=$(`[data-edit="${n}"]`);if(e){e.click();const t=$('#g-body'+(n===1?'':'2'));if(t){const p=t.value.indexOf('\n\n')+2;t.setSelectionRange(p,p);t.focus()}}});
+  $$('[data-reset]').forEach(b=>b.onclick=()=>{const n=+b.dataset.reset,G=gs();if(n===1)G.edited=false;else G.edited2=false;gsave(G);renderGo()});
   $$('[data-edit]').forEach(b=>b.onclick=()=>{const box=$('#lt'+b.dataset.edit),ed=box.querySelector('.lt-edit'),open=ed.hidden;ed.hidden=!open;box.querySelector('.lt-body').hidden=open;box.querySelector('.lt-meta div:nth-child(2)').hidden=open;b.textContent=open?'Done':'Edit';b.setAttribute('aria-expanded',open);if(open){const t=ed.querySelector('textarea');t.style.height=Math.min(900,t.scrollHeight+4)+'px';t.focus()}else paint()});
   const gate=()=>{const G=gs(),n=$('#g-next'),ok=G.why.trim().length>15||G.edited;if(n)n.disabled=!ok;const h=$('#g-need');if(h)h.hidden=ok};
   on('#g-why','input',e=>{const G=gs();G.why=e.target.value;gsave(G);regen();gate()});
   ['subj','body'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited=true;gsave(G);gate();paint()}));
   ['subj2','body2'].forEach(f=>on('#g-'+f,'input',e=>{const G=gs();G[f]=e.target.value;G.edited2=true;gsave(G);paint()}));
-  $$('[data-lang]').forEach(b=>b.onclick=()=>up(G=>{G.lang=b.dataset.lang;G.edited=G.edited2=false}));
+  $$('[data-lang]').forEach(b=>b.onclick=()=>up(G=>{G.lang=b.dataset.lang}));
   $$('[data-cp]').forEach(b=>b.onclick=()=>{const G=gs(),tg=pickFor(G),k=b.dataset.cp,n=k.slice(-1),T={to1:mpEmail(G),to2:tg?tg.email:'',s1:G.subj,s2:G.subj2,b1:G.body,b2:G.body2}[k];copy(T||'',$('#g-cm'),{to:'Address',s:'Subject',b:'Letter'}[k.replace(/\d$/,'')]+' '+n+' copied')});
   $$('[data-done]').forEach(c=>c.onchange=()=>{const G=gs();G.done={...(G.done||{}),[c.dataset.done]:c.checked};gsave(G);const y=window.scrollY;renderGo();window.scrollTo(0,y)});
   on('#g-big','click',()=>{const G=gs();$('#bv-body').textContent=G.body;$('#bigview').hidden=false;document.body.style.overflow='hidden';$('#bv-close').focus()});
