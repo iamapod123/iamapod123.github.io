@@ -133,7 +133,7 @@ pre.mail{margin-top:8px;padding:10px 12px;background:var(--card);border:1px soli
 .bigview{position:fixed;inset:0;background:#FFFEFA;z-index:50;overflow:auto;padding:16px clamp(16px,5vw,48px) 40px}
 .bigview .bv-top{position:sticky;top:0;background:#FFFEFA;padding:6px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--hair)}
 #bv-body{white-space:pre-wrap;font:22px/1.65 var(--serif);max-width:34em;margin:18px auto 0}
-.lt-hd{flex-wrap:wrap;gap:4px 16px}.lt-n{flex:1 1 100%}.lt-act{display:flex;gap:18px;flex-wrap:wrap}.ad-how{font-size:14px;font-weight:600;color:var(--deep);margin:1px 0 4px}
+.lt-hd{flex-wrap:wrap;gap:4px 16px}.lt-act{align-items:center}.own{background:var(--orange);color:var(--ink);border:0;border-radius:3px;padding:7px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.15)}.own:hover{background:#FFA537}.own:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.lt-n{flex:1 1 100%}.lt-act{display:flex;gap:18px;flex-wrap:wrap}.ad-how{font-size:14px;font-weight:600;color:var(--deep);margin:1px 0 4px}
 .save{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px}
 
 /* group page */
@@ -470,7 +470,7 @@ function draft1(G){const sg=isSigner(G.mp,G.party),fr=G.lang==='fr';return tpl({
 function draft2(G,tg){const fr=tg.lang==='fr'||G.lang==='fr';return tpl({...G,kind:tg.kind,tgt:(fr?tg.salFr:tg.sal)||tg.name,hook:tg.hook&&HOOK[tg.hook]?HOOK[tg.hook][fr?'fr':'en']:'',lang:fr?'fr':'en',cityName:(city(G.c)||{}).name||'',sp:tg.kind==='nonsigner'?socialProof(tg.party,fr):tg.kind==='senator'?socialProof('',fr,true):''})}
 const STEPS=['Your letters','Write','Send'];
 const hl=t=>esc(t).replace(/\[[^\]\n]{2,140}\]/g,m=>`<mark>${m}</mark>`);
-function letterBox(k,toName,toAddr,subj,body,n,own){return `<div class="letter" id="lt${n}"><div class="lt-hd"><span class="lt-n">Letter ${n} · ${n===1?'email + signed paper letter':'email'}</span><span class="lt-act"><button class="tiny" data-edit="${n}" aria-expanded="false">Edit</button>${own?`<button class="tiny" data-reset="${n}">Use our draft instead</button>`:`<button class="tiny" data-own="${n}">Write my own</button>`}</span></div>
+function letterBox(k,toName,toAddr,subj,body,n,own){return `<div class="letter" id="lt${n}"><div class="lt-hd"><span class="lt-n">Letter ${n} · ${n===1?'email + signed paper letter':'email'}</span><span class="lt-act"><button class="tiny" data-edit="${n}" aria-expanded="false">Edit</button>${own?`<button class="tiny" data-reset="${n}">Use our draft instead</button>`:`<button class="own" data-own="${n}">✎ Write my own instead</button>`}</span></div>
   <div class="lt-meta"><div><span>To</span><b>${esc(toName)}</b>${toAddr?` &lt;${esc(toAddr)}&gt;`:''}</div><div><span>Subject</span><b id="g-ps${k}">${esc(subj)}</b></div></div>
   <div class="lt-body" id="g-pb${k}">${hl(body)}</div>
   <div class="lt-edit" hidden><label for="g-subj${k}">Subject</label><input id="g-subj${k}" value="${esc(subj)}"><label for="g-body${k}" style="margin-top:12px">Message</label><textarea id="g-body${k}" class="body">${esc(body)}</textarea></div></div>`}
@@ -488,7 +488,7 @@ function renderGo(){const G=gs(),v=$('#go'),tg=G.r?pickFor(G):null;
   else if(G.step===2){if(!G.edited){const t=draft1(G);G.subj=t.s;G.body=t.b}if(tg&&!G.edited2){const t=draft2(G,tg);G.subj2=t.s;G.body2=t.b}gsave(G);
     body=`<h2>Write your letters</h2>
     <label for="g-why">Why does this matter to you?</label><textarea id="g-why" placeholder="Two or three sentences in your own words. Who you are, and what worries you.">${esc(G.why)}</textarea>
-    <p class="hint" style="margin-top:10px">Your words go into both letters, and we fill in the rest. Rather write your own? Tap <b>Write my own</b> on either letter below.</p>
+    <p class="hint" style="margin-top:10px">Your words go into both letters, and we fill in the rest. Rather write your own? Tap the orange <b>Write my own instead</b> button on either letter below.</p>
     <div class="row" style="margin-top:6px"><button class="chip" data-lang="en" aria-pressed="${G.lang!=='fr'}">English</button><button class="chip" data-lang="fr" aria-pressed="${G.lang==='fr'}">Français</button></div>
     <h3 class="q" style="margin-top:26px">Exactly what you'll send</h3>
     ${letterBox('',`${G.mp||'Your MP'}`,mpEmail(G),G.subj,G.body,1,G.edited)}
