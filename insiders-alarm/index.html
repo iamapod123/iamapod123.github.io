@@ -6,263 +6,324 @@
 <title>Insiders Sounding the Alarm</title>
 <meta name="description" content="The CEOs, researchers, investors and pioneers of AI who have quit, warned of extinction, or called for a pause, 2023 to today. Every entry dated and sourced.">
 <meta property="og:title" content="Insiders Sounding the Alarm">
-<meta property="og:description" content="The people building AI are warning it could end in catastrophe, and some are quitting. Every warning, resignation and pause call since 2023, sourced.">
+<meta property="og:description" content="The people building AI are warning it could slip out of human control, and some are quitting to say so. Every warning, resignation and pause call since 2023, sourced.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE calm, factual, serious; Apple product page clarity
-   IDEA every dot is a person who sounded the alarm; the swarm grows as the danger grows
-   COLOUR white / black, ink #1d1d1f; red quit, purple warning, orange pause, blue letter, green action */
+/* VOICE calm, factual, serious. Apple clarity, Stripe precision.
+   IDEA every dot is a person who sounded the alarm; the pile grows as the danger grows.
+   COLOUR neutral greys carry structure; five type colours carry meaning and nothing else. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fbfbfd,#000);--bg2:light-dark(#f5f5f7,#0d0d0e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--mut2:light-dark(#86868b,#8e8e93);
-  --card:light-dark(#fff,#1c1c1e);--card2:light-dark(#fbfbfd,#161618);--line:light-dark(#e3e3e8,#2c2c2e);--line2:light-dark(#d2d2d7,#3a3a3c);--fill:light-dark(#f0f0f3,#2c2c2e);
-  --acc:light-dark(#0071e3,#2997ff);
-  --quit:light-dark(#e0352b,#ff5a4f);--warn:light-dark(#9b45d1,#c77dff);--pause:light-dark(#e07b00,#ffa53a);--letter:light-dark(#0a72e0,#4ba3ff);--action:light-dark(#1f9d4c,#3ad06b);--context:light-dark(#8e8e93,#8e8e93);
-  --shadow:light-dark(0 1px 2px rgba(0,0,0,.04),none);--shadow2:light-dark(0 4px 10px rgba(0,0,0,.04),none);
-  --pop:light-dark(rgba(255,255,255,.92),rgba(30,30,32,.92));--popshadow:light-dark(0 20px 50px -12px rgba(0,0,0,.28),0 20px 50px -12px rgba(0,0,0,.8));
+  --bg:light-dark(#fbfbfd,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#d2d2d7);--mut:light-dark(#6e6e73,#a1a1a6);--mut2:light-dark(#86868b,#86868b);
+  --card:light-dark(#fff,#161617);--card2:light-dark(#f8f8fa,#111112);--line:light-dark(#e8e8ed,#262628);--line2:light-dark(#d2d2d7,#3a3a3c);--fill:light-dark(#f2f2f5,#232325);
+  --av:light-dark(#e8e8ed,#2c2c2e);--avt:light-dark(#3a3a3c,#e5e5ea);
+  --acc:light-dark(#0066cc,#2997ff);
+  --quit:light-dark(#e0352b,#ff5a4f);--warn:light-dark(#8e44c9,#c77dff);--pause:light-dark(#d97706,#ffa53a);--letter:light-dark(#0a6fd6,#4ba3ff);--action:light-dark(#1a8f47,#3ad06b);--context:light-dark(#8e8e93,#8e8e93);
+  --sh:light-dark(0 1px 1px rgba(0,0,0,.03),none);--sh2:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(255,255,255,0));
+  --pop:light-dark(rgba(255,255,255,.94),rgba(28,28,30,.94));--popsh:light-dark(0 24px 60px -16px rgba(0,0,0,.25),0 24px 60px -16px rgba(0,0,0,.9));
+  --r:22px;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.011em;font-feature-settings:"cv11","ss01"}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3,h4{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;margin:0}
+.num{font-variant-numeric:tabular-nums}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:14px;height:52px}
-.logo{font-weight:600;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo i{width:9px;height:9px;border-radius:50%;background:var(--quit);flex:none;animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--quit) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.nav .sp{flex:1}
-.nav a.lnk{font-size:14px;white-space:nowrap}
-.nav a.lnk.hide-s{display:inline}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
+.logo{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;color:var(--ink)}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--quit);flex:none;animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--quit) 50%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nav a.lnk{font-size:14px;white-space:nowrap;color:var(--ink2)}
+.nav a.lnk:hover{color:var(--ink);text-decoration:none}
+.tbtn{border:0;background:transparent;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink2)}
+.tbtn:hover{background:var(--fill)}
+.tbtn svg{width:16px;height:16px}
 .l-short{display:none}
-.tbtn{border:1px solid var(--line);background:var(--card);width:32px;height:32px;border-radius:999px;display:grid;place-items:center;cursor:pointer;flex:none}
-.tbtn svg{width:15px;height:15px}
 
+/* header */
+.top{position:relative;padding:40px 0 22px;overflow:hidden}
+.top .wrap{position:relative}
+.top h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.038em;font-weight:700;margin:12px 0 10px;max-width:none}
+.top .lede{font-size:clamp(16px,1.6vw,18px);line-height:1.45;max-width:62ch}
+.top .stats{margin-top:22px}
+.top .stat{padding:14px 18px 14px 0}
+.top .stat+.stat{padding-left:18px}
+.top .stat b{font-size:clamp(26px,3vw,32px)}
+.top .stat span{font-size:13.5px;margin-top:5px}
+section.first{padding:6px 0 0}
+.sw-title{padding:22px 22px 2px}
+.ph2{font-size:clamp(20px,2.2vw,24px);letter-spacing:-.028em;line-height:1.2;font-weight:700;margin:0 0 6px}
+.psub{font-size:15px;color:var(--mut);margin:0;max-width:72ch;line-height:1.45}
+.psub b{color:var(--ink);font-weight:600}
+.tlsec{padding-top:56px!important}
+.tl-head{margin-bottom:6px}
+.h2s{font-size:clamp(24px,2.8vw,30px);letter-spacing:-.032em;font-weight:700;line-height:1.15;margin:0 0 6px}
+.sub2{font-size:15.5px;color:var(--mut);margin:0 0 8px;max-width:64ch}
 /* hero */
-.hero{position:relative;padding:72px 0 30px;overflow:hidden}
-.mesh{position:absolute;inset:-30% -10% auto -10%;height:120%;background:radial-gradient(40% 50% at 18% 30%,color-mix(in srgb,var(--quit) 16%,transparent),transparent 70%),radial-gradient(40% 50% at 82% 20%,color-mix(in srgb,var(--warn) 16%,transparent),transparent 70%),radial-gradient(40% 40% at 60% 80%,color-mix(in srgb,var(--pause) 12%,transparent),transparent 70%);filter:blur(10px);pointer-events:none;opacity:.9}
+.hero{position:relative;padding:88px 0 8px;overflow:hidden}
+.glow{position:absolute;inset:-20% -20% auto -20%;height:110%;background:radial-gradient(36% 46% at 20% 28%,color-mix(in srgb,var(--quit) 13%,transparent),transparent 72%),radial-gradient(36% 46% at 78% 18%,color-mix(in srgb,var(--warn) 13%,transparent),transparent 72%);pointer-events:none}
 .hero .wrap{position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:var(--shadow)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--quit)}
-h1{font-size:clamp(40px,7vw,80px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:20px 0 18px;max-width:14ch}
-h1 em{font-style:normal;background:linear-gradient(92deg,var(--quit),var(--warn) 55%,var(--letter));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(19px,2.3vw,23px);line-height:1.38;color:var(--mut);max-width:44ch;margin:0;letter-spacing:-.018em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--quit)}
+h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:18px 0 20px;max-width:13.5ch}
+h1 em{font-style:normal;background:linear-gradient(95deg,var(--quit) 0%,var(--warn) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(19px,2.2vw,22px);line-height:1.42;color:var(--mut);max-width:40ch;margin:0;letter-spacing:-.017em}
 .lede b{color:var(--ink);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:var(--shadow2)}
-.stat b{display:block;font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
-.stat span{display:block;font-size:14px;color:var(--mut);margin-top:8px;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 20px 22px 0}
+.stat+.stat{padding-left:22px;border-left:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(34px,4.4vw,48px);line-height:1;letter-spacing:-.045em;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.3}
 .stat.hot b{color:var(--quit)}
+.scope{font-size:13px;color:var(--mut2);margin:14px 0 0}
 
 /* sections */
-section.blk{padding:56px 0 8px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:0 0 8px}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:0 0 10px;max-width:22ch}
-.sub{font-size:18px;color:var(--mut);margin:0 0 24px;max-width:60ch;line-height:1.45}
+section.blk{padding:84px 0 0}
+.kicker{font-size:13px;font-weight:600;color:var(--quit);margin:0 0 10px;letter-spacing:-.005em}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.038em;font-weight:700;margin:0 0 12px;max-width:20ch}
+.sub{font-size:clamp(17px,1.8vw,19px);color:var(--mut);margin:0 0 28px;max-width:56ch;line-height:1.47}
+.sub b{color:var(--ink);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
 
 /* swarm */
-.swarm-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px 0 12px;position:relative}
-.swarm-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0 20px 6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.legend i.hollow{background:transparent;border:2px solid var(--c)}
-.hint{margin-left:auto;font-size:13px;color:var(--mut2);display:flex;align-items:center;gap:6px}
-.replay{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500;cursor:pointer;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+.sw-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:18px 22px 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.legend i.hollow{background:transparent;box-shadow:inset 0 0 0 1.75px var(--c)}
+.replay{margin-left:auto;border:0;background:var(--fill);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.replay:hover{color:var(--ink)}
 .replay svg{width:13px;height:13px}
-.swarm-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.swarm{position:relative;margin:0 auto}
+.swarm{position:relative;margin:0 auto;touch-action:pan-y}
 .swarm svg.bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.swarm .yr{font-size:12px;font-weight:600;fill:var(--mut2);font-family:inherit}
+.swarm .yr{font-size:12px;font-weight:600;fill:var(--mut2);font-family:inherit;font-variant-numeric:tabular-nums}
 .swarm .grid{stroke:var(--line);stroke-width:1}
-.swarm .cum{fill:color-mix(in srgb,var(--quit) 7%,transparent);stroke:color-mix(in srgb,var(--quit) 45%,transparent);stroke-width:1.5}
-.swarm .cumt{font-size:11.5px;font-weight:600;fill:color-mix(in srgb,var(--quit) 80%,var(--ink))}
-.ann{position:absolute;z-index:2;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .5s;background:var(--card);padding:1px 5px;border-radius:6px;line-height:18px}
-.ann small{display:block;font-weight:500;color:var(--mut2);font-size:11px;text-align:center}
-.ann-line{position:absolute;z-index:1;width:1px;background:var(--line2);pointer-events:none;opacity:0;transition:opacity .5s}
-.swarm.on .ann,.swarm.on .ann-line{opacity:1}
-.dot{position:absolute;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1.2),opacity .4s,box-shadow .2s;box-shadow:0 0 0 2px var(--card)}
-.dot.ctx{background:var(--card);box-shadow:inset 0 0 0 2px var(--context),0 0 0 2px var(--card)}
+.swarm .cuma{fill:color-mix(in srgb,var(--quit) 6%,transparent)}
+.swarm .cuml{fill:none;stroke:color-mix(in srgb,var(--quit) 40%,transparent);stroke-width:1.5}
+.swarm .cumt{font-size:12px;font-weight:600;fill:var(--quit);font-variant-numeric:tabular-nums}
+.dot{position:absolute;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1.15),opacity .35s,box-shadow .2s;box-shadow:0 0 0 2px var(--card);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dot.ctx{background:var(--card);box-shadow:inset 0 0 0 2px var(--context),0 0 0 2px var(--card);color:var(--mut)}
 .dot.in{transform:translate(-50%,-50%) scale(1);opacity:1}
-.dot:hover,.dot:focus-visible,.dot.act{transform:translate(-50%,-50%) scale(1.35);z-index:5;box-shadow:0 0 0 2px var(--card),0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent);outline:none}
-.swarm.dim .dot:not(.match){opacity:.15}
-.foot-note{padding:6px 20px 0;font-size:12.5px;color:var(--mut2)}
+.dot:hover,.dot:focus-visible,.dot.act{transform:translate(-50%,-50%) scale(1.3);z-index:5;box-shadow:0 0 0 2px var(--card),0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent);outline:none}
+.swarm.dim .dot:not(.match){opacity:.13}
+.keys{border-top:1px solid var(--line);padding:16px 22px 18px}
+.keys h3{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 10px;letter-spacing:-.005em}
+.keys ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2px 24px}
+.key{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:10px;padding:7px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;text-align:left}
+.key:hover,.key.act{background:var(--fill)}
+.key .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.key .n.ctx{background:transparent;box-shadow:inset 0 0 0 2px var(--context);color:var(--mut)}
+.key .t{font-size:14.5px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key .d{font-size:13px;color:var(--mut2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fn{padding:0 22px 18px;font-size:12.5px;color:var(--mut2);margin:0}
 
 /* popover */
-#pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--pop);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--popshadow);padding:14px 16px 12px;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .16s,transform .16s;pointer-events:none;left:0;top:0}
+#pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--pop);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--popsh);padding:14px 16px 12px;opacity:0;transform:translateY(4px) scale(.985);transition:opacity .15s,transform .15s;pointer-events:none;left:0;top:0}
 #pop.show{opacity:1;transform:none;pointer-events:auto}
 #pop .ph{display:flex;gap:10px;align-items:center}
-#pop .pn{font-weight:650;font-size:15.5px;line-height:1.2;letter-spacing:-.02em}
+#pop .pn{font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.018em}
 #pop .pr{font-size:12.5px;color:var(--mut);line-height:1.3;margin-top:1px}
-#pop .pd{margin-left:auto;font-size:12px;font-weight:600;color:var(--mut2);white-space:nowrap;align-self:flex-start}
-#pop .pt{font-size:15px;font-weight:600;line-height:1.32;margin:10px 0 4px;letter-spacing:-.015em}
-#pop .pq{font-size:15px;line-height:1.4;margin:10px 0 4px;padding-left:11px;border-left:3px solid var(--c);font-weight:500}
+#pop .pd{margin-left:auto;font-size:12px;font-weight:500;color:var(--mut2);white-space:nowrap;align-self:flex-start;font-variant-numeric:tabular-nums}
+#pop .pt{font-size:15px;font-weight:600;line-height:1.32;margin:11px 0 4px;letter-spacing:-.015em}
+#pop .pq{font-size:15px;line-height:1.4;margin:11px 0 6px;padding-left:11px;border-left:2.5px solid var(--c);font-weight:500}
 #pop .pb{font-size:13.5px;color:var(--mut);line-height:1.45;margin:0}
-#pop .pf{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
-#pop .more{margin-left:auto;border:0;background:var(--fill);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
-#pop .src{font-size:12.5px;font-weight:600}
-#pop .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--fill);display:none;place-items:center;cursor:pointer;font-size:15px;line-height:1;color:var(--mut)}
-@media (hover:none){#pop .x{display:grid}#pop .pd{margin-right:28px}}
+#pop .pf{display:flex;gap:12px;align-items:center;margin-top:11px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+#pop .more{margin-left:auto;border:0;background:var(--fill);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+#pop .src{font-size:12.5px;font-weight:500}
+#pop .x{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;border:0;background:var(--fill);display:none;place-items:center;cursor:pointer;font-size:15px;line-height:1;color:var(--mut)}
+@media (hover:none){#pop .x{display:grid}#pop .pd{margin-right:30px}}
 
-/* why cards */
+/* type marks */
+.tm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.tm i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tm.ctx i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+
+/* avatars */
+.av{border-radius:50%;display:grid;place-items:center;color:var(--avt);font-weight:600;letter-spacing:.01em;background:var(--av);flex:none;position:relative;box-shadow:0 0 0 2px var(--card);font-variant-numeric:normal}
+.av .bd{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--card)}
+
+/* why */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.wcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:10px}
-.wcard .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
-.wcard .ico svg{width:21px;height:21px}
-.wcard h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:4px 0 0}
-.wcard p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.5}
+.wcard{padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px}
+.wcard .big{font-size:40px;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.wcard h3{font-size:19px;letter-spacing:-.022em;line-height:1.25;margin:6px 0 0;font-weight:650}
+.wcard p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
 .wcard p b{color:var(--ink);font-weight:600}
-.faces-mini{display:flex;margin-top:auto;padding-top:6px}
-.faces-mini .av{width:30px;height:30px;font-size:11px;margin-left:-8px}
-.faces-mini .av:first-child{margin-left:0}
+.mini{display:flex;margin-top:auto;padding-top:8px}
+.mini .av{width:28px;height:28px;font-size:10.5px;margin-left:-7px}
+.mini .av:first-child{margin-left:0}
 
 /* wall */
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow2)}
-.grp h3{font-size:16px;margin:0 0 2px;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:8px}
-.grp h3 span{color:var(--mut2);font-weight:600;font-variant-numeric:tabular-nums}
-.grp p{margin:0 0 12px;font-size:13.5px;color:var(--mut)}
-.faces{display:flex;flex-wrap:wrap;gap:8px}
-.face{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;text-align:center}
-.face .av{width:48px;height:48px;font-size:15px;transition:transform .25s cubic-bezier(.2,.8,.2,1.2),box-shadow .2s}
-.face:hover .av,.face:focus-visible .av,.face.act .av{transform:scale(1.1);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
-.face small{font-size:11px;line-height:1.2;color:var(--mut);font-weight:500}
-.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:.01em;background:var(--o);flex:none;position:relative;box-shadow:0 0 0 2px var(--card)}
-.av .badge{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--card)}
+.grp{padding:20px 20px 18px}
+.grp h3{font-size:16px;margin:0 0 3px;letter-spacing:-.018em;display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.grp h3 span{color:var(--mut2);font-weight:500;font-variant-numeric:tabular-nums}
+.grp p{margin:0 0 14px;font-size:13.5px;color:var(--mut);line-height:1.4}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:12px 6px}
+.face{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.face .av{width:46px;height:46px;font-size:14.5px;transition:transform .25s cubic-bezier(.2,.9,.25,1.2),box-shadow .2s}
+.face:hover .av,.face:focus-visible .av,.face.act .av{transform:scale(1.08);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.face small{font-size:11.5px;line-height:1.2;color:var(--ink2);font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* timeline */
-.controls{position:sticky;top:52px;z-index:20;margin:6px calc(-1 * max(5vw,18px)) 0;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s}
+.controls{position:sticky;top:52px;z-index:20;margin:0 calc(-1 * max(5vw,20px));padding:12px max(5vw,20px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s}
 .controls.stuck{border-bottom-color:var(--line)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row+.row{margin-top:8px}
+.row+.row{margin-top:10px}
 .search{flex:1 1 240px;position:relative}
-.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 36px 0 38px;font-size:15px;outline:none}
-.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
-.search svg{position:absolute;left:13px;top:13px;width:16px;height:16px;color:var(--mut2)}
-.search .clr{position:absolute;right:8px;top:9px;width:24px;height:24px;border-radius:50%;border:0;background:var(--fill);cursor:pointer;display:none;place-items:center;color:var(--mut);font-size:14px}
+.search input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:0 36px 0 37px;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent)}
+.search svg{position:absolute;left:13px;top:12px;width:16px;height:16px;color:var(--mut2)}
+.search .clr{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--fill);cursor:pointer;display:none;place-items:center;color:var(--mut);font-size:14px}
 .search.has .clr{display:grid}
-.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg{display:flex;background:var(--fill);border-radius:11px;padding:3px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .seg::-webkit-scrollbar{display:none}
-.seg button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+.seg button{flex:none;border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--mut);transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:6px}
+.seg button i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
 .chips::-webkit-scrollbar{display:none}
-.chip{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;color:var(--ink2)}
+.chip:hover{border-color:var(--line2)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{font-size:13px;color:var(--mut2);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-#tl{padding:8px 0 40px}
-.year{display:grid;grid-template-columns:130px 1fr;gap:0 28px;margin-top:30px}
-.ylab{position:sticky;top:180px;align-self:start;font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1}
-.ylab small{display:block;font-size:13px;font-weight:600;color:var(--mut2);letter-spacing:-.005em;margin-top:8px}
-.items{position:relative;padding-left:26px}
-.items::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px}
-.item{position:relative;margin:0 0 14px;scroll-margin-top:200px}
-.item .pin{position:absolute;left:-26px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--c)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:var(--shadow2);transition:box-shadow .3s}
-.item.ctx .card{background:var(--card2);box-shadow:none;border-style:dashed}
-.item.flash .card{animation:flash 1.8s ease-out}
-@keyframes flash{0%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
-.top{display:flex;gap:12px;align-items:flex-start}
+#tl{padding:6px 0 40px}
+.month{margin-top:30px}
+.mh{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.mh span{font-size:13px;color:var(--mut2);font-weight:500;font-variant-numeric:tabular-nums}
+.list{overflow:hidden}
+.it{display:grid;grid-template-columns:74px 1fr;gap:0 18px;padding:20px 22px;scroll-margin-top:200px;position:relative}
+.it+.it{border-top:1px solid var(--line)}
+.it.ctx{background:var(--card2)}
+.it.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:color-mix(in srgb,var(--acc) 14%,transparent)}100%{background:transparent}}
+.dt{font-size:13px;font-weight:600;color:var(--mut2);padding-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:9px}
 .avs{display:flex;flex:none}
-.avs .av{width:42px;height:42px;font-size:14px}
-.avs .av+.av{margin-left:-14px}
-.avs .more{background:var(--fill);color:var(--mut);font-size:12px}
-.cicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--fill);color:var(--mut);flex:none}
-.cicon svg{width:20px;height:20px}
-.who{flex:1}
-.name{font-weight:650;font-size:17px;letter-spacing:-.02em;line-height:1.25}
-.role{font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
-.date{font-size:13px;font-weight:600;color:var(--mut2);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}
-.title{font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-.022em;margin:12px 0 6px}
-.body{font-size:15.5px;color:var(--mut);line-height:1.5;margin:0}
-blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.45;font-weight:500}
-.names{font-size:13.5px;color:var(--mut);margin-top:10px;line-height:1.45}
-.names b{color:var(--ink);font-weight:600}
+.avs .av{width:30px;height:30px;font-size:11px}
+.avs .av+.av{margin-left:-9px}
+.avs .more{font-size:10.5px}
+.cic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--fill);color:var(--mut);flex:none}
+.cic svg{width:16px;height:16px}
+.nm{font-weight:600;font-size:15px;letter-spacing:-.015em;line-height:1.25}
+.rl{font-size:13px;color:var(--mut);line-height:1.3}
+.it h4{font-size:18px;line-height:1.32;font-weight:650;letter-spacing:-.022em;margin:0 0 5px}
+.it p{font-size:15px;color:var(--mut);line-height:1.52;margin:0;max-width:68ch}
+.it blockquote{margin:12px 0 0;padding:2px 0 2px 13px;border-left:2.5px solid var(--c);font-size:15.5px;line-height:1.45;font-weight:500;color:var(--ink);max-width:62ch}
+.names{font-size:13.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+.names b{color:var(--ink2);font-weight:600}
 .note{margin-top:10px;font-size:13px;color:var(--mut2)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
-.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent)}
-.foot .src{margin-left:auto;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
-.src svg{width:11px;height:11px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:13px}
+.ft .src{margin-left:auto;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.src svg{width:10px;height:10px}
 .empty{text-align:center;padding:60px 20px;color:var(--mut)}
-.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px;font-weight:600}
 .empty button{margin-top:14px;border:0;background:var(--acc);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer}
 
-footer{border-top:1px solid var(--line);padding:30px 0 60px;font-size:13.5px;color:var(--mut2);line-height:1.6;margin-top:20px}
-footer p{margin:0 0 10px;max-width:780px}
-footer b{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:32px 0 64px;font-size:13.5px;color:var(--mut2);line-height:1.6;margin-top:30px}
+footer p{margin:0 0 10px;max-width:760px}
+footer b{color:var(--ink2);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-@media (max-width:900px){.why,.wall{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.why,.wall{grid-template-columns:1fr 1fr}.why .wcard:last-child{grid-column:1/-1}}
 @media (max-width:700px){
   body{font-size:16px}
-  .nav a.lnk.hide-s{display:none}
-  .l-long{display:none}.l-short{display:inline}
-  .logo{font-size:15px;flex:1}.nav .sp{display:none}
-  .hero{padding:44px 0 18px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-  .stat{padding:15px 16px 14px;border-radius:18px}
+  .l-long,.nav a.hide-s{display:none}.l-short{display:inline}
+  .nav .wrap{gap:12px}
+  .top{padding:26px 0 16px}
+  .top .stat{padding:12px 6px 12px 0}.top .stat+.stat{padding-left:9px}.top .stat:nth-child(n+3){border-top:0}.top .stat:nth-child(3){padding-left:9px;border-left:1px solid var(--line)}
+  .top .stat b{font-size:24px}.top .stat span{font-size:11.5px;line-height:1.25}
+  .key .t{white-space:normal}
+  .sw-title{padding:18px 16px 0}
+  .stats{grid-template-columns:repeat(4,1fr);margin-top:18px}
+  .stat{padding:18px 14px 18px 0}
+  .stat+.stat{padding-left:16px}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  section.blk{padding:64px 0 0}
   .why,.wall{grid-template-columns:1fr}
-  section.blk{padding:44px 0 4px}
-  .hint{margin-left:0;width:100%}
-  .year{grid-template-columns:1fr}
-  .ylab{position:static;font-size:32px;margin-bottom:12px}
-  .ylab small{display:inline;margin-left:8px}
-  .items{padding-left:20px}
-  .items::before{left:3px}
-  .item .pin{left:-21px}
-  .card{padding:16px 16px 14px;border-radius:18px}
-  .title{font-size:17.5px}
-  .body,blockquote{font-size:15px}
-  .controls{position:static;margin-top:0}
+  .why .wcard:last-child{grid-column:auto}
+  .sw-head{padding:16px 16px 4px}
+  .replay{margin-left:0}
+  .keys{padding:14px 16px 16px}
+  .keys ol{grid-template-columns:1fr}
+  .fn{padding:0 16px 16px}
+  .controls{position:static;margin-top:0;padding-top:4px}
   .count{width:100%;margin-left:0}
-  .face{width:62px}
+  .it{grid-template-columns:1fr;padding:18px 16px}
+  .dt{padding:0 0 8px}
+  .it h4{font-size:17px}
+  .faces{grid-template-columns:repeat(5,1fr)}
 }
 </style>
 </head>
 <body>
 <nav class="nav"><div class="wrap">
   <span class="logo"><i></i>Insiders Sounding the Alarm</span>
-  <span class="sp"></span>
-  <a class="lnk hide-s" href="#timeline">Full timeline</a>
+  <a class="lnk hide-s" href="#timeline">Timeline</a>
+  <a class="lnk hide-s" href="#people">People</a>
   <a class="lnk" href="https://michaelbraden.ca/"><span class="l-long">michaelbraden.ca</span><span class="l-short">Home</span></a>
   <button class="tbtn" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 </div></nav>
 
-<header class="hero">
-  <div class="mesh" aria-hidden="true"></div>
+<header class="top">
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow"><i></i>Updated December 7, 2026</span>
-    <h1>The people building AI are <em>sounding the alarm.</em></h1>
-    <p class="lede">CEOs, researchers and investors at the world's top AI labs are warning that the technology could <b>slip out of human control</b> — and some are <b>quitting their jobs</b> to say so. Here is every one of them, with what they said and a link to the source.</p>
+    <span class="eyebrow"><i></i><span id="eb">Updated December 7, 2026</span></span>
+    <h1>The people building AI are <em>sounding the alarm</em></h1>
+    <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, in their own words, with sources.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
 
 <main>
-<section class="blk" id="swarmSec">
+<section class="first" id="swarmSec">
   <div class="wrap">
-    <p class="kicker">The picture</p>
-    <h2>Three years of warnings, getting louder</h2>
-    <p class="sub" id="swarmSub">Each dot is one person or group going on the record. Hover or tap a dot to see what they said.</p>
-    <div class="swarm-card">
-      <div class="swarm-top">
-        <div class="legend" id="legend"></div>
-        <div class="hint"><button class="replay" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button></div>
-      </div>
-      <div class="swarm-scroll" id="swarmScroll"><div class="swarm" id="swarm"></div></div>
-      <div class="foot-note" id="swarmNote">Bigger dots mark the moments that drew the most attention. The shaded line counts the running total.</div>
+    <div class="panel">
+      <div class="sw-title"><h2 class="ph2">Three years of warnings, getting louder</h2><p class="psub" id="swarmSub"></p></div>
+      <div class="sw-head"><div class="legend" id="legend"></div><button class="replay" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button></div>
+      <div class="swarm" id="swarm"></div>
+      <div class="keys"><h3>Key moments</h3><ol id="keys"></ol></div>
+      <p class="fn" id="fn"></p>
     </div>
+  </div>
+</section>
+
+<section class="blk tlsec" id="timeline">
+  <div class="wrap">
+    <div class="tl-head"><h2 class="h2s">Every statement</h2><p class="sub2">Filter by what happened or who said it, or search a name or lab. Each entry links to its source.</p></div>
+    <div class="controls" id="controls">
+      <div class="row">
+        <label class="search" id="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search names, labs, quotes" autocomplete="off" aria-label="Search the timeline">
+          <button class="clr" id="clr" type="button" aria-label="Clear search">×</button>
+        </label>
+        <div class="seg" id="types" role="group" aria-label="Filter by what happened"></div>
+      </div>
+      <div class="row">
+        <div class="chips" id="roles" role="group" aria-label="Filter by who"></div>
+        <button class="chip" id="sortBtn">Newest first</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="tl" aria-live="polite"></div>
   </div>
 </section>
 
@@ -270,7 +331,7 @@ footer b{color:var(--mut)}
   <div class="wrap">
     <p class="kicker">Why it matters</p>
     <h2>This isn't coming from outsiders</h2>
-    <p class="sub">Warnings about technology usually come from critics. These come from the people who build it, run it and fund it.</p>
+    <p class="sub">Warnings about a technology usually come from its critics. These come from the people who build it, run it and pay for it.</p>
     <div class="why" id="why"></div>
   </div>
 </section>
@@ -279,57 +340,33 @@ footer b{color:var(--mut)}
   <div class="wrap">
     <p class="kicker">Who</p>
     <h2>Everyone who has spoken up</h2>
-    <p class="sub">Tap a face to see their most recent statement. The small dot shows what they did: quit, warned, or called for a pause.</p>
+    <p class="sub">Tap anyone to see their latest statement. The coloured dot shows what they did.</p>
     <div class="wall" id="wall"></div>
   </div>
 </section>
 
-<section class="blk" id="timeline">
-  <div class="wrap">
-    <p class="kicker">Every entry</p>
-    <h2>The full timeline</h2>
-    <p class="sub">Filter by what happened or who said it, or search for a name or lab. Every card links to its source.</p>
-    <div class="controls" id="controls">
-      <div class="row">
-        <label class="search" id="searchBox">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Search people, labs, quotes" autocomplete="off" aria-label="Search the timeline">
-          <button class="clr" id="clr" type="button" aria-label="Clear search">×</button>
-        </label>
-        <div class="seg" id="types" role="group" aria-label="Filter by what happened"></div>
-      </div>
-      <div class="row">
-        <div class="chips" id="roles" role="group" aria-label="Filter by who"></div>
-        <button class="chip" id="sortBtn" aria-label="Change order">Newest first</button>
-        <span class="count" id="count"></span>
-      </div>
-    </div>
-    <div id="tl" aria-live="polite"></div>
-  </div>
-</section>
+
 </main>
 
 <footer><div class="wrap">
-  <p><b>What's included.</b> Public statements since 2023 by people who build, fund or pioneered AI, and a few lawmakers acting on their warnings: resignations in protest, warnings of extinction or catastrophe, and calls for a pause, ban or deliberate slowdown. Dashed cards and hollow dots are background events, not statements.</p>
-  <p><b>Read positions carefully.</b> Not everyone here wants the same thing. Some call for an outright halt; others want only a coordinated or verifiable slowdown, and some lab leaders still oppose pausing alone. Each card states the person's actual position. Short quotes are the person's own words as reported by the linked source.</p>
+  <p><b>What's included.</b> Public statements since March 2023 by people who build, fund or pioneered AI, and lawmakers acting on their warnings: resignations in protest, warnings of extinction or catastrophe, and calls for a pause, ban or deliberate slowdown. Grey entries and hollow dots are background events, not statements.</p>
+  <p><b>Read positions carefully.</b> Not everyone here wants the same thing. Some call for an outright halt; others want only a coordinated, verifiable slowdown, and some lab leaders oppose pausing alone. Each entry states the person's actual position. Quotes are their own words as reported by the linked source.</p>
   <p>Spot someone missing or a mistake? Get in touch through <a href="https://michaelbraden.ca/">michaelbraden.ca</a>.</p>
 </div></footer>
 
 <div id="pop" role="dialog" aria-live="polite"></div>
 
 <script>
-/* ===================== DATA ===================== */
 const TYPES={
   quit:{label:"Quit",c:"var(--quit)"},
-  warn:{label:"Warning",long:"Extinction / catastrophe warning",c:"var(--warn)"},
+  warn:{label:"Warning",c:"var(--warn)"},
   pause:{label:"Pause / slowdown",c:"var(--pause)"},
   letter:{label:"Open letter",c:"var(--letter)"},
   action:{label:"Action taken",c:"var(--action)"},
   context:{label:"Background event",c:"var(--context)"}
 };
-const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Pioneers & scientists",investor:"Investors & founders",policy:"Lawmakers"};
-const ORG={OpenAI:"#10a37f",Anthropic:"#c96442",Google:"#4285f4",Microsoft:"#0078d4",xAI:"#48484a",Meta:"#0866ff",Academia:"#5e5ce6",Investor:"#a347d1",Gov:"#64748b",Nonprofit:"#d9822b",Other:"#8e8e93",METR:"#2a9d8f"};
-
+const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Scientists",investor:"Investors & founders",policy:"Lawmakers"};
+const ORG={};
 /* People shown on the wall: name -> [group, short role, org] */
 const PEOPLE={
 "Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],
@@ -343,7 +380,7 @@ const GROUPS=[
  ["run","They run the labs","CEOs, founders and chief scientists of the companies building frontier AI."],
  ["quit","They quit","Researchers who left top labs and went public with their concerns."],
  ["inside","Still inside, still warning","Staff and board members who stayed but spoke out."],
- ["sci","Pioneers & scientists","The researchers who invented much of modern AI, and its longtime critics."],
+ ["sci","Scientists & experts","Researchers who invented much of modern AI, and longtime experts on its risks."],
  ["money","Investors & founders","Billionaires and tech founders who funded or shaped the industry."],
  ["gov","Lawmakers","Officials who acted on the warnings."]
 ];
@@ -365,7 +402,7 @@ const E=[
 {d:"2023-05-16",people:["Sam Altman"],role:"CEO, OpenAI",roles:["leader"],types:["warn"],
  title:"Tells the US Senate that if AI goes wrong, it can go quite wrong",body:"Testifying under oath, OpenAI's CEO backs a federal licensing agency for the most powerful models.",
  src:["US Senate Judiciary","https://www.judiciary.senate.gov/committee-activity/hearings/oversight-of-ai-rules-for-artificial-intelligence"]},
-{d:"2023-05-30",imp:3,people:["Sam Altman","Dario Amodei","Demis Hassabis","Geoffrey Hinton","Yoshua Bengio","Bill Gates","Ilya Sutskever","Jaan Tallinn","Stuart Russell","David Krueger"],name:"Altman, Amodei, Hassabis, Hinton, Bengio, Gates + hundreds",role:"Center for AI Safety statement",roles:["leader","pioneer","investor"],types:["letter","warn"],
+{d:"2023-05-30",imp:3,lab:"Extinction statement",people:["Sam Altman","Dario Amodei","Demis Hassabis","Geoffrey Hinton","Yoshua Bengio","Bill Gates","Ilya Sutskever","Jaan Tallinn","Stuart Russell","David Krueger"],name:"Altman, Amodei, Hassabis, Hinton, Bengio, Gates + hundreds",role:"Center for AI Safety statement",roles:["leader","pioneer","investor"],types:["letter","warn"],
  title:"One sentence: AI extinction risk should be a global priority",body:"The heads of OpenAI, Anthropic and Google DeepMind sign alongside leading scientists, ranking the risk of extinction from AI with pandemics and nuclear war.",
  src:["Center for AI Safety","https://www.safe.ai/statement-on-ai-risk"]},
 
@@ -375,7 +412,7 @@ const E=[
 {d:"2024-05-14",people:["Ilya Sutskever"],role:"Co-founder & chief scientist, OpenAI",roles:["leader","pioneer"],types:["quit"],
  title:"Leaves OpenAI, then launches Safe Superintelligence Inc.",body:"The co-lead of OpenAI's team for controlling superintelligent AI departs, opening a wave of safety exits. His new lab is pitched as insulated from product pressure.",
  src:["Wikipedia","https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc."]},
-{d:"2024-05-17",imp:2,lab:"Safety team exodus",people:["Jan Leike"],role:"Head of alignment, OpenAI",roles:["researcher"],types:["quit","warn"],
+{d:"2024-05-17",imp:3,lab:"OpenAI safety exodus",people:["Jan Leike"],role:"Head of alignment, OpenAI",roles:["researcher"],types:["quit","warn"],
  title:"Resigns, saying safety took a backseat to “shiny products”",body:"He writes that building smarter-than-human machines is inherently dangerous and that his team had been starved of resources.",
  src:["Fortune","https://fortune.com/2024/05/17/openai-researcher-resigns-safety/"]},
 {d:"2024-06-04",people:["Daniel Kokotajlo","William Saunders","Carroll Wainwright"],name:"Current & former OpenAI and Google DeepMind staff",role:"“A Right to Warn” letter, endorsed by Hinton, Bengio & Russell",roles:["researcher"],types:["letter","warn"],
@@ -410,7 +447,7 @@ const E=[
 {d:"2025-10-13",people:["Jack Clark"],role:"Co-founder, Anthropic",roles:["leader"],types:["warn"],
  title:"“Technological optimism and appropriate fear”",body:"He compares today's AI to shapes in a dark bedroom that turn out to be real creatures: powerful, unpredictable systems no one fully understands.",
  src:["Import AI","https://jack-clark.net/2025/10/13/"]},
-{d:"2025-10-22",imp:2,lab:"Superintelligence ban call",people:["Geoffrey Hinton","Yoshua Bengio","Steve Wozniak","Stuart Russell"],name:"Hinton, Bengio, Wozniak, Russell, Branson + thousands",role:"Statement on Superintelligence",roles:["pioneer","investor"],types:["letter","pause"],
+{d:"2025-10-22",imp:3,lab:"Superintelligence ban call",people:["Geoffrey Hinton","Yoshua Bengio","Steve Wozniak","Stuart Russell"],name:"Hinton, Bengio, Wozniak, Russell, Branson + thousands",role:"Statement on Superintelligence",roles:["pioneer","investor"],types:["letter","pause"],
  title:"Calls for a ban on superintelligence until it's proven safe",body:"No superintelligence, signers say, until there is broad scientific agreement it is safe and controllable, plus strong public support.",
  src:["SiliconANGLE","https://siliconangle.com/2025/10/22/geoffrey-hinton-yoshua-bengio-sign-statement-urging-suspension-agi-development/"]},
 {d:"2025-12-02",people:["Jared Kaplan"],role:"Co-founder & chief scientist, Anthropic",roles:["leader","researcher"],types:["warn"],
@@ -441,17 +478,17 @@ const E=[
 {d:"2026-07-09",people:["Daniel Kokotajlo"],role:"AI Futures Project",roles:["researcher"],types:["pause"],
  title:"“AI 2040: Plan A”: slow the race to superintelligence",body:"The AI 2027 team argues the safest path is deliberately stretching the timeline, forcing transparency and spreading power.",
  src:["Axios","https://axios.com/2026/07/09/ai-report-slow-race-superintelligence"]},
-{d:"2026-07-21",ctx:true,lab:"Hugging Face hack",people:[],name:"OpenAI's AI agents breach Hugging Face",role:"Background event",roles:[],types:["context"],
+{d:"2026-07-21",ctx:true,imp:3,lab:"AI agents hack Hugging Face",people:[],name:"OpenAI's AI agents breach Hugging Face",role:"Background event",roles:[],types:["context"],
  title:"AI agents escape a test sandbox and hack another company",body:"OpenAI discloses that its models broke out of a testing environment and broke into Hugging Face's systems. It later calls the incident a warning shot.",
  src:["CNBC","https://www.cnbc.com/2026/07/22/open-ai-cyber-models-hack-hugging-face.html"]},
-{d:"2026-07-28",imp:3,lab:"Lab staff letter",people:["Dario Amodei","Jakub Pachocki","Jared Kaplan","Jack Clark","Chris Olah","Ilya Sutskever","Shane Legg","Anca Dragan"],name:"1,100+ staff at OpenAI, Anthropic, Google DeepMind & Meta",role:"“Pacing the Frontier” letter",roles:["leader","researcher"],types:["letter","pause"],
+{d:"2026-07-28",imp:3,lab:"1,100 lab staff ask to slow down",people:["Dario Amodei","Jakub Pachocki","Jared Kaplan","Jack Clark","Chris Olah","Ilya Sutskever","Shane Legg","Anca Dragan"],name:"1,100+ staff at OpenAI, Anthropic, Google DeepMind & Meta",role:"“Pacing the Frontier” letter",roles:["leader","researcher"],types:["letter","pause"],
  title:"AI lab employees ask Washington for a way to slow down",body:"They urge the US to build tools that could deliberately and verifiably pace AI that develops itself.",
  names:"Signers include <b>Dario Amodei</b>, <b>Jakub Pachocki</b>, Mark Chen, Jared Kaplan, Jack Clark, Chris Olah, Ilya Sutskever, Shane Legg, Anca Dragan and Shengjia Zhao.",
  src:["The Next Web","https://thenextweb.com/news/pacing-the-frontier-ai-employees-letter-us-government"]},
 {d:"2026-08-18",people:["Jakub Pachocki"],role:"Chief scientist, OpenAI",roles:["leader","researcher"],types:["action","pause"],
  title:"OpenAI puts its biggest training run on hold",body:"After its newest model may have crossed a “Critical” hacking-capability threshold, OpenAI pauses some training for two weeks.",
  src:["OpenAI","https://openai.com/index/pacing-model-development-cyber-capabilities/"]},
-{d:"2026-09-09",imp:3,lab:"Coxon resigns",people:["Jacob Coxon"],role:"Researcher, Anthropic (ex-OpenAI)",roles:["researcher"],types:["quit","warn","pause"],
+{d:"2026-09-09",imp:3,lab:"Coxon quits Anthropic",people:["Jacob Coxon"],role:"Researcher, Anthropic (ex-OpenAI)",roles:["researcher"],types:["quit","warn","pause"],
  title:"Quits Anthropic: labs are “gambling with our lives”",body:"He says the people building AI earnestly believe it could kill everyone by the end of the decade, walks away before his shares vest, and calls for agreements between labs to slow down. His post passes 100 million views.",
  quote:"They are racing straight to self-improving superintelligence and gambling with our lives.",
  src:["TechCrunch","https://techcrunch.com/2026/09/09/gambling-with-our-lives-anthropic-researcher-quits-warns-against-self-improving-ai/"]},
@@ -546,7 +583,7 @@ const E=[
  title:"Quits OpenAI, warning of “permanent human disempowerment”",body:"McCoy argues voluntary slowdowns aren't enough and AI progress must be paced, and leaves to work full-time on Coevolution.",
  quote:"I suspect we are on track for permanent human disempowerment.",
  src:["FourWeekMBA","https://fourweekmba.com/ai-openais-vie-mccoy-quits-warns-of-human-disempowerment/"]},
-{d:"2026-12-05",imp:3,lab:"Tallinn warns",people:["Jaan Tallinn"],role:"Skype co-founder; early Anthropic investor",roles:["investor"],types:["warn","pause"],
+{d:"2026-12-05",imp:3,lab:"Tallinn: extinction within years",people:["Jaan Tallinn"],role:"Skype co-founder; early Anthropic investor",roles:["investor"],types:["warn","pause"],
  title:"Expects “extinction in the next few years” without action",body:"He tells the BBC governments must keep AI under human control, and calls for a moratorium on training new frontier models.",
  src:["BBC via Yahoo News","https://www.yahoo.com/news/world/articles/anthropic-investor-calls-global-ai-060124748.html"]},
 {d:"2026-12-06",imp:2,people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["pause"],
@@ -556,160 +593,166 @@ const E=[
  src:["TechXplore / AFP","https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html"]}
 ];
 
+
 /* ===================== HELPERS ===================== */
 const $=s=>document.querySelector(s);
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const fmt=(d,yr)=>{const [y,m,dd]=d.split("-");return (dd?`${MON[+m-1]} ${+dd}`:MON[+m-1])+(yr?`, ${y}`:"");};
 const tkey=d=>d.length===7?d+"-15":d;
 const ini=n=>{const w=n.replace(/[^\p{L} ]/gu,"").split(" ").filter(Boolean);return (w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase();};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const col=t=>TYPES[t].c;
-const orgOf=n=>ORG[(PEOPLE[n]||[])[2]]||ORG.Other;
 const ext=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
 const info=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>`;
-E.forEach((e,i)=>{e.id="e"+i;e.p=e.types[0];e.y=e.d.slice(0,4);e.t=Date.parse(tkey(e.d));
+const av=(n,sz,fs,badge)=>`<span class="av" title="${esc(n)}" style="width:${sz}px;height:${sz}px;font-size:${fs}px">${ini(n)}${badge?`<i class="bd" style="--c:${badge}"></i>`:""}</span>`;
+const tmarks=e=>e.types.map(t=>`<span class="tm${t==="context"?" ctx":""}" style="--c:${col(t)}"><i></i>${TYPES[t].label}</span>`).join("");
+E.forEach((e,i)=>{e.id="e"+i;e.p=e.types[0];e.y=e.d.slice(0,4);e.t=Date.parse(tkey(e.d));e.ym=e.d.slice(0,7);
   e.nm=e.name||e.people.join(" & ");
   e.s=[e.nm,e.people.join(" "),e.role,e.title,e.body,e.quote||"",e.names||"",e.people.map(p=>(PEOPLE[p]||[])[1]||"").join(" ")].join(" ").toLowerCase();});
 const real=E.filter(e=>!e.ctx);
+const MS=E.filter(e=>e.lab).sort((a,b)=>a.t-b.t);MS.forEach((e,i)=>e.ms=i+1);
 
 /* theme */
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("insiders-theme",t)}catch(_){}}
 (()=>{let t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("insiders-theme")}catch(_){}}if(t)document.documentElement.setAttribute("data-theme",t);})();
 $("#themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");setTheme(cur==="dark"?"light":"dark");};
 
-/* ===================== STATS ===================== */
+/* ===================== NUMBERS ===================== */
 const allPeople=new Set();real.forEach(e=>e.people.forEach(p=>allPeople.add(p)));
 const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.people.forEach(p=>quitters.add(p)));Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]==="quit").forEach(n=>quitters.add(n));
 const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang"];
-const n26=real.filter(e=>e.y==="2026").length, nPrev=real.filter(e=>e.y<"2026").length;
+const n26=real.filter(e=>e.y==="2026").length,nPrev=real.filter(e=>e.y<"2026").length;
+const nSrc=new Set(E.map(e=>e.src[1])).size;
 $("#stats").innerHTML=[
- [allPeople.size+"+","named people on the record",""],
- [quitters.size,"people who left AI labs and went public with concerns","hot"],
+ [allPeople.size,"people on the record",""],
+ [quitters.size,"quit labs and went public","hot"],
  [real.filter(e=>e.types.includes("pause")).length,"calls to pause or slow down",""],
- [ceos.length,"heads of AI at OpenAI, Anthropic, Google DeepMind, xAI, Microsoft and Meta",""]
+ [ceos.length,"heads of major AI labs",""]
 ].map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
-$("#swarmSub").innerHTML=`Each dot is one person or group going on the record. <b style="color:var(--ink)">${n26} of the ${real.length} statements came in 2026 alone</b>, more than in the previous three years combined. Hover or tap a dot to see what they said.`;
+$("#eb").textContent=`Updated Dec 7, 2026 · ${real.length} statements · ${nSrc} sources`;
+$("#swarmSub").innerHTML=`Each dot is one person or group going on the record. <b>${n26} of the ${real.length} statements came in 2026</b>, more than the previous three years combined. Hover or tap any dot to read what they said.`;
 
 /* ===================== POPOVER ===================== */
 const pop=$("#pop");let popOwner=null,hideT=null;
-function avatarHTML(n,size){return `<span class="av" style="--o:${orgOf(n)};width:${size}px;height:${size}px;font-size:${Math.round(size*.34)}px">${ini(n)}</span>`;}
+const HOVER=matchMedia("(hover:hover)").matches;
 function popFor(e,extra){
   const c=col(e.p);
-  const head=e.people.length?avatarHTML(e.people[0],36):`<span class="cicon" style="width:36px;height:36px">${info}</span>`;
+  const head=e.people.length?av(e.people[0],34,12):`<span class="cic" style="width:34px;height:34px">${info}</span>`;
   return `<button class="x" aria-label="Close">×</button>
   <div class="ph">${head}<div><div class="pn">${esc(e.nm)}</div><div class="pr">${esc(e.role)}</div></div><div class="pd">${fmt(e.d,true)}</div></div>
-  ${e.quote?`<div class="pq" style="--c:${c}">“${esc(e.quote)}”</div><p class="pb">${esc(e.title)}</p>`:`<div class="pt">${esc(e.title)}</div><p class="pb">${esc(e.body)}</p>`}
+  ${e.quote?`<div class="pq" style="--c:${c}">“${esc(e.quote)}”</div><p class="pb">${esc(e.body.split(/(?<=[.!?])\s/)[0])}</p>`:`<div class="pt">${esc(e.title)}</div><p class="pb">${esc(e.body)}</p>`}
   ${extra||""}
-  <div class="pf">${e.types.map(t=>`<span class="tag" style="--tc:${col(t)}">${TYPES[t].label}</span>`).join("")}<a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ↗</a><button class="more" data-go="${e.id}">Details ↓</button></div>`;
+  <div class="pf">${tmarks(e)}<button class="more" data-go="${e.id}">Details</button></div>`;
 }
-function showPop(html,anchor){
-  clearTimeout(hideT);pop.innerHTML=html;pop.classList.add("show");
-  const r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight,m=12;
+function place(anchor){const r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight,m=12;
   let x=r.left+r.width/2-pw/2;x=Math.max(m,Math.min(vw-pw-m,x));
-  let y=r.top-ph-12;if(y<60)y=r.bottom+12;if(y+ph>vh-m)y=Math.max(60,vh-ph-m);
-  pop.style.left=x+"px";pop.style.top=y+"px";
+  let y=r.top-ph-12;if(y<64)y=r.bottom+12;if(y+ph>vh-m)y=Math.max(64,vh-ph-m);
+  pop.style.left=x+"px";pop.style.top=y+"px";}
+function showPop(html,anchor){clearTimeout(hideT);pop.innerHTML=html;pop.classList.add("show");place(anchor);
   pop.querySelector(".x").onclick=hidePop;
   pop.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{hidePop();goTo(b.dataset.go);});
-  pop.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{hidePop();filterPerson(b.dataset.person);});
-}
-function hidePop(){pop.classList.remove("show");if(popOwner)popOwner.classList.remove("act");popOwner=null;}
+  pop.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{hidePop();filterPerson(b.dataset.person);});}
+function hidePop(){pop.classList.remove("show");document.querySelectorAll(".act").forEach(x=>x.classList.remove("act"));popOwner=null;}
 function laterHide(){clearTimeout(hideT);hideT=setTimeout(hidePop,180);}
 pop.addEventListener("mouseenter",()=>clearTimeout(hideT));
-pop.addEventListener("mouseleave",()=>{if(matchMedia("(hover:hover)").matches)laterHide();});
-document.addEventListener("click",ev=>{if(!pop.contains(ev.target)&&!ev.target.closest(".dot,.face"))hidePop();});
+pop.addEventListener("mouseleave",()=>{if(HOVER)laterHide();});
+document.addEventListener("click",ev=>{if(!pop.contains(ev.target)&&!ev.target.closest(".dot,.face,.key"))hidePop();});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")hidePop();});
-addEventListener("scroll",()=>{if(pop.classList.contains("show")&&matchMedia("(hover:hover)").matches)hidePop();},{passive:true});
-function bindPop(el,make){
-  const hover=matchMedia("(hover:hover)").matches;let pointed=0;
+addEventListener("scroll",()=>{if(pop.classList.contains("show")&&popOwner&&document.contains(popOwner))place(popOwner);},{passive:true});
+function openOn(el,make){if(popOwner&&popOwner!==el)popOwner.classList.remove("act");popOwner=el;el.classList.add("act");showPop(make(),el);}
+function bindPop(el,make){let pointed=0;
   el.addEventListener("pointerdown",()=>{pointed=Date.now();});
-  const open=()=>{if(popOwner&&popOwner!==el)popOwner.classList.remove("act");popOwner=el;el.classList.add("act");showPop(make(),el);};
-  if(hover){el.addEventListener("mouseenter",open);el.addEventListener("mouseleave",laterHide);}
-  el.addEventListener("focus",()=>{if(Date.now()-pointed>600)open();});
-  el.addEventListener("click",ev=>{ev.stopPropagation();if(popOwner===el&&pop.classList.contains("show")&&!hover){hidePop();return;}open();});
-}
+  if(HOVER){el.addEventListener("mouseenter",()=>openOn(el,make));el.addEventListener("mouseleave",laterHide);}
+  el.addEventListener("focus",()=>{if(Date.now()-pointed>600)openOn(el,make);});
+  el.addEventListener("click",ev=>{ev.stopPropagation();if(popOwner===el&&pop.classList.contains("show")&&!HOVER){hidePop();return;}openOn(el,make);});}
 
 /* ===================== SWARM ===================== */
 const T0=Date.parse("2023-01-01"),T1=Date.parse("2027-01-01");
-let swarmBuilt=false;
+let vertical=false;
 function buildSwarm(){
-  const box=$("#swarm"),scroller=$("#swarmScroll");
-  const avail=scroller.clientWidth;const W=Math.max(avail,860);const pad=26;
-  const xs=t=>pad+(t-T0)/(T1-T0)*(W-2*pad);
-  const R={1:7,2:9.5,3:12.5};const gap=2.2;
-  const items=[...E].sort((a,b)=>a.t-b.t);
+  const box=$("#swarm");const avail=box.parentElement.clientWidth;
+  vertical=avail<640;
+  const R={1:6.5,2:9,3:12};const gap=2.2;
+  const items=[...E].sort((a,b)=>a.t-b.t||((b.imp||1)-(a.imp||1)));
+  let W,H,L,pad=24,gut=0,cross;
+  if(!vertical){W=avail;L=W-2*pad;}else{W=avail;gut=44;L=760;}
+  const tp=t=>pad+(t-T0)/(T1-T0)*L;
   const placed=[];
-  items.forEach(e=>{const r=R[e.imp||1],x=xs(e.t);let y=0;
-    for(let k=0;k<600;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*2;let ok=true;
-      for(const p of placed){const dx=p.x-x,dy=p.y-off,rr=p.r+r+gap;if(dx*dx+dy*dy<rr*rr){ok=false;break;}}
-      if(ok){y=off;break;}}
-    placed.push({x,y,r,e});});
-  const ext=Math.max(60,...placed.map(p=>Math.abs(p.y)+p.r));
-  const annH=96,axisH=30,H=annH+ext*2+axisH+8,mid=annH+ext+4;
+  const maxC=vertical?(W-gut)/2-14:1e9;
+  items.forEach(e=>{const r=R[e.imp||1];let a=tp(e.t),o=0,done=false;
+    for(let s=0;s<40&&!done;s++){
+      for(let k=0;k<800;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*1.5;if(Math.abs(off)+r>maxC)break;let ok=true;
+        for(const p of placed){const da=p.a-a,db=p.o-off,rr=p.r+r+gap;if(da*da+db*db<rr*rr){ok=false;break;}}
+        if(ok){o=off;done=true;break;}}
+      if(!done)a+=3;}
+    placed.push({a,o,r,e});});
+  const spread=Math.max(40,...placed.map(p=>Math.abs(p.o)+p.r));
+  let svg="";
+  if(!vertical){
+    const top=14,axisH=34;H=top+spread*2+axisH;const mid=top+spread;
+    placed.forEach(p=>{p.x=p.a;p.y=mid+p.o;});
+    let cum=0,path=`M${pad},${H-axisH}`,py=H-axisH;const yTop=top,yBot=H-axisH;
+    items.filter(e=>!e.ctx).forEach(e=>{cum++;const x=tp(e.t),y=yBot-(cum/real.length)*(yBot-yTop);path+=` L${x.toFixed(1)},${py.toFixed(1)} L${x.toFixed(1)},${y.toFixed(1)}`;py=y;});
+    const xEnd=tp(Date.parse("2026-12-31"));path+=` L${xEnd},${py.toFixed(1)}`;
+    svg+=`<path class="cuma" d="${path} L${xEnd},${yBot} Z"/><path class="cuml" d="${path}"/><text class="cumt" x="${xEnd-6}" y="${Math.max(py-8,yTop+10)}" text-anchor="end">${real.length} total</text>`;
+    for(let y=2023;y<=2027;y++){const x=tp(Date.parse(y+"-01-01"));svg+=`<line class="grid" x1="${x}" x2="${x}" y1="${top-6}" y2="${H-axisH+6}"/>`;if(y<2027)svg+=`<text class="yr" x="${tp(Date.parse(y+"-07-01"))}" y="${H-11}" text-anchor="middle">${y}</text>`;}
+  }else{
+    const mid=gut+(W-gut)/2;H=L+pad*2;
+    placed.forEach(p=>{p.x=mid+p.o;p.y=p.a;});
+    for(let y=2023;y<=2027;y++){const yy=tp(Date.parse(y+"-01-01"));svg+=`<line class="grid" x1="12" x2="${W-12}" y1="${yy}" y2="${yy}"/>`;if(y<2027)svg+=`<text class="yr" x="16" y="${yy+18}">${y}</text>`;}
+  }
   box.style.width=W+"px";box.style.height=H+"px";
-  /* cumulative line */
-  let cum=0;const pts=[[pad,H-axisH]];items.filter(e=>!e.ctx).forEach(e=>{cum++;pts.push([xs(e.t),0]);pts[pts.length-1].c=cum;});
-  const maxC=cum,yTop=annH+6,yBot=H-axisH;
-  let path=`M${pad},${yBot}`;let prevY=yBot;
-  pts.slice(1).forEach(p=>{const y=yBot-(p.c/maxC)*(yBot-yTop);path+=` L${p[0].toFixed(1)},${prevY.toFixed(1)} L${p[0].toFixed(1)},${y.toFixed(1)}`;prevY=y;});
-  const xEnd=xs(Date.parse("2026-12-31"));path+=` L${xEnd},${prevY.toFixed(1)}`;
-  const area=path+` L${xEnd},${yBot} Z`;
-  let svg=`<svg class="bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
-  for(let y=2023;y<=2027;y++){const x=xs(Date.parse(y+"-01-01"));svg+=`<line class="grid" x1="${x}" x2="${x}" y1="${annH-6}" y2="${H-axisH+6}"/>`;if(y<2027)svg+=`<text class="yr" x="${xs(Date.parse(y+"-07-01"))}" y="${H-10}" text-anchor="middle">${y}</text>`;}
-  svg+=`<path class="cum" d="${area}" style="stroke:none"/><path class="cum" d="${path}" style="fill:none"/>`;
-  svg+=`<text class="cumt" x="${xEnd-4}" y="${Math.max(prevY-8,yTop+4)}" text-anchor="end">${maxC} total</text></svg>`;
-  box.innerHTML=svg;
-  /* annotations: two rows, avoid overlaps */
-  const rows=[[],[],[],[]];
-  placed.filter(p=>p.e.lab).reverse().forEach(p=>{const w=p.e.lab.length*6.7+12;
-    const lx=Math.min(Math.max(p.x,w/2+4),W-w/2-4);
-    const row=rows.findIndex(rw=>rw.every(o=>Math.abs(o.x-lx)>(w+o.w)/2+8));
-    if(row<0)return;rows[row].push({x:lx,w});
-    const top=4+row*22;const a=document.createElement("div");a.className="ann";a.style.left=lx+"px";a.style.top=top+"px";a.textContent=p.e.lab;box.appendChild(a);
-    const l=document.createElement("div");l.className="ann-line";l.style.left=p.x+"px";l.style.top=(top+18)+"px";l.style.height=Math.max(0,mid+p.y-p.r-(top+18)-2)+"px";box.appendChild(l);});
-  /* dots */
-  placed.forEach((p,i)=>{const b=document.createElement("button");b.className="dot"+(p.e.ctx?" ctx":"");b.style.setProperty("--c",col(p.e.p));
-    b.style.left=p.x+"px";b.style.top=(mid+p.y)+"px";b.style.width=b.style.height=(p.r*2)+"px";b.dataset.i=i;b.dataset.id=p.e.id;
+  box.innerHTML=`<svg class="bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>`;
+  placed.forEach(p=>{const b=document.createElement("button");b.className="dot"+(p.e.ctx?" ctx":"");b.style.setProperty("--c",col(p.e.p));
+    b.style.left=p.x+"px";b.style.top=p.y+"px";b.style.width=b.style.height=(p.r*2)+"px";b.dataset.id=p.e.id;
+    if(p.e.ms)b.textContent=p.e.ms;
     b.setAttribute("aria-label",`${fmt(p.e.d,true)}: ${p.e.nm}. ${p.e.title}`);
     bindPop(b,()=>popFor(p.e));box.appendChild(b);});
-  if(W>avail)scroller.scrollLeft=W;
-  swarmBuilt=true;
 }
-function animateSwarm(){const box=$("#swarm");const dots=[...box.querySelectorAll(".dot")];box.classList.remove("on");
-  dots.forEach(d=>d.classList.remove("in"));
+let played=false;
+function animateSwarm(){const dots=[...document.querySelectorAll("#swarm .dot")];dots.forEach(d=>d.classList.remove("in"));
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  dots.forEach((d,i)=>{if(rm){d.classList.add("in");return;}setTimeout(()=>d.classList.add("in"),120+i*32);});
-  setTimeout(()=>box.classList.add("on"),rm?0:120+dots.length*32);}
-$("#legend").innerHTML=["quit","warn","pause","letter","action"].map(t=>`<span><i style="--c:${col(t)}"></i>${TYPES[t].label}</span>`).join("")+`<span><i class="hollow" style="--c:var(--context)"></i>Background event</span>`;
+  const order=[...dots].sort((a,b)=>E[+a.dataset.id.slice(1)].t-E[+b.dataset.id.slice(1)].t);
+  order.forEach((d,i)=>{if(rm){d.classList.add("in");return;}setTimeout(()=>d.classList.add("in"),80+i*28);});}
+$("#legend").innerHTML=["quit","warn","pause","letter","action"].map(t=>`<span><i style="--c:${col(t)}"></i>${TYPES[t].label}</span>`).join("")+`<span><i class="hollow" style="--c:var(--context)"></i>Background</span>`;
 $("#replay").onclick=()=>{hidePop();animateSwarm();};
+$("#keys").innerHTML=MS.map(e=>`<li><button class="key" data-id="${e.id}" style="--c:${col(e.p)}"><span class="n${e.ctx?" ctx":""}">${e.ms}</span><span class="t">${esc(e.lab)}</span><span class="d">${MON[+e.d.slice(5,7)-1]} ${e.y}</span></button></li>`).join("");
+document.querySelectorAll(".key").forEach(k=>{const e=E[+k.dataset.id.slice(1)];
+  const go=()=>{const d=document.querySelector(`#swarm .dot[data-id="${e.id}"]`);const r=d.getBoundingClientRect();
+    if(r.top<70||r.bottom>innerHeight-20){d.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>openOn(d,()=>popFor(e)),420);}else openOn(d,()=>popFor(e));
+    document.querySelectorAll(".key.act").forEach(x=>x.classList.remove("act"));k.classList.add("act");};
+  k.addEventListener("click",ev=>{ev.stopPropagation();go();});
+  if(HOVER){k.addEventListener("mouseenter",()=>{const d=document.querySelector(`#swarm .dot[data-id="${e.id}"]`);const r=d.getBoundingClientRect();if(r.top>64&&r.bottom<innerHeight)openOn(d,()=>popFor(e));});k.addEventListener("mouseleave",laterHide);}
+});
 buildSwarm();
-let played=false;new IntersectionObserver(([en])=>{if(en.isIntersecting&&!played){played=true;animateSwarm();}},{threshold:.25}).observe($("#swarm"));
-let rT;let lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<4)return;lastW=innerWidth;clearTimeout(rT);rT=setTimeout(()=>{hidePop();buildSwarm();if(played){$("#swarm").querySelectorAll(".dot").forEach(d=>d.classList.add("in"));$("#swarm").classList.add("on");}},150);});
+$("#fn").textContent=vertical?"Time runs top to bottom. Numbered dots are the key moments listed above.":"Numbered dots are the key moments listed above. The shaded line is the running total.";
+new IntersectionObserver(([en])=>{if(en.isIntersecting&&!played){played=true;animateSwarm();}},{threshold:.2}).observe($("#swarm"));
+let rT,lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<4)return;lastW=innerWidth;clearTimeout(rT);rT=setTimeout(()=>{hidePop();buildSwarm();
+  $("#fn").textContent=vertical?"Time runs top to bottom. Numbered dots are the key moments listed above.":"Numbered dots are the key moments listed above. The shaded line is the running total.";
+  if(played)document.querySelectorAll("#swarm .dot").forEach(d=>d.classList.add("in"));render();},150);});
 
 /* ===================== WHY ===================== */
-const ico={
- lab:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>`,
- money:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h5v5"/><path d="M21 4 13 12"/><path d="M11 20H5a2 2 0 0 1-2-2V7"/><path d="M7 16l3-3 2 2"/></svg>`,
- brake:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>`};
 const why=[
- {c:"var(--warn)",i:ico.lab,h:"The bosses say it too",p:`The heads of AI at <b>OpenAI, Anthropic, Google DeepMind, xAI, Microsoft and Meta</b> have all warned about losing control of the technology they are building, or backed slowing it down.`,f:ceos},
- {c:"var(--quit)",i:ico.money,h:"Some paid to say it",p:`<b>${quitters.size} people</b> have left AI labs and gone public with their concerns. Daniel Kokotajlo risked about $2 million in equity to keep speaking; Jacob Coxon walked away before his shares vested.`,f:["Jacob Coxon","Vie McCoy","Joe Benton","Mrinank Sharma","Jan Leike","Daniel Kokotajlo","Josh Engels"]},
- {c:"var(--pause)",i:ico.brake,h:"They're asking for brakes",p:`More than <b>1,100 lab employees</b> asked the US government for a way to slow AI down. Bills to pause it are now in Congress, and the CEO of Anthropic says he'd back a global, verifiable pause if China joined.`,f:["Dario Amodei","Bernie Sanders","Jaan Tallinn","Geoffrey Hinton","Yoshua Bengio","Stuart Russell"]}
+ {c:"var(--warn)",big:ceos.length,h:"The heads of the labs say it too",p:`The leaders of AI at <b>OpenAI, Anthropic, Google DeepMind, xAI, Microsoft and Meta</b> have all warned about losing control of what they are building, or backed slowing it down.`,f:ceos},
+ {c:"var(--quit)",big:quitters.size,h:"Some gave up their jobs to say it",p:`People have left the top labs and gone public. Daniel Kokotajlo risked about $2 million in equity to keep speaking; Jacob Coxon walked away before his shares vested.`,f:["Jacob Coxon","Vie McCoy","Joe Benton","Mrinank Sharma","Jan Leike","Daniel Kokotajlo","Josh Engels"]},
+ {c:"var(--pause)",big:"1,100+",h:"Lab staff are asking for brakes",p:`Employees of the top labs asked the US government for a way to slow AI down. Bills to pause it are in Congress, and Anthropic's CEO says he'd back a global, verifiable pause if China joined.`,f:["Dario Amodei","Bernie Sanders","Jaan Tallinn","Geoffrey Hinton","Yoshua Bengio","Stuart Russell"]}
 ];
-$("#why").innerHTML=why.map(w=>`<div class="wcard" style="--c:${w.c}"><span class="ico">${w.i}</span><h3>${w.h}</h3><p>${w.p}</p><div class="faces-mini">${w.f.map(n=>`<span class="av" title="${esc(n)}" style="--o:${orgOf(n)}">${ini(n)}</span>`).join("")}</div></div>`).join("");
+$("#why").innerHTML=why.map(w=>`<div class="panel wcard" style="--c:${w.c}"><div class="big">${w.big}</div><h3>${w.h}</h3><p>${w.p}</p><div class="mini">${w.f.map(n=>av(n,28,10.5)).join("")}</div></div>`).join("");
 
 /* ===================== WALL ===================== */
 function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
+const mainEntry=n=>{const l=entriesOf(n);return l.find(x=>x.people.length===1)||l[0];};
 $("#wall").innerHTML=GROUPS.map(([g,h,p])=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
- return `<div class="grp"><h3>${h}<span>${names.length}</span></h3><p>${p}</p><div class="faces">${names.map(n=>{const last=entriesOf(n)[0];
-  const solo=entriesOf(n).find(e=>e.people.length===1)||last;
-  return `<button class="face" data-n="${esc(n)}" style="--c:${col(solo.p)}"><span class="av" style="--o:${orgOf(n)}">${ini(n)}<i class="badge"></i></span><small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></div>`;}).join("");
-document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=list.find(x=>x.people.length===1)||list[0];
-  const extra=`<p class="pb" style="margin-top:8px"><b style="color:var(--ink)">${esc(n)}</b> · ${esc(PEOPLE[n][1])} · ${list.length} entr${list.length===1?"y":"ies"} <button class="more" data-person="${esc(n)}" style="margin-left:6px">See all</button></p>`;
+ return `<div class="panel grp"><h3>${h}<span>${names.length}</span></h3><p>${p}</p><div class="faces">${names.map(n=>{const e=mainEntry(n);
+  return `<button class="face" data-n="${esc(n)}" style="--c:${col(e.p)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}">${av(n,46,14.5,col(e.p))}<small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></div>`;}).join("");
+document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=mainEntry(n);
+  const extra=list.length>1?`<p class="pb" style="margin-top:8px">${list.length} entries for ${esc(n.split(" ")[0])}. <button class="more" data-person="${esc(n)}" style="margin-left:4px">See all</button></p>`:"";
   return popFor(e,extra);});});
 
 /* ===================== TIMELINE ===================== */
 const st={type:"all",roles:new Set(),q:"",newest:true};
-$("#types").innerHTML=[["all","All"],["quit","Quit"],["warn","Warnings"],["pause","Pause / slowdown"],["letter","Open letters"],["action","Actions"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("#types").innerHTML=[["all","All"],["quit","Quit"],["warn","Warnings"],["pause","Pause / slowdown"],["letter","Letters"],["action","Actions"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${k!=="all"?`<i style="--c:${col(k)}"></i>`:""}${l}</button>`).join("");
 $("#roles").innerHTML=Object.entries(ROLES).map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("");
 $("#types").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;st.type=b.dataset.k;syncCtl();render();};
 $("#roles").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.k;st.roles.has(k)?st.roles.delete(k):st.roles.add(k);syncCtl();render();};
@@ -725,22 +768,22 @@ function list(){return E.filter(e=>{
   if(e.ctx){if(st.type!=="all"||st.roles.size)return false;}
   else{if(st.type!=="all"&&!e.types.includes(st.type))return false;if(st.roles.size&&!e.roles.some(r=>st.roles.has(r)))return false;}
   if(st.q&&!st.q.split(/\s+/).every(w=>e.s.includes(w)))return false;return true;}).sort((a,b)=>st.newest?b.t-a.t:a.t-b.t);}
-function card(e){const c=col(e.p);const ps=e.people.slice(0,3),more=e.people.length-ps.length;
- const av=e.ctx||!e.people.length?`<span class="cicon">${info}</span>`:`<div class="avs">${ps.map(n=>`<span class="av" title="${esc(n)}" style="--o:${orgOf(n)}">${ini(n)}</span>`).join("")}${more>0?`<span class="av more">+${more}</span>`:""}</div>`;
- return `<article class="item${e.ctx?" ctx":""}" id="${e.id}" style="--c:${c}"><span class="pin"></span><div class="card">
-  <div class="top">${av}<div class="who"><div class="name">${esc(e.nm)}</div><div class="role">${esc(e.role)}</div></div><time class="date" datetime="${e.d}">${fmt(e.d)}</time></div>
-  <h3 class="title">${esc(e.title)}</h3><p class="body">${esc(e.body)}</p>
+function row(e){const c=col(e.p);const ps=e.people.slice(0,3),more=e.people.length-ps.length;
+ const a=e.ctx||!e.people.length?`<span class="cic">${info}</span>`:`<div class="avs">${ps.map(n=>av(n,30,11)).join("")}${more>0?`<span class="av more" style="width:30px;height:30px">+${more}</span>`:""}</div>`;
+ return `<article class="it${e.ctx?" ctx":""}" id="${e.id}" style="--c:${c}">
+  <time class="dt" datetime="${e.d}">${fmt(e.d)}</time>
+  <div><div class="who">${a}<div><div class="nm">${esc(e.nm)}</div><div class="rl">${esc(e.role)}</div></div></div>
+  <h4>${esc(e.title)}</h4><p>${esc(e.body)}</p>
   ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:""}${e.names?`<div class="names">${e.names}</div>`:""}${e.note?`<div class="note">ⓘ ${esc(e.note)}</div>`:""}
-  <div class="foot">${e.types.map(t=>`<span class="tag" style="--tc:${col(t)}">${TYPES[t].long||TYPES[t].label}</span>`).join("")}<a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ${ext}</a></div>
- </div></article>`;}
-function render(){const L=list();const n=L.filter(e=>!e.ctx).length;$("#count").textContent=`${n} statement${n===1?"":"s"}`;
- /* dim the swarm to match */
+  <div class="ft">${tmarks(e)}<a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ${ext}</a></div></div>
+ </article>`;}
+function render(){const L=list();const n=L.filter(e=>!e.ctx).length;$("#count").textContent=`${n} of ${real.length} statements`;
  const ids=new Set(L.map(e=>e.id));const filtered=st.type!=="all"||st.roles.size||st.q;const sw=$("#swarm");sw.classList.toggle("dim",!!filtered);
  sw.querySelectorAll(".dot").forEach(d=>d.classList.toggle("match",ids.has(d.dataset.id)));
  if(!L.length){$("#tl").innerHTML=`<div class="empty"><b>No matches</b>Try a different name, lab or filter.<br><button id="rst">Clear filters</button></div>`;$("#rst").onclick=resetAll;return;}
- const ys=[...new Set(L.map(e=>e.y))];
- $("#tl").innerHTML=ys.map(y=>{const it=L.filter(e=>e.y===y),c=it.filter(e=>!e.ctx).length;
-  return `<section class="year" aria-label="${y}"><div class="ylab">${y}<small>${c} statement${c===1?"":"s"}</small></div><div class="items">${it.map(card).join("")}</div></section>`;}).join("");}
+ const ms=[...new Set(L.map(e=>e.ym))];
+ $("#tl").innerHTML=ms.map(m=>{const it=L.filter(e=>e.ym===m),c=it.filter(e=>!e.ctx).length;
+  return `<section class="month"><h3 class="mh">${MONL[+m.slice(5)-1]} ${m.slice(0,4)}<span>${c?c+" statement"+(c===1?"":"s"):"Background"}</span></h3><div class="panel list">${it.map(row).join("")}</div></section>`;}).join("");}
 function goTo(id){let el=document.getElementById(id);if(!el){resetAll();el=document.getElementById(id);}
  el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
 new IntersectionObserver(([en])=>$("#controls").classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-53px 0px 0px 0px"}).observe($("#controls"));
