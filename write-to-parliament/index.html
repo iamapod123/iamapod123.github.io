@@ -10,9 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michaelbraden.ca/write-to-parliament/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#FBF8EE">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--paper:#FBF8EE;--card:#FFFFFF;--ink:#1B1712;--ink2:#5F574D;--hair:#E3DCCB;--rule:#CFC6B1;--orange:#FF9416;--deep:#C2570A;--peach:#FFE7C7;--soft:#F3EEE1;
  --serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -190,12 +191,80 @@ footer p{max-width:62ch}
 #loading p{color:var(--ink2)}
 @media(max-width:520px){body{font-size:16px}.hero{padding:26px 0 16px}.ad{grid-template-columns:1fr;gap:0}.logo span{display:none}nav{gap:14px}nav a{font-size:14.5px}}
 @media print{header,nav,footer,.row,.stepper{display:none!important}body{background:#fff}.letter{border:0;padding:0}}
+
+/* ---- michaelbraden.ca tools: shared theme (same in every tool) ---- */
+:root{--mb-bg:light-dark(#fbfbfd,#000);--mb-bg2:light-dark(#f5f5f7,#0d0d0e);--mb-ink:light-dark(#1d1d1f,#f5f5f7);--mb-ink2:light-dark(#424245,#d2d2d7);--mb-mut:light-dark(#6e6e73,#a1a1a6);--mb-card:light-dark(#fff,#1c1c1e);--mb-card2:light-dark(#fff,#161617);--mb-fill:light-dark(#f2f2f5,#2c2c2e);--mb-line:light-dark(#e3e3e8,#2c2c2e);--mb-line2:light-dark(#d2d2d7,#3a3a3c);--mb-acc:light-dark(#0071e3,#2997ff);--mb-grad:linear-gradient(92deg,light-dark(#e0352b,#ff5a4f),light-dark(#8e44c9,#c77dff) 55%,light-dark(#0071e3,#2997ff));--mb-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--mb-display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+:root:root:root{color-scheme:light dark}
+:root:root:root[data-theme=light]{color-scheme:light}
+:root:root:root[data-theme=dark]{color-scheme:dark}
+.mb-r{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.mb-home{font:500 14px/1 var(--mb-font);color:var(--mb-ink2)!important;white-space:nowrap;text-decoration:none!important;padding:8px 6px;letter-spacing:-.01em}
+.mb-home:hover{color:var(--mb-ink)!important}
+.mb-s{display:none}
+.mb-tg{border:0;background:transparent;width:32px;height:32px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;color:var(--mb-ink2);padding:0;flex:none}
+.mb-tg:hover{background:var(--mb-fill)}
+@media (max-width:640px){.mb-l{display:none}.mb-s{display:inline}}
+
+/* map this tool onto the shared theme */
+:root:root:root{--paper:var(--mb-bg);--card:var(--mb-card);--ink:var(--mb-ink);--ink2:var(--mb-mut);--hair:var(--mb-line);--rule:var(--mb-line2);--orange:var(--mb-acc);--deep:var(--mb-acc);--peach:color-mix(in srgb,var(--mb-acc) 16%,transparent);--soft:var(--mb-fill);
+ --serif:var(--mb-display);--sans:var(--mb-font);--letter:'Newsreader',Georgia,'Times New Roman',serif;--ok:light-dark(#1a8f47,#30d158)}
+body{font-family:var(--mb-font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:var(--mb-acc);text-decoration:none}a:hover{color:var(--mb-acc);text-decoration:underline}
+h1,h2,h3{font-family:var(--mb-display);font-weight:700;letter-spacing:-.03em}
+h1{letter-spacing:-.04em;line-height:1.06}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--mb-acc) 50%,transparent)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--mb-bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--mb-line)}
+.top{min-height:52px;padding-top:4px;padding-bottom:4px;flex-wrap:nowrap}
+.logo{color:var(--mb-ink);text-decoration:none!important}
+.logo svg{width:22px;height:22px}
+.logo b{font:700 15px/1 var(--mb-font);letter-spacing:-.01em}.logo b i{color:inherit}
+.logo span{font-size:15px;font-weight:600;color:var(--mb-ink);border-left:1px solid var(--mb-line2)}
+nav{margin-left:auto}
+nav a{font-weight:500;font-size:14px;color:var(--mb-ink2);border-bottom:0;padding:6px 10px;border-radius:999px}
+nav a:hover{text-decoration:none;color:var(--mb-ink)}
+nav a[aria-current=page]{background:var(--mb-fill);color:var(--mb-ink)}
+.hero .sub{font-family:var(--mb-font);font-size:1.2rem;letter-spacing:-.015em}
+.stepper b,.ad-n,.joblist li::before{font-family:var(--mb-display);font-weight:700}
+input,select,textarea{border:1px solid var(--mb-line2);border-radius:12px;background:var(--mb-card)}
+input:focus,select:focus,textarea:focus{border-color:var(--mb-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--mb-acc) 16%,transparent)}
+textarea.body,.lt-body,#bv-body,pre.mail,blockquote{font-family:var(--letter)}
+.status.warn{color:light-dark(#9a3d00,#ffa53a)}
+.pill{border-radius:999px;border:1px solid var(--mb-line2);font:600 15px/1.2 var(--mb-font)}
+.pill:hover{background:var(--mb-fill)}
+.pill-ink{background:var(--mb-ink);border-color:var(--mb-ink);color:var(--mb-bg)}.pill-ink:hover{background:var(--mb-ink);opacity:.88;color:var(--mb-bg)}
+.pill-orange{background:var(--mb-acc);border-color:var(--mb-acc);color:#fff}.pill-orange:hover{background:var(--mb-acc);color:#fff;filter:brightness(1.08)}
+.pill-soft{border-color:var(--mb-line2)}
+.pill:disabled{background:var(--mb-fill);border-color:var(--mb-fill);color:var(--mb-mut)}
+.copied{color:var(--ok)}
+.chip{border-radius:999px;border:1px solid var(--mb-line2);font:500 15px var(--mb-font)}
+.chip[aria-pressed=true]{background:var(--mb-ink);border-color:var(--mb-ink);color:var(--mb-bg)}
+.rolecard{border-top:1px solid var(--mb-line2)}
+.letter{background:var(--mb-card);border:1px solid var(--mb-line);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+pre.mail{border-radius:12px}
+.joblist li.is-done::before{color:var(--ok)}
+.check input{accent-color:var(--mb-acc)}
+.donebox{border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent);border-radius:16px}
+.bigview,.bigview .bv-top{background:var(--mb-bg)}
+.own{background:var(--mb-acc);color:#fff;border-radius:999px;box-shadow:none;font-weight:600}.own:hover{background:var(--mb-acc);filter:brightness(1.08)}
+.pick2{border-top:1px solid var(--mb-line2)}
+.pick.join h2::after{background:var(--mb-acc)}
+.qr{background:#fff;border-radius:12px}
+table.stack th{border-bottom:1px solid var(--mb-line2)}
+footer .mark{font:700 15px var(--mb-font)}
+.role .hd{border-bottom:1px solid var(--mb-line2)}
+header .wrap{max-width:1080px}
+.logo span,nav a{white-space:nowrap}
+nav{gap:2px}
+@media(max-width:760px){.logo b{display:none}.logo span{border-left:0;padding-left:0}}
+@media(max-width:520px){.logo span{display:none}nav a{padding:6px 8px;font-size:13.5px}.top{gap:8px}}
+@media(max-width:380px){.mb-home{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
  <a class="logo" href="#go" aria-label="PauseAI Write to Parliament home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF9416"/><rect x="12.5" y="11" width="5" height="18" rx="2.2" fill="#17130E"/><rect x="22.5" y="11" width="5" height="18" rx="2.2" fill="#17130E"/></svg><b>PAUSE<i>AI</i></b><span>Write to Parliament</span></a>
  <nav aria-label="How are you writing?"><a href="#solo" id="nav-solo">As an individual</a><a href="#plan" id="nav-group">As a group</a></nav>
+ <span class="mb-r"><a class="mb-home" href="https://michaelbraden.ca/"><span class="mb-l">michaelbraden.ca</span><span class="mb-s">Home</span></a><button class="mb-tg" type="button" aria-label="Switch light or dark mode" onclick="mbToggle()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></span>
 </div></header>
 <main class="wrap">
 <div id="loading" class="hero"><p>Loading…</p></div>
@@ -625,5 +694,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const[k,c]of Object.entrie
  .catch(()=>{$('#loading').innerHTML='<p>The page didn\'t load. Reload it; if it persists, find your MP on <a href="https://www.ourcommons.ca/members/en" target="_blank" rel="noopener">ourcommons.ca</a>.</p>'});
 }
 </script>
+<script>function mbToggle(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}try{window.dispatchEvent(new Event("mbtheme"))}catch(e){}}</script>
 </body>
 </html>

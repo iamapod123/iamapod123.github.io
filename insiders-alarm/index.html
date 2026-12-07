@@ -14,15 +14,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 /* VOICE calm, factual, serious. Apple clarity, Stripe precision.
    IDEA every dot is a person who sounded the alarm; the pile grows as the danger grows.
    COLOUR neutral greys carry structure; five type colours carry meaning and nothing else. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fbfbfd,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#d2d2d7);--mut:light-dark(#6e6e73,#a1a1a6);--mut2:light-dark(#86868b,#86868b);
-  --card:light-dark(#fff,#161617);--card2:light-dark(#f8f8fa,#111112);--line:light-dark(#e8e8ed,#262628);--line2:light-dark(#d2d2d7,#3a3a3c);--fill:light-dark(#f2f2f5,#232325);
+  --card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f8f8fa,#161617);--line:light-dark(#e3e3e8,#2c2c2e);--line2:light-dark(#d2d2d7,#3a3a3c);--fill:light-dark(#f2f2f5,#2c2c2e);
   --av:light-dark(#e8e8ed,#2c2c2e);--avt:light-dark(#3a3a3c,#e5e5ea);
-  --acc:light-dark(#0066cc,#2997ff);
+  --acc:light-dark(#0071e3,#2997ff);
   --quit:light-dark(#e0352b,#ff5a4f);--warn:light-dark(#8e44c9,#c77dff);--pause:light-dark(#d97706,#ffa53a);--letter:light-dark(#0a6fd6,#4ba3ff);--action:light-dark(#1a8f47,#3ad06b);--context:light-dark(#8e8e93,#8e8e93);
   --sh:light-dark(0 1px 1px rgba(0,0,0,.03),none);--sh2:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(255,255,255,0));
   --pop:light-dark(rgba(255,255,255,.94),rgba(28,28,30,.94));--popsh:light-dark(0 24px 60px -16px rgba(0,0,0,.25),0 24px 60px -16px rgba(0,0,0,.9));
@@ -81,7 +82,7 @@ section.first{padding:6px 0 0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--quit)}
 h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:18px 0 20px;max-width:13.5ch}
-h1 em{font-style:normal;background:linear-gradient(95deg,var(--quit) 0%,var(--warn) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;background:linear-gradient(92deg,light-dark(#e0352b,#ff5a4f),light-dark(#8e44c9,#c77dff) 55%,light-dark(#0071e3,#2997ff));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(19px,2.2vw,22px);line-height:1.42;color:var(--mut);max-width:40ch;margin:0;letter-spacing:-.017em}
 .lede b{color:var(--ink);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -675,8 +676,8 @@ const real=E.filter(e=>!e.ctx);
 const MS=E.filter(e=>e.lab).sort((a,b)=>a.t-b.t);MS.forEach((e,i)=>e.ms=i+1);
 
 /* theme */
-function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("insiders-theme",t)}catch(_){}}
-(()=>{let t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("insiders-theme")}catch(_){}}if(t)document.documentElement.setAttribute("data-theme",t);})();
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("iamapod-theme",t)}catch(_){}}
+(()=>{let t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("iamapod-theme")}catch(_){}}if(t)document.documentElement.setAttribute("data-theme",t);})();
 $("#themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");setTheme(cur==="dark"?"light":"dark");};
 
 /* ===================== NUMBERS ===================== */
