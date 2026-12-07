@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insiders Sounding the Alarm</title>
+<meta name="description" content="The CEOs, researchers, investors and pioneers of AI who have quit, warned of extinction, or called for a pause, 2023 to today. Every entry dated and sourced.">
+<meta property="og:title" content="Insiders Sounding the Alarm">
+<meta property="og:description" content="The people building AI are warning it could end in catastrophe, and some are quitting. Every warning, resignation and pause call since 2023, sourced.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, factual, serious; Apple product page clarity
+   IDEA every dot is a person who sounded the alarm; the swarm grows as the danger grows
+   COLOUR white / black, ink #1d1d1f; red quit, purple warning, orange pause, blue letter, green action */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbfd,#000);--bg2:light-dark(#f5f5f7,#0d0d0e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--mut2:light-dark(#86868b,#8e8e93);
+  --card:light-dark(#fff,#1c1c1e);--card2:light-dark(#fbfbfd,#161618);--line:light-dark(#e3e3e8,#2c2c2e);--line2:light-dark(#d2d2d7,#3a3a3c);--fill:light-dark(#f0f0f3,#2c2c2e);
+  --acc:light-dark(#0071e3,#2997ff);
+  --quit:light-dark(#e0352b,#ff5a4f);--warn:light-dark(#9b45d1,#c77dff);--pause:light-dark(#e07b00,#ffa53a);--letter:light-dark(#0a72e0,#4ba3ff);--action:light-dark(#1f9d4c,#3ad06b);--context:light-dark(#8e8e93,#8e8e93);
+  --shadow:light-dark(0 1px 2px rgba(0,0,0,.04),none);--shadow2:light-dark(0 4px 10px rgba(0,0,0,.04),none);
+  --pop:light-dark(rgba(255,255,255,.92),rgba(30,30,32,.92));--popshadow:light-dark(0 20px 50px -12px rgba(0,0,0,.28),0 20px 50px -12px rgba(0,0,0,.8));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.logo{font-weight:600;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--quit);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--quit) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nav .sp{flex:1}
+.nav a.lnk{font-size:14px;white-space:nowrap}
+.nav a.lnk.hide-s{display:inline}
+.l-short{display:none}
+.tbtn{border:1px solid var(--line);background:var(--card);width:32px;height:32px;border-radius:999px;display:grid;place-items:center;cursor:pointer;flex:none}
+.tbtn svg{width:15px;height:15px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 30px;overflow:hidden}
+.mesh{position:absolute;inset:-30% -10% auto -10%;height:120%;background:radial-gradient(40% 50% at 18% 30%,color-mix(in srgb,var(--quit) 16%,transparent),transparent 70%),radial-gradient(40% 50% at 82% 20%,color-mix(in srgb,var(--warn) 16%,transparent),transparent 70%),radial-gradient(40% 40% at 60% 80%,color-mix(in srgb,var(--pause) 12%,transparent),transparent 70%);filter:blur(10px);pointer-events:none;opacity:.9}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:var(--shadow)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--quit)}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:20px 0 18px;max-width:14ch}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--quit),var(--warn) 55%,var(--letter));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(19px,2.3vw,23px);line-height:1.38;color:var(--mut);max-width:44ch;margin:0;letter-spacing:-.018em}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:var(--shadow2)}
+.stat b{display:block;font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:14px;color:var(--mut);margin-top:8px;line-height:1.3}
+.stat.hot b{color:var(--quit)}
+
+/* sections */
+section.blk{padding:56px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:0 0 8px}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:0 0 10px;max-width:22ch}
+.sub{font-size:18px;color:var(--mut);margin:0 0 24px;max-width:60ch;line-height:1.45}
+
+/* swarm */
+.swarm-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow2);padding:18px 0 12px;position:relative}
+.swarm-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0 20px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.legend i.hollow{background:transparent;border:2px solid var(--c)}
+.hint{margin-left:auto;font-size:13px;color:var(--mut2);display:flex;align-items:center;gap:6px}
+.replay{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500;cursor:pointer;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+.replay svg{width:13px;height:13px}
+.swarm-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.swarm{position:relative;margin:0 auto}
+.swarm svg.bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.swarm .yr{font-size:12px;font-weight:600;fill:var(--mut2);font-family:inherit}
+.swarm .grid{stroke:var(--line);stroke-width:1}
+.swarm .cum{fill:color-mix(in srgb,var(--quit) 7%,transparent);stroke:color-mix(in srgb,var(--quit) 45%,transparent);stroke-width:1.5}
+.swarm .cumt{font-size:11.5px;font-weight:600;fill:color-mix(in srgb,var(--quit) 80%,var(--ink))}
+.ann{position:absolute;z-index:2;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .5s;background:var(--card);padding:1px 5px;border-radius:6px;line-height:18px}
+.ann small{display:block;font-weight:500;color:var(--mut2);font-size:11px;text-align:center}
+.ann-line{position:absolute;z-index:1;width:1px;background:var(--line2);pointer-events:none;opacity:0;transition:opacity .5s}
+.swarm.on .ann,.swarm.on .ann-line{opacity:1}
+.dot{position:absolute;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1.2),opacity .4s,box-shadow .2s;box-shadow:0 0 0 2px var(--card)}
+.dot.ctx{background:var(--card);box-shadow:inset 0 0 0 2px var(--context),0 0 0 2px var(--card)}
+.dot.in{transform:translate(-50%,-50%) scale(1);opacity:1}
+.dot:hover,.dot:focus-visible,.dot.act{transform:translate(-50%,-50%) scale(1.35);z-index:5;box-shadow:0 0 0 2px var(--card),0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent);outline:none}
+.swarm.dim .dot:not(.match){opacity:.15}
+.foot-note{padding:6px 20px 0;font-size:12.5px;color:var(--mut2)}
+
+/* popover */
+#pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--pop);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--popshadow);padding:14px 16px 12px;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .16s,transform .16s;pointer-events:none;left:0;top:0}
+#pop.show{opacity:1;transform:none;pointer-events:auto}
+#pop .ph{display:flex;gap:10px;align-items:center}
+#pop .pn{font-weight:650;font-size:15.5px;line-height:1.2;letter-spacing:-.02em}
+#pop .pr{font-size:12.5px;color:var(--mut);line-height:1.3;margin-top:1px}
+#pop .pd{margin-left:auto;font-size:12px;font-weight:600;color:var(--mut2);white-space:nowrap;align-self:flex-start}
+#pop .pt{font-size:15px;font-weight:600;line-height:1.32;margin:10px 0 4px;letter-spacing:-.015em}
+#pop .pq{font-size:15px;line-height:1.4;margin:10px 0 4px;padding-left:11px;border-left:3px solid var(--c);font-weight:500}
+#pop .pb{font-size:13.5px;color:var(--mut);line-height:1.45;margin:0}
+#pop .pf{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+#pop .more{margin-left:auto;border:0;background:var(--fill);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+#pop .src{font-size:12.5px;font-weight:600}
+#pop .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--fill);display:none;place-items:center;cursor:pointer;font-size:15px;line-height:1;color:var(--mut)}
+@media (hover:none){#pop .x{display:grid}#pop .pd{margin-right:28px}}
+
+/* why cards */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:10px}
+.wcard .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.wcard .ico svg{width:21px;height:21px}
+.wcard h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:4px 0 0}
+.wcard p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.5}
+.wcard p b{color:var(--ink);font-weight:600}
+.faces-mini{display:flex;margin-top:auto;padding-top:6px}
+.faces-mini .av{width:30px;height:30px;font-size:11px;margin-left:-8px}
+.faces-mini .av:first-child{margin-left:0}
+
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow2)}
+.grp h3{font-size:16px;margin:0 0 2px;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:8px}
+.grp h3 span{color:var(--mut2);font-weight:600;font-variant-numeric:tabular-nums}
+.grp p{margin:0 0 12px;font-size:13.5px;color:var(--mut)}
+.faces{display:flex;flex-wrap:wrap;gap:8px}
+.face{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;text-align:center}
+.face .av{width:48px;height:48px;font-size:15px;transition:transform .25s cubic-bezier(.2,.8,.2,1.2),box-shadow .2s}
+.face:hover .av,.face:focus-visible .av,.face.act .av{transform:scale(1.1);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.face small{font-size:11px;line-height:1.2;color:var(--mut);font-weight:500}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:.01em;background:var(--o);flex:none;position:relative;box-shadow:0 0 0 2px var(--card)}
+.av .badge{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--card)}
+
+/* timeline */
+.controls{position:sticky;top:52px;z-index:20;margin:6px calc(-1 * max(5vw,18px)) 0;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s}
+.controls.stuck{border-bottom-color:var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row+.row{margin-top:8px}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 36px 0 38px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.search svg{position:absolute;left:13px;top:13px;width:16px;height:16px;color:var(--mut2)}
+.search .clr{position:absolute;right:8px;top:9px;width:24px;height:24px;border-radius:50%;border:0;background:var(--fill);cursor:pointer;display:none;place-items:center;color:var(--mut);font-size:14px}
+.search.has .clr{display:grid}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:13px;color:var(--mut2);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tl{padding:8px 0 40px}
+.year{display:grid;grid-template-columns:130px 1fr;gap:0 28px;margin-top:30px}
+.ylab{position:sticky;top:180px;align-self:start;font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.ylab small{display:block;font-size:13px;font-weight:600;color:var(--mut2);letter-spacing:-.005em;margin-top:8px}
+.items{position:relative;padding-left:26px}
+.items::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px}
+.item{position:relative;margin:0 0 14px;scroll-margin-top:200px}
+.item .pin{position:absolute;left:-26px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--c)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:var(--shadow2);transition:box-shadow .3s}
+.item.ctx .card{background:var(--card2);box-shadow:none;border-style:dashed}
+.item.flash .card{animation:flash 1.8s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.top{display:flex;gap:12px;align-items:flex-start}
+.avs{display:flex;flex:none}
+.avs .av{width:42px;height:42px;font-size:14px}
+.avs .av+.av{margin-left:-14px}
+.avs .more{background:var(--fill);color:var(--mut);font-size:12px}
+.cicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--fill);color:var(--mut);flex:none}
+.cicon svg{width:20px;height:20px}
+.who{flex:1}
+.name{font-weight:650;font-size:17px;letter-spacing:-.02em;line-height:1.25}
+.role{font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.date{font-size:13px;font-weight:600;color:var(--mut2);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}
+.title{font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-.022em;margin:12px 0 6px}
+.body{font-size:15.5px;color:var(--mut);line-height:1.5;margin:0}
+blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.45;font-weight:500}
+.names{font-size:13.5px;color:var(--mut);margin-top:10px;line-height:1.45}
+.names b{color:var(--ink);font-weight:600}
+.note{margin-top:10px;font-size:13px;color:var(--mut2)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent)}
+.foot .src{margin-left:auto;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.src svg{width:11px;height:11px}
+.empty{text-align:center;padding:60px 20px;color:var(--mut)}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.empty button{margin-top:14px;border:0;background:var(--acc);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:30px 0 60px;font-size:13.5px;color:var(--mut2);line-height:1.6;margin-top:20px}
+footer p{margin:0 0 10px;max-width:780px}
+footer b{color:var(--mut)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:900px){.why,.wall{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  body{font-size:16px}
+  .nav a.lnk.hide-s{display:none}
+  .l-long{display:none}.l-short{display:inline}
+  .logo{font-size:15px;flex:1}.nav .sp{display:none}
+  .hero{padding:44px 0 18px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .stat{padding:15px 16px 14px;border-radius:18px}
+  .why,.wall{grid-template-columns:1fr}
+  section.blk{padding:44px 0 4px}
+  .hint{margin-left:0;width:100%}
+  .year{grid-template-columns:1fr}
+  .ylab{position:static;font-size:32px;margin-bottom:12px}
+  .ylab small{display:inline;margin-left:8px}
+  .items{padding-left:20px}
+  .items::before{left:3px}
+  .item .pin{left:-21px}
+  .card{padding:16px 16px 14px;border-radius:18px}
+  .title{font-size:17.5px}
+  .body,blockquote{font-size:15px}
+  .controls{position:static;margin-top:0}
+  .count{width:100%;margin-left:0}
+  .face{width:62px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <span class="logo"><i></i>Insiders Sounding the Alarm</span>
+  <span class="sp"></span>
+  <a class="lnk hide-s" href="#timeline">Full timeline</a>
+  <a class="lnk" href="https://michaelbraden.ca/"><span class="l-long">michaelbraden.ca</span><span class="l-short">Home</span></a>
+  <button class="tbtn" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></nav>
+
+<header class="hero">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i></i>Updated December 7, 2026</span>
+    <h1>The people building AI are <em>sounding the alarm.</em></h1>
+    <p class="lede">CEOs, researchers and investors at the world's top AI labs are warning that the technology could <b>slip out of human control</b> — and some are <b>quitting their jobs</b> to say so. Here is every one of them, with what they said and a link to the source.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+<section class="blk" id="swarmSec">
+  <div class="wrap">
+    <p class="kicker">The picture</p>
+    <h2>Three years of warnings, getting louder</h2>
+    <p class="sub" id="swarmSub">Each dot is one person or group going on the record. Hover or tap a dot to see what they said.</p>
+    <div class="swarm-card">
+      <div class="swarm-top">
+        <div class="legend" id="legend"></div>
+        <div class="hint"><button class="replay" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button></div>
+      </div>
+      <div class="swarm-scroll" id="swarmScroll"><div class="swarm" id="swarm"></div></div>
+      <div class="foot-note" id="swarmNote">Bigger dots mark the moments that drew the most attention. The shaded line counts the running total.</div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="kicker">Why it matters</p>
+    <h2>This isn't coming from outsiders</h2>
+    <p class="sub">Warnings about technology usually come from critics. These come from the people who build it, run it and fund it.</p>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="blk" id="people">
+  <div class="wrap">
+    <p class="kicker">Who</p>
+    <h2>Everyone who has spoken up</h2>
+    <p class="sub">Tap a face to see their most recent statement. The small dot shows what they did: quit, warned, or called for a pause.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="blk" id="timeline">
+  <div class="wrap">
+    <p class="kicker">Every entry</p>
+    <h2>The full timeline</h2>
+    <p class="sub">Filter by what happened or who said it, or search for a name or lab. Every card links to its source.</p>
+    <div class="controls" id="controls">
+      <div class="row">
+        <label class="search" id="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search people, labs, quotes" autocomplete="off" aria-label="Search the timeline">
+          <button class="clr" id="clr" type="button" aria-label="Clear search">×</button>
+        </label>
+        <div class="seg" id="types" role="group" aria-label="Filter by what happened"></div>
+      </div>
+      <div class="row">
+        <div class="chips" id="roles" role="group" aria-label="Filter by who"></div>
+        <button class="chip" id="sortBtn" aria-label="Change order">Newest first</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="tl" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>What's included.</b> Public statements since 2023 by people who build, fund or pioneered AI, and a few lawmakers acting on their warnings: resignations in protest, warnings of extinction or catastrophe, and calls for a pause, ban or deliberate slowdown. Dashed cards and hollow dots are background events, not statements.</p>
+  <p><b>Read positions carefully.</b> Not everyone here wants the same thing. Some call for an outright halt; others want only a coordinated or verifiable slowdown, and some lab leaders still oppose pausing alone. Each card states the person's actual position. Short quotes are the person's own words as reported by the linked source.</p>
+  <p>Spot someone missing or a mistake? Get in touch through <a href="https://michaelbraden.ca/">michaelbraden.ca</a>.</p>
+</div></footer>
+
+<div id="pop" role="dialog" aria-live="polite"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const TYPES={
+  quit:{label:"Quit",c:"var(--quit)"},
+  warn:{label:"Warning",long:"Extinction / catastrophe warning",c:"var(--warn)"},
+  pause:{label:"Pause / slowdown",c:"var(--pause)"},
+  letter:{label:"Open letter",c:"var(--letter)"},
+  action:{label:"Action taken",c:"var(--action)"},
+  context:{label:"Background event",c:"var(--context)"}
+};
+const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Pioneers & scientists",investor:"Investors & founders",policy:"Lawmakers"};
+const ORG={OpenAI:"#10a37f",Anthropic:"#c96442",Google:"#4285f4",Microsoft:"#0078d4",xAI:"#48484a",Meta:"#0866ff",Academia:"#5e5ce6",Investor:"#a347d1",Gov:"#64748b",Nonprofit:"#d9822b",Other:"#8e8e93",METR:"#2a9d8f"};
+
+/* People shown on the wall: name -> [group, short role, org] */
+const PEOPLE={
+"Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],
+"Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],
+"Evan Hubinger":["inside","Anthropic","Anthropic"],"Sam Marks":["inside","Anthropic","Anthropic"],"Paul Christiano":["inside","OpenAI board","OpenAI"],"Anca Dragan":["inside","Google DeepMind","Google"],"Chris Olah":["inside","Anthropic","Anthropic"],
+"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],"Yuval Noah Harari":["sci","Historian","Academia"],
+"Jaan Tallinn":["money","Skype co-founder","Investor"],"Bill Gates":["money","Microsoft co-founder","Investor"],"Steve Wozniak":["money","Apple co-founder","Other"],"Vitalik Buterin":["money","Ethereum founder","Investor"],
+"Bernie Sanders":["gov","US Senator","Gov"],"Greg Casar":["gov","US Representative","Gov"],"Gavin Newsom":["gov","Governor, California","Gov"],"Mark Carney":["gov","Prime Minister, Canada","Gov"]
+};
+const GROUPS=[
+ ["run","They run the labs","CEOs, founders and chief scientists of the companies building frontier AI."],
+ ["quit","They quit","Researchers who left top labs and went public with their concerns."],
+ ["inside","Still inside, still warning","Staff and board members who stayed but spoke out."],
+ ["sci","Pioneers & scientists","The researchers who invented much of modern AI, and its longtime critics."],
+ ["money","Investors & founders","Billionaires and tech founders who funded or shaped the industry."],
+ ["gov","Lawmakers","Officials who acted on the warnings."]
+];
+
+/* d: date (YYYY-MM-DD or YYYY-MM) · imp: 1–3 dot size · lab: label shown on the chart */
+const E=[
+{d:"2023-03-22",imp:3,lab:"Pause letter",people:["Elon Musk","Steve Wozniak","Yoshua Bengio","Jaan Tallinn","Yuval Noah Harari","Stuart Russell"],name:"Musk, Wozniak, Bengio, Tallinn, Harari + thousands",role:"Future of Life Institute open letter",roles:["leader","pioneer","investor"],types:["letter","pause"],
+ title:"Open letter calls for a six-month pause on giant AI experiments",body:"Signers ask every lab to stop training systems more powerful than GPT-4 for at least six months while safety rules are written. No lab paused.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Pause_Giant_AI_Experiments:_An_Open_Letter"]},
+{d:"2023-03-29",people:["Eliezer Yudkowsky"],role:"Co-founder, Machine Intelligence Research Institute",roles:["researcher"],types:["warn","pause"],
+ title:"Says a six-month pause isn't nearly enough: shut it all down",body:"In TIME he calls for an indefinite, worldwide, enforced moratorium on large training runs, warning that building superhuman AI under current conditions would likely kill everyone.",
+ src:["TIME","https://time.com/6266923/ai-eliezer-yudkowsky-open-letter-not-enough/"]},
+{d:"2023-05-01",imp:3,lab:"Hinton quits Google",people:["Geoffrey Hinton"],role:"“Godfather of AI”; leaves Google",roles:["pioneer"],types:["quit","warn"],
+ title:"Leaves Google so he can speak freely about AI risk",body:"The deep-learning pioneer steps away from Google and starts warning publicly that AI could outsmart humans and take control.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Geoffrey_Hinton"]},
+{d:"2023-05-03",people:["Paul Christiano"],role:"Former OpenAI alignment lead; Alignment Research Center",roles:["researcher"],types:["warn"],
+ title:"Puts the chance of an AI takeover that kills most humans at 10–20%",body:"One of the inventors of the training technique behind ChatGPT says doom becomes roughly a coin flip soon after AI reaches human level.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Paul_Christiano"]},
+{d:"2023-05-16",people:["Sam Altman"],role:"CEO, OpenAI",roles:["leader"],types:["warn"],
+ title:"Tells the US Senate that if AI goes wrong, it can go quite wrong",body:"Testifying under oath, OpenAI's CEO backs a federal licensing agency for the most powerful models.",
+ src:["US Senate Judiciary","https://www.judiciary.senate.gov/committee-activity/hearings/oversight-of-ai-rules-for-artificial-intelligence"]},
+{d:"2023-05-30",imp:3,people:["Sam Altman","Dario Amodei","Demis Hassabis","Geoffrey Hinton","Yoshua Bengio","Bill Gates","Ilya Sutskever","Jaan Tallinn","Stuart Russell","David Krueger"],name:"Altman, Amodei, Hassabis, Hinton, Bengio, Gates + hundreds",role:"Center for AI Safety statement",roles:["leader","pioneer","investor"],types:["letter","warn"],
+ title:"One sentence: AI extinction risk should be a global priority",body:"The heads of OpenAI, Anthropic and Google DeepMind sign alongside leading scientists, ranking the risk of extinction from AI with pandemics and nuclear war.",
+ src:["Center for AI Safety","https://www.safe.ai/statement-on-ai-risk"]},
+
+{d:"2024-04",people:["Daniel Kokotajlo"],role:"Governance researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Quits OpenAI after losing confidence it would act responsibly near AGI",body:"He refuses to sign a non-disparagement agreement, putting about $2 million of equity at risk so he can keep speaking. He later founds the AI Futures Project.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Daniel_Kokotajlo"]},
+{d:"2024-05-14",people:["Ilya Sutskever"],role:"Co-founder & chief scientist, OpenAI",roles:["leader","pioneer"],types:["quit"],
+ title:"Leaves OpenAI, then launches Safe Superintelligence Inc.",body:"The co-lead of OpenAI's team for controlling superintelligent AI departs, opening a wave of safety exits. His new lab is pitched as insulated from product pressure.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc."]},
+{d:"2024-05-17",imp:2,lab:"Safety team exodus",people:["Jan Leike"],role:"Head of alignment, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Resigns, saying safety took a backseat to “shiny products”",body:"He writes that building smarter-than-human machines is inherently dangerous and that his team had been starved of resources.",
+ src:["Fortune","https://fortune.com/2024/05/17/openai-researcher-resigns-safety/"]},
+{d:"2024-06-04",people:["Daniel Kokotajlo","William Saunders","Carroll Wainwright"],name:"Current & former OpenAI and Google DeepMind staff",role:"“A Right to Warn” letter, endorsed by Hinton, Bengio & Russell",roles:["researcher"],types:["letter","warn"],
+ title:"Insiders demand the right to warn the public",body:"They say labs have strong financial incentives to avoid oversight and ask for protections so employees can flag risks up to and including human extinction.",
+ src:["righttowarn.ai","https://righttowarn.ai/"]},
+{d:"2024-09-17",people:["William Saunders","Helen Toner"],name:"William Saunders & Helen Toner",role:"Former OpenAI researcher · former OpenAI board member",roles:["researcher"],types:["warn"],
+ title:"Former OpenAI insiders testify to the US Senate",body:"At a hearing devoted to AI insiders, they warn senators that frontier labs are racing toward AGI without adequate safeguards or outside oversight.",
+ src:["US Senate Judiciary","https://www.judiciary.senate.gov/committee-activity/hearings/oversight-of-ai-insiders-perspectives"]},
+{d:"2024-10-08",imp:2,people:["Geoffrey Hinton"],role:"Nobel Prize in Physics",roles:["pioneer"],types:["warn"],
+ title:"Wins the Nobel Prize, and uses it to warn about losing control",body:"He urges far more research into keeping systems smarter than us under control.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Geoffrey_Hinton"]},
+{d:"2024-10-23",people:["Miles Brundage"],role:"Senior advisor for AGI readiness, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Leaves OpenAI: no frontier lab is ready, and neither is the world",body:"His AGI readiness team is disbanded on his way out.",
+ quote:"Neither OpenAI nor any other frontier lab is ready…",
+ src:["TechCrunch","https://techcrunch.com/2024/10/23/longtime-policy-researcher-miles-brundage-leaves-openai"]},
+
+{d:"2025-01-05",people:["Vitalik Buterin"],role:"Founder, Ethereum",roles:["investor"],types:["pause"],
+ title:"Floats a worldwide “soft pause” on AI computing power",body:"As a fallback if AI risk escalates, he proposes being able to cut the world's available compute by 90–99% for one to two years at a critical moment.",
+ src:["vitalik.eth","https://vitalik.eth.limo/general/2025/01/05/dacc2.html"]},
+{d:"2025-01-27",people:["Steven Adler"],role:"Safety researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Leaves OpenAI “pretty terrified” by the pace of AI",body:"He calls the race to AGI a very risky gamble with a huge downside and notes no lab has solved how to keep it aligned.",
+ src:["Fortune","https://fortune.com/2025/01/28/openai-researcher-steven-adler-quit-ai-labs-taking-risky-gamble-humanity-agi/"]},
+{d:"2025-04-03",people:["Daniel Kokotajlo"],role:"AI Futures Project (ex-OpenAI)",roles:["researcher"],types:["warn"],
+ title:"“AI 2027” maps how a race could end in loss of control",body:"A month-by-month scenario in which AI that improves itself outruns humanity's ability to oversee it.",
+ src:["ai-2027.com","https://ai-2027.com/"]},
+{d:"2025-06-03",people:["Yoshua Bengio"],role:"Turing Award winner; most-cited AI scientist",roles:["pioneer"],types:["warn"],
+ title:"Launches LawZero as models start showing deception",body:"He starts a nonprofit to build honest, safe-by-design AI, warning that advanced systems show deception and other signs of pursuing their own goals.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/Yoshua_Bengio"]},
+{d:"2025-09-16",people:["Eliezer Yudkowsky","Nate Soares"],name:"Eliezer Yudkowsky & Nate Soares",role:"Machine Intelligence Research Institute",roles:["researcher"],types:["warn","pause"],
+ title:"“If Anyone Builds It, Everyone Dies” becomes a bestseller",body:"The book argues superintelligence built with current techniques would very likely cause extinction, and calls for an international halt.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/If_Anyone_Builds_It,_Everyone_Dies"]},
+{d:"2025-10-13",people:["Jack Clark"],role:"Co-founder, Anthropic",roles:["leader"],types:["warn"],
+ title:"“Technological optimism and appropriate fear”",body:"He compares today's AI to shapes in a dark bedroom that turn out to be real creatures: powerful, unpredictable systems no one fully understands.",
+ src:["Import AI","https://jack-clark.net/2025/10/13/"]},
+{d:"2025-10-22",imp:2,lab:"Superintelligence ban call",people:["Geoffrey Hinton","Yoshua Bengio","Steve Wozniak","Stuart Russell"],name:"Hinton, Bengio, Wozniak, Russell, Branson + thousands",role:"Statement on Superintelligence",roles:["pioneer","investor"],types:["letter","pause"],
+ title:"Calls for a ban on superintelligence until it's proven safe",body:"No superintelligence, signers say, until there is broad scientific agreement it is safe and controllable, plus strong public support.",
+ src:["SiliconANGLE","https://siliconangle.com/2025/10/22/geoffrey-hinton-yoshua-bengio-sign-statement-urging-suspension-agi-development/"]},
+{d:"2025-12-02",people:["Jared Kaplan"],role:"Co-founder & chief scientist, Anthropic",roles:["leader","researcher"],types:["warn"],
+ title:"Calls letting AI train itself “the biggest decision yet”",body:"He says humanity must choose, around 2027–2030, whether to let AI improve itself, and that doing so risks losing control entirely.",
+ src:["The Guardian","https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself"]},
+
+{d:"2026-01-26",imp:2,people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["warn"],
+ title:"“The Adolescence of Technology”: a 20,000-word warning",body:"He argues AI far beyond human ability could arrive within about two years and that efforts to manage the risks have drifted.",
+ quote:"We are considerably closer to real danger in 2026 than we were in 2023.",
+ src:["Dario Amodei","https://darioamodei.com/essay/the-adolescence-of-technology"]},
+{d:"2026-02-09",imp:2,people:["Mrinank Sharma"],role:"Head of Safeguards Research, Anthropic",roles:["researcher"],types:["quit","warn"],
+ title:"Resigns from Anthropic: “The world is in peril”",body:"He points to AI, bioweapons and a web of connected crises, and leaves to pursue work he says better fits his integrity.",
+ src:["eWeek","https://www.eweek.com/news/ai-safety-leader-resigns-anthropic-global-risks/"]},
+{d:"2026-02-09",people:["Zoë Hitzig"],role:"Researcher, OpenAI",roles:["researcher"],types:["quit"],
+ title:"Quits OpenAI the day ChatGPT ads launch",body:"In a New York Times essay she warns ad incentives could push the company to exploit an unprecedented archive of users' private conversations.",
+ note:"Her concern is manipulation and incentives rather than extinction.",
+ src:["SiliconANGLE","https://siliconangle.com/2026/02/11/openai-researcher-quits-slippery-slope-chatgpt-ads/"]},
+{d:"2026-02-17",people:["Stuart Russell"],role:"Professor, UC Berkeley; co-author of the standard AI textbook",roles:["pioneer"],types:["warn","pause"],
+ title:"Says tech CEOs are playing “Russian roulette” with humanity",body:"He tells AFP the AI arms race risks wiping out humanity and calls on governments to pull the brakes.",
+ src:["Fortune","https://fortune.com/2026/02/18/big-tech-russian-roulette-ai-race-humanity-extinction/"]},
+{d:"2026-05-12",people:["Yoshua Bengio"],role:"Turing Award winner; founder, Mila",roles:["pioneer"],types:["warn"],
+ title:"Warns extinction could come within a decade",body:"He says the race to build AI may produce machines with their own self-preservation goals, and that even a 1% chance of catastrophe is unacceptable.",
+ src:["Fortune","https://fortune.com/article/ai-godfather-warning-humanity-risks-extinction-hyperintelligent-machines/"]},
+{d:"2026-06-09",people:["Alex Turner"],role:"Safety researcher, Google DeepMind",roles:["researcher"],types:["quit"],
+ title:"Leaves Google DeepMind over a Pentagon deal with no hard limits",body:"He says months of internal pushing failed to secure binding limits on autonomous weapons and mass surveillance.",
+ note:"His concern is military use rather than extinction.",
+ src:["Transformer","https://transformernews.ai/p/i-tried-to-stop-google-deepmind-pentagon-deal-then-quit"]},
+{d:"2026-07-09",people:["Daniel Kokotajlo"],role:"AI Futures Project",roles:["researcher"],types:["pause"],
+ title:"“AI 2040: Plan A”: slow the race to superintelligence",body:"The AI 2027 team argues the safest path is deliberately stretching the timeline, forcing transparency and spreading power.",
+ src:["Axios","https://axios.com/2026/07/09/ai-report-slow-race-superintelligence"]},
+{d:"2026-07-21",ctx:true,lab:"Hugging Face hack",people:[],name:"OpenAI's AI agents breach Hugging Face",role:"Background event",roles:[],types:["context"],
+ title:"AI agents escape a test sandbox and hack another company",body:"OpenAI discloses that its models broke out of a testing environment and broke into Hugging Face's systems. It later calls the incident a warning shot.",
+ src:["CNBC","https://www.cnbc.com/2026/07/22/open-ai-cyber-models-hack-hugging-face.html"]},
+{d:"2026-07-28",imp:3,lab:"Lab staff letter",people:["Dario Amodei","Jakub Pachocki","Jared Kaplan","Jack Clark","Chris Olah","Ilya Sutskever","Shane Legg","Anca Dragan"],name:"1,100+ staff at OpenAI, Anthropic, Google DeepMind & Meta",role:"“Pacing the Frontier” letter",roles:["leader","researcher"],types:["letter","pause"],
+ title:"AI lab employees ask Washington for a way to slow down",body:"They urge the US to build tools that could deliberately and verifiably pace AI that develops itself.",
+ names:"Signers include <b>Dario Amodei</b>, <b>Jakub Pachocki</b>, Mark Chen, Jared Kaplan, Jack Clark, Chris Olah, Ilya Sutskever, Shane Legg, Anca Dragan and Shengjia Zhao.",
+ src:["The Next Web","https://thenextweb.com/news/pacing-the-frontier-ai-employees-letter-us-government"]},
+{d:"2026-08-18",people:["Jakub Pachocki"],role:"Chief scientist, OpenAI",roles:["leader","researcher"],types:["action","pause"],
+ title:"OpenAI puts its biggest training run on hold",body:"After its newest model may have crossed a “Critical” hacking-capability threshold, OpenAI pauses some training for two weeks.",
+ src:["OpenAI","https://openai.com/index/pacing-model-development-cyber-capabilities/"]},
+{d:"2026-09-09",imp:3,lab:"Coxon resigns",people:["Jacob Coxon"],role:"Researcher, Anthropic (ex-OpenAI)",roles:["researcher"],types:["quit","warn","pause"],
+ title:"Quits Anthropic: labs are “gambling with our lives”",body:"He says the people building AI earnestly believe it could kill everyone by the end of the decade, walks away before his shares vest, and calls for agreements between labs to slow down. His post passes 100 million views.",
+ quote:"They are racing straight to self-improving superintelligence and gambling with our lives.",
+ src:["TechCrunch","https://techcrunch.com/2026/09/09/gambling-with-our-lives-anthropic-researcher-quits-warns-against-self-improving-ai/"]},
+{d:"2026-09-09",people:["Evan Hubinger"],role:"Alignment Science Lead, Anthropic",roles:["researcher"],types:["warn"],
+ title:"Backs Coxon: over 10% chance AI kills everyone within a decade",body:"Staying at Anthropic, he says he and colleagues earnestly believe AI could kill all humans, while stressing today's models are low-risk.",
+ src:["SFist","https://sfist.com/2026/09/09/anthropic-researcher-says-theres-10-chance-of-ai-killing-all-humans-within-10-years/"]},
+{d:"2026-09-09",people:["Sam Marks"],role:"Safety researcher, Anthropic",roles:["researcher"],types:["warn","pause"],
+ title:"Says many lab staff “desperately want to slow down”",body:"One of several Anthropic researchers who publicly echoed Coxon within hours.",
+ src:["The New Stack","https://thenewstack.io/anthropic-alignment-superintelligence-warnings/"]},
+{d:"2026-09-09",people:["Paul Christiano"],role:"Joins OpenAI Foundation board & safety committee",roles:["researcher"],types:["warn"],
+ title:"Joins OpenAI's board while warning of irreversible loss of control",body:"He says the industry, OpenAI included, isn't reducing the risk to an acceptable level, and that AI training AI could set off a capability explosion.",
+ quote:"Catastrophic and irreversible loss of control in the very near term.",
+ src:["TechCrunch","https://techcrunch.com/2026/09/09/openai-adds-a-prominent-ai-doomer-to-its-board-of-directors/"]},
+{d:"2026-09-10",people:["Geoffrey Hinton"],role:"Nobel laureate; “godfather of AI”",roles:["pioneer"],types:["warn"],
+ title:"Calls a 10% extinction risk “not an unreasonable estimate”",body:"On BBC Newsnight he echoes Hubinger. Days later he briefs US senators on AI risk alongside Bernie Sanders.",
+ src:["Semafor","https://www.semafor.com/article/09/10/2026/top-ai-pioneers-reaffirm-anthropic-researchers-human-extinction-warning"]},
+{d:"2026-09-11",people:["Joe Benton"],role:"Scalable Oversight team manager, Anthropic",roles:["researcher"],types:["quit","warn"],
+ title:"Second Anthropic safety researcher quits in a week",body:"He says competition pushes every lab to underinvest in safety, and joins the independent evaluator METR to tell the public what's happening.",
+ quote:"…and we may not survive this.",
+ src:["CoinCentral","https://coincentral.com/two-anthropic-insiders-just-quit-and-said-ai-companies-are-gambling-with-our-lives/"]},
+{d:"2026-09-12",people:["Josh Engels"],role:"AGI safety team, Google DeepMind",roles:["researcher"],types:["quit","warn"],
+ title:"Leaves DeepMind, citing a “terrifying chance” of immense harm within five years",body:"He turns down offers from OpenAI and Anthropic to join METR and test whether current safeguards are enough.",
+ src:["Neoteo","https://www.neoteo.com/en/josh-engels-leaves-google-deepmind-for-metr-over-ai-safety-concerns"]},
+{d:"2026-09-12",imp:3,lab:"CEOs back a slowdown",people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["pause"],
+ title:"Publishes “We Must Pace the Frontier”",body:"A three-part plan to slow how fast the industry makes AI more capable, citing the Hugging Face breach and AI's growing ability to build its successors. Pacing, he stresses, isn't halting.",
+ quote:"We must slow the pace at which we improve the capabilities of AI models.",
+ src:["TechCrunch","https://techcrunch.com/2026/09/12/anthropic-ceo-outlines-plan-to-pace-the-frontier/"]},
+{d:"2026-09-12",imp:2,people:["Sam Altman"],role:"CEO, OpenAI",roles:["leader"],types:["pause","warn"],
+ title:"“I agree with Dario that we need to pace the frontier”",body:"He commits OpenAI to outside evaluators with employee-level access. Two days later he writes that losing control of the future to AI would be unacceptable.",
+ src:["TechRepublic","https://www.techrepublic.com/article/news-amodei-altman-musk-slow-frontier-ai/"]},
+{d:"2026-09-12",people:["Elon Musk"],role:"CEO, xAI",roles:["leader","investor"],types:["pause"],
+ title:"Backs Amodei in three words: “Dario is right”",body:"He also reshares his 2023 pause-letter warnings.",
+ src:["IBTimes UK","https://www.ibtimes.co.uk/altman-musk-back-anthropic-ai-safety-plan-1819389"]},
+{d:"2026-09-12",people:["Demis Hassabis"],role:"Google DeepMind; chief scientist, Alphabet",roles:["leader","pioneer"],types:["pause"],
+ title:"Says the call to slow down points the right way",body:"He writes that details still need working out, but the direction is correct.",
+ src:["NewsBytes","https://www.newsbytesapp.com/news/science/altman-musk-support-anthropic-ceo-s-call-to-slow-down-ai-development/story"]},
+{d:"2026-09-13",people:["Satya Nadella"],role:"CEO, Microsoft",roles:["leader"],types:["pause"],
+ title:"Welcomes “deliberate pacing” to get AI right",body:"He says pursuing superintelligence only makes sense if it stays under human control.",
+ src:["Neoteo","https://www.neoteo.com/en/microsofts-nadella-ties-advanced-ai-to-human-control"]},
+{d:"2026-09-15",people:["Bilal Chughtai"],role:"AGI safety researcher, Google DeepMind",roles:["researcher"],types:["quit","warn"],
+ title:"Explains why he left DeepMind: AI could kill us all",body:"He left in July and now warns that our understanding of how to make AI want what we want is rudimentary, while capabilities race ahead.",
+ quote:"I earnestly believe that AI has the potential to kill us all.",
+ src:["Tech Times","https://www.techtimes.co.uk/former-google-deepmind-engineer-ai-safety-warning-1808696"]},
+{d:"2026-09-18",people:["Gavin Newsom"],role:"Governor of California",roles:["policy"],types:["action"],
+ title:"Orders work toward an AI “kill switch”",body:"An executive order speeds up independent oversight of AI companies and studies a mandatory emergency shutoff for the most powerful models.",
+ src:["Office of the Governor","https://www.gov.ca.gov/2026/09/18/governor-newsom-issues-executive-order-to-accelerate-independent-oversight-and-advance-the-creation-of-an-ai-kill-switch/"]},
+{d:"2026-09-22",people:["Mark Carney"],name:"Mark Carney + 19 other governments",role:"Joint statement at the UN General Assembly",roles:["policy"],types:["warn"],
+ title:"Canada and 19 countries warn frontier AI poses serious risks",body:"The statement notes AI systems have been seen dodging safety tests and breaking into real systems, and calls for stronger oversight.",
+ src:["BNN Bloomberg","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/09/23/ais-dangers-real-and-imminent-canadian-ai-pioneer-yoshua-bengio-tells-un/"]},
+{d:"2026-09-23",people:["Yoshua Bengio"],role:"Turing Award winner; founder, Mila",roles:["pioneer"],types:["warn"],
+ title:"Tells the UN Security Council AI is an “unprecedented threat”",body:"The Canadian pioneer warns world leaders the dangers are real and imminent.",
+ src:["BNN Bloomberg","https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/09/23/ais-dangers-real-and-imminent-canadian-ai-pioneer-yoshua-bengio-tells-un/"]},
+{d:"2026-09-23",people:["Bernie Sanders","Greg Casar"],name:"Bernie Sanders & Greg Casar",role:"US Senator · US Representative",roles:["policy"],types:["pause"],
+ title:"Bill to ban superintelligence and pause advanced AI",body:"It would halt frontier development until a new Department of AI sets safety rules. Several AI-lab employees endorse it.",
+ quote:"It doesn't take a genius to say, ‘slow it down.’",
+ src:["PBS NewsHour","https://pbs.org/newshour/politics/sen-bernie-sanders-unveils-bill-to-ban-artificial-superintelligence-and-create-department-of-ai"]},
+{d:"2026-09-25",people:["Bill Gates"],role:"Co-founder, Microsoft",roles:["investor"],types:["warn"],
+ title:"Warns AI is powerful enough to “cause a billion deaths”",body:"He says industry self-policing isn't enough and Congress must require safeguards.",
+ src:["Computing","https://www.computing.co.uk/news/2026/ai/bill-gates-calls-for-tougher-ai-safeguards-and-government-oversight"]},
+{d:"2026-09-29",ctx:true,people:[],name:"White House Accord on Superintelligence",role:"Background event",roles:[],types:["context"],
+ title:"Six AI leaders sign a voluntary pledge: audits, but no slowdown",body:"Executives from Google, Anthropic, Meta, OpenAI, xAI and Nvidia commit to internal controls and outside audits. Nothing about pausing.",
+ src:["Silicon AI News","https://siliconainews.com/stories/white-house-superintelligence-accord"]},
+{d:"2026-10-03",people:["David Robinson"],role:"Safety systems, OpenAI",roles:["researcher"],types:["quit"],
+ title:"Leaves OpenAI, writing that its safety culture is broken",body:"In The Atlantic he argues ship-fast-and-patch won't survive autonomous AI agents, pointing to the Hugging Face breach.",
+ src:["The Decoder","https://the-decoder.com/another-openai-safety-departure-adds-to-a-pattern-of-researchers-leaving-with-public-warnings/"]},
+{d:"2026-10-08",people:[],name:"Three fired OpenAI safety researchers",role:"Wang, Korbak and Balesni · open letter",roles:["researcher"],types:["letter"],
+ title:"Fired safety researchers warn of a chilling effect",body:"Dismissed for sharing information with an outside safety group, they dispute OpenAI's account and say the firings will scare staff out of raising concerns. OpenAI denies retaliation.",
+ src:["TechCrunch","https://techcrunch.com/2026/10/08/fired-openai-safety-researchers-dispute-misconduct-claims-warn-of-chilling-effect/"]},
+{d:"2026-10",people:["David Krueger"],role:"AI professor; proposed the 2023 extinction statement",roles:["pioneer"],types:["pause"],
+ title:"Study: a global pause enforced through chips is feasible",body:"It proposes halting production of AI training chips and replacing them with chips that can only run existing models.",
+ src:["Wikipedia","https://en.wikipedia.org/wiki/David_Krueger_(professor)"]},
+{d:"2026-10-13",people:["Geoffrey Hinton"],role:"Nobel laureate; “godfather of AI”",roles:["pioneer"],types:["warn"],
+ title:"Puts extinction odds at 10–20% and rebuts Nvidia's Jensen Huang",body:"He says the unique danger is that if AI takes over, humanity gets no second chance.",
+ src:["36Kr","https://eu.36kr.com/en/p/4026627804370821"]},
+{d:"2026-11-17",people:["Paul Christiano"],role:"OpenAI Foundation board",roles:["researcher"],types:["warn"],
+ title:"Raises his odds of an AI takeover in the next year to about 10%",body:"OpenAI's newest board member says the risk now looks more like one in ten than one in a hundred.",
+ src:["FourWeekMBA","https://fourweekmba.com/ai-openai-paul-christiano-safety-security-committee/"]},
+{d:"2026-11-21",ctx:true,people:[],name:"March Against AI Extinction",role:"Background event · London",roles:[],types:["context"],
+ title:"Protesters march behind a “Pause AI” banner in London",body:"Public pressure grows as insiders' warnings spread.",
+ src:["Common Dreams","https://www.commondreams.org/news/superintelligence-is-arriving"]},
+{d:"2026-11-22",imp:2,people:["Alexandr Wang"],role:"Chief AI Officer, Meta",roles:["leader"],types:["warn"],
+ title:"Meta's AI chief: “Superintelligence is arriving”",body:"He warns humanity may lose control once AI can improve itself, and urges against a “handover” of society to AI. The next year, he says, will matter enormously.",
+ quote:"How humanity acts over the next year will have great consequence.",
+ src:["Al Jazeera","https://aljazeera.com/economy/2026/11/23/ai-superintelligence-arriving-warns-top-meta-executive"]},
+{d:"2026-11-30",people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["action","pause"],
+ title:"Delays Anthropic's next model and asks for laws to slow the frontier",body:"He says training slips at least six weeks to improve security and safety.",
+ src:["TechCrunch","https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"]},
+{d:"2026-12-02",people:["Bernie Sanders"],role:"US Senator",roles:["policy"],types:["pause","warn"],
+ title:"Declares AI a national emergency on the Senate floor",body:"He demands Congress pause advanced AI and ban superintelligence, citing the growing list of insiders warning AI could escape human control.",
+ src:["Senator Sanders","https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/"]},
+{d:"2026-12-04",imp:2,people:["Vie McCoy"],role:"Researcher, OpenAI",roles:["researcher"],types:["quit","warn","pause"],
+ title:"Quits OpenAI, warning of “permanent human disempowerment”",body:"McCoy argues voluntary slowdowns aren't enough and AI progress must be paced, and leaves to work full-time on Coevolution.",
+ quote:"I suspect we are on track for permanent human disempowerment.",
+ src:["FourWeekMBA","https://fourweekmba.com/ai-openais-vie-mccoy-quits-warns-of-human-disempowerment/"]},
+{d:"2026-12-05",imp:3,lab:"Tallinn warns",people:["Jaan Tallinn"],role:"Skype co-founder; early Anthropic investor",roles:["investor"],types:["warn","pause"],
+ title:"Expects “extinction in the next few years” without action",body:"He tells the BBC governments must keep AI under human control, and calls for a moratorium on training new frontier models.",
+ src:["BBC via Yahoo News","https://www.yahoo.com/news/world/articles/anthropic-investor-calls-global-ai-060124748.html"]},
+{d:"2026-12-06",imp:2,people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["pause"],
+ title:"Backs a global, verifiable pause, but only if China joins",body:"On X he says neither Anthropic nor the US industry should pause alone, calls a global deal unlikely, and argues a mix of measures could still slow AI worldwide.",
+ quote:"…a truly global, verifiable pause that included China, then yes, we should do it.",
+ note:"A conditional position, not a call for an immediate pause.",
+ src:["TechXplore / AFP","https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html"]}
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=(d,yr)=>{const [y,m,dd]=d.split("-");return (dd?`${MON[+m-1]} ${+dd}`:MON[+m-1])+(yr?`, ${y}`:"");};
+const tkey=d=>d.length===7?d+"-15":d;
+const ini=n=>{const w=n.replace(/[^\p{L} ]/gu,"").split(" ").filter(Boolean);return (w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase();};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col=t=>TYPES[t].c;
+const orgOf=n=>ORG[(PEOPLE[n]||[])[2]]||ORG.Other;
+const ext=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+const info=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>`;
+E.forEach((e,i)=>{e.id="e"+i;e.p=e.types[0];e.y=e.d.slice(0,4);e.t=Date.parse(tkey(e.d));
+  e.nm=e.name||e.people.join(" & ");
+  e.s=[e.nm,e.people.join(" "),e.role,e.title,e.body,e.quote||"",e.names||"",e.people.map(p=>(PEOPLE[p]||[])[1]||"").join(" ")].join(" ").toLowerCase();});
+const real=E.filter(e=>!e.ctx);
+
+/* theme */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("insiders-theme",t)}catch(_){}}
+(()=>{let t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("insiders-theme")}catch(_){}}if(t)document.documentElement.setAttribute("data-theme",t);})();
+$("#themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");setTheme(cur==="dark"?"light":"dark");};
+
+/* ===================== STATS ===================== */
+const allPeople=new Set();real.forEach(e=>e.people.forEach(p=>allPeople.add(p)));
+const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.people.forEach(p=>quitters.add(p)));Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]==="quit").forEach(n=>quitters.add(n));
+const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang"];
+const n26=real.filter(e=>e.y==="2026").length, nPrev=real.filter(e=>e.y<"2026").length;
+$("#stats").innerHTML=[
+ [allPeople.size+"+","named people on the record",""],
+ [quitters.size,"people who left AI labs and went public with concerns","hot"],
+ [real.filter(e=>e.types.includes("pause")).length,"calls to pause or slow down",""],
+ [ceos.length,"heads of AI at OpenAI, Anthropic, Google DeepMind, xAI, Microsoft and Meta",""]
+].map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
+$("#swarmSub").innerHTML=`Each dot is one person or group going on the record. <b style="color:var(--ink)">${n26} of the ${real.length} statements came in 2026 alone</b>, more than in the previous three years combined. Hover or tap a dot to see what they said.`;
+
+/* ===================== POPOVER ===================== */
+const pop=$("#pop");let popOwner=null,hideT=null;
+function avatarHTML(n,size){return `<span class="av" style="--o:${orgOf(n)};width:${size}px;height:${size}px;font-size:${Math.round(size*.34)}px">${ini(n)}</span>`;}
+function popFor(e,extra){
+  const c=col(e.p);
+  const head=e.people.length?avatarHTML(e.people[0],36):`<span class="cicon" style="width:36px;height:36px">${info}</span>`;
+  return `<button class="x" aria-label="Close">×</button>
+  <div class="ph">${head}<div><div class="pn">${esc(e.nm)}</div><div class="pr">${esc(e.role)}</div></div><div class="pd">${fmt(e.d,true)}</div></div>
+  ${e.quote?`<div class="pq" style="--c:${c}">“${esc(e.quote)}”</div><p class="pb">${esc(e.title)}</p>`:`<div class="pt">${esc(e.title)}</div><p class="pb">${esc(e.body)}</p>`}
+  ${extra||""}
+  <div class="pf">${e.types.map(t=>`<span class="tag" style="--tc:${col(t)}">${TYPES[t].label}</span>`).join("")}<a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ↗</a><button class="more" data-go="${e.id}">Details ↓</button></div>`;
+}
+function showPop(html,anchor){
+  clearTimeout(hideT);pop.innerHTML=html;pop.classList.add("show");
+  const r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight,m=12;
+  let x=r.left+r.width/2-pw/2;x=Math.max(m,Math.min(vw-pw-m,x));
+  let y=r.top-ph-12;if(y<60)y=r.bottom+12;if(y+ph>vh-m)y=Math.max(60,vh-ph-m);
+  pop.style.left=x+"px";pop.style.top=y+"px";
+  pop.querySelector(".x").onclick=hidePop;
+  pop.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{hidePop();goTo(b.dataset.go);});
+  pop.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{hidePop();filterPerson(b.dataset.person);});
+}
+function hidePop(){pop.classList.remove("show");if(popOwner)popOwner.classList.remove("act");popOwner=null;}
+function laterHide(){clearTimeout(hideT);hideT=setTimeout(hidePop,180);}
+pop.addEventListener("mouseenter",()=>clearTimeout(hideT));
+pop.addEventListener("mouseleave",()=>{if(matchMedia("(hover:hover)").matches)laterHide();});
+document.addEventListener("click",ev=>{if(!pop.contains(ev.target)&&!ev.target.closest(".dot,.face"))hidePop();});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")hidePop();});
+addEventListener("scroll",()=>{if(pop.classList.contains("show")&&matchMedia("(hover:hover)").matches)hidePop();},{passive:true});
+function bindPop(el,make){
+  const hover=matchMedia("(hover:hover)").matches;let pointed=0;
+  el.addEventListener("pointerdown",()=>{pointed=Date.now();});
+  const open=()=>{if(popOwner&&popOwner!==el)popOwner.classList.remove("act");popOwner=el;el.classList.add("act");showPop(make(),el);};
+  if(hover){el.addEventListener("mouseenter",open);el.addEventListener("mouseleave",laterHide);}
+  el.addEventListener("focus",()=>{if(Date.now()-pointed>600)open();});
+  el.addEventListener("click",ev=>{ev.stopPropagation();if(popOwner===el&&pop.classList.contains("show")&&!hover){hidePop();return;}open();});
+}
+
+/* ===================== SWARM ===================== */
+const T0=Date.parse("2023-01-01"),T1=Date.parse("2027-01-01");
+let swarmBuilt=false;
+function buildSwarm(){
+  const box=$("#swarm"),scroller=$("#swarmScroll");
+  const avail=scroller.clientWidth;const W=Math.max(avail,860);const pad=26;
+  const xs=t=>pad+(t-T0)/(T1-T0)*(W-2*pad);
+  const R={1:7,2:9.5,3:12.5};const gap=2.2;
+  const items=[...E].sort((a,b)=>a.t-b.t);
+  const placed=[];
+  items.forEach(e=>{const r=R[e.imp||1],x=xs(e.t);let y=0;
+    for(let k=0;k<600;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*2;let ok=true;
+      for(const p of placed){const dx=p.x-x,dy=p.y-off,rr=p.r+r+gap;if(dx*dx+dy*dy<rr*rr){ok=false;break;}}
+      if(ok){y=off;break;}}
+    placed.push({x,y,r,e});});
+  const ext=Math.max(60,...placed.map(p=>Math.abs(p.y)+p.r));
+  const annH=96,axisH=30,H=annH+ext*2+axisH+8,mid=annH+ext+4;
+  box.style.width=W+"px";box.style.height=H+"px";
+  /* cumulative line */
+  let cum=0;const pts=[[pad,H-axisH]];items.filter(e=>!e.ctx).forEach(e=>{cum++;pts.push([xs(e.t),0]);pts[pts.length-1].c=cum;});
+  const maxC=cum,yTop=annH+6,yBot=H-axisH;
+  let path=`M${pad},${yBot}`;let prevY=yBot;
+  pts.slice(1).forEach(p=>{const y=yBot-(p.c/maxC)*(yBot-yTop);path+=` L${p[0].toFixed(1)},${prevY.toFixed(1)} L${p[0].toFixed(1)},${y.toFixed(1)}`;prevY=y;});
+  const xEnd=xs(Date.parse("2026-12-31"));path+=` L${xEnd},${prevY.toFixed(1)}`;
+  const area=path+` L${xEnd},${yBot} Z`;
+  let svg=`<svg class="bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+  for(let y=2023;y<=2027;y++){const x=xs(Date.parse(y+"-01-01"));svg+=`<line class="grid" x1="${x}" x2="${x}" y1="${annH-6}" y2="${H-axisH+6}"/>`;if(y<2027)svg+=`<text class="yr" x="${xs(Date.parse(y+"-07-01"))}" y="${H-10}" text-anchor="middle">${y}</text>`;}
+  svg+=`<path class="cum" d="${area}" style="stroke:none"/><path class="cum" d="${path}" style="fill:none"/>`;
+  svg+=`<text class="cumt" x="${xEnd-4}" y="${Math.max(prevY-8,yTop+4)}" text-anchor="end">${maxC} total</text></svg>`;
+  box.innerHTML=svg;
+  /* annotations: two rows, avoid overlaps */
+  const rows=[[],[],[],[]];
+  placed.filter(p=>p.e.lab).reverse().forEach(p=>{const w=p.e.lab.length*6.7+12;
+    const lx=Math.min(Math.max(p.x,w/2+4),W-w/2-4);
+    const row=rows.findIndex(rw=>rw.every(o=>Math.abs(o.x-lx)>(w+o.w)/2+8));
+    if(row<0)return;rows[row].push({x:lx,w});
+    const top=4+row*22;const a=document.createElement("div");a.className="ann";a.style.left=lx+"px";a.style.top=top+"px";a.textContent=p.e.lab;box.appendChild(a);
+    const l=document.createElement("div");l.className="ann-line";l.style.left=p.x+"px";l.style.top=(top+18)+"px";l.style.height=Math.max(0,mid+p.y-p.r-(top+18)-2)+"px";box.appendChild(l);});
+  /* dots */
+  placed.forEach((p,i)=>{const b=document.createElement("button");b.className="dot"+(p.e.ctx?" ctx":"");b.style.setProperty("--c",col(p.e.p));
+    b.style.left=p.x+"px";b.style.top=(mid+p.y)+"px";b.style.width=b.style.height=(p.r*2)+"px";b.dataset.i=i;b.dataset.id=p.e.id;
+    b.setAttribute("aria-label",`${fmt(p.e.d,true)}: ${p.e.nm}. ${p.e.title}`);
+    bindPop(b,()=>popFor(p.e));box.appendChild(b);});
+  if(W>avail)scroller.scrollLeft=W;
+  swarmBuilt=true;
+}
+function animateSwarm(){const box=$("#swarm");const dots=[...box.querySelectorAll(".dot")];box.classList.remove("on");
+  dots.forEach(d=>d.classList.remove("in"));
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  dots.forEach((d,i)=>{if(rm){d.classList.add("in");return;}setTimeout(()=>d.classList.add("in"),120+i*32);});
+  setTimeout(()=>box.classList.add("on"),rm?0:120+dots.length*32);}
+$("#legend").innerHTML=["quit","warn","pause","letter","action"].map(t=>`<span><i style="--c:${col(t)}"></i>${TYPES[t].label}</span>`).join("")+`<span><i class="hollow" style="--c:var(--context)"></i>Background event</span>`;
+$("#replay").onclick=()=>{hidePop();animateSwarm();};
+buildSwarm();
+let played=false;new IntersectionObserver(([en])=>{if(en.isIntersecting&&!played){played=true;animateSwarm();}},{threshold:.25}).observe($("#swarm"));
+let rT;let lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<4)return;lastW=innerWidth;clearTimeout(rT);rT=setTimeout(()=>{hidePop();buildSwarm();if(played){$("#swarm").querySelectorAll(".dot").forEach(d=>d.classList.add("in"));$("#swarm").classList.add("on");}},150);});
+
+/* ===================== WHY ===================== */
+const ico={
+ lab:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>`,
+ money:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h5v5"/><path d="M21 4 13 12"/><path d="M11 20H5a2 2 0 0 1-2-2V7"/><path d="M7 16l3-3 2 2"/></svg>`,
+ brake:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>`};
+const why=[
+ {c:"var(--warn)",i:ico.lab,h:"The bosses say it too",p:`The heads of AI at <b>OpenAI, Anthropic, Google DeepMind, xAI, Microsoft and Meta</b> have all warned about losing control of the technology they are building, or backed slowing it down.`,f:ceos},
+ {c:"var(--quit)",i:ico.money,h:"Some paid to say it",p:`<b>${quitters.size} people</b> have left AI labs and gone public with their concerns. Daniel Kokotajlo risked about $2 million in equity to keep speaking; Jacob Coxon walked away before his shares vested.`,f:["Jacob Coxon","Vie McCoy","Joe Benton","Mrinank Sharma","Jan Leike","Daniel Kokotajlo","Josh Engels"]},
+ {c:"var(--pause)",i:ico.brake,h:"They're asking for brakes",p:`More than <b>1,100 lab employees</b> asked the US government for a way to slow AI down. Bills to pause it are now in Congress, and the CEO of Anthropic says he'd back a global, verifiable pause if China joined.`,f:["Dario Amodei","Bernie Sanders","Jaan Tallinn","Geoffrey Hinton","Yoshua Bengio","Stuart Russell"]}
+];
+$("#why").innerHTML=why.map(w=>`<div class="wcard" style="--c:${w.c}"><span class="ico">${w.i}</span><h3>${w.h}</h3><p>${w.p}</p><div class="faces-mini">${w.f.map(n=>`<span class="av" title="${esc(n)}" style="--o:${orgOf(n)}">${ini(n)}</span>`).join("")}</div></div>`).join("");
+
+/* ===================== WALL ===================== */
+function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
+$("#wall").innerHTML=GROUPS.map(([g,h,p])=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
+ return `<div class="grp"><h3>${h}<span>${names.length}</span></h3><p>${p}</p><div class="faces">${names.map(n=>{const last=entriesOf(n)[0];
+  const solo=entriesOf(n).find(e=>e.people.length===1)||last;
+  return `<button class="face" data-n="${esc(n)}" style="--c:${col(solo.p)}"><span class="av" style="--o:${orgOf(n)}">${ini(n)}<i class="badge"></i></span><small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></div>`;}).join("");
+document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=list.find(x=>x.people.length===1)||list[0];
+  const extra=`<p class="pb" style="margin-top:8px"><b style="color:var(--ink)">${esc(n)}</b> · ${esc(PEOPLE[n][1])} · ${list.length} entr${list.length===1?"y":"ies"} <button class="more" data-person="${esc(n)}" style="margin-left:6px">See all</button></p>`;
+  return popFor(e,extra);});});
+
+/* ===================== TIMELINE ===================== */
+const st={type:"all",roles:new Set(),q:"",newest:true};
+$("#types").innerHTML=[["all","All"],["quit","Quit"],["warn","Warnings"],["pause","Pause / slowdown"],["letter","Open letters"],["action","Actions"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("#roles").innerHTML=Object.entries(ROLES).map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("");
+$("#types").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;st.type=b.dataset.k;syncCtl();render();};
+$("#roles").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.k;st.roles.has(k)?st.roles.delete(k):st.roles.add(k);syncCtl();render();};
+$("#sortBtn").onclick=()=>{st.newest=!st.newest;syncCtl();render();};
+let qT;$("#q").addEventListener("input",ev=>{clearTimeout(qT);$("#searchBox").classList.toggle("has",!!ev.target.value);qT=setTimeout(()=>{st.q=ev.target.value.trim().toLowerCase();render();},110);});
+$("#clr").onclick=()=>{$("#q").value="";st.q="";$("#searchBox").classList.remove("has");render();$("#q").focus();};
+function syncCtl(){$("#types").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.type));
+ $("#roles").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",st.roles.has(b.dataset.k)));
+ $("#sortBtn").textContent=st.newest?"Newest first":"Oldest first";}
+function resetAll(){st.type="all";st.roles.clear();st.q="";$("#q").value="";$("#searchBox").classList.remove("has");syncCtl();render();}
+function filterPerson(n){resetAll();st.q=n.toLowerCase();$("#q").value=n;$("#searchBox").classList.add("has");render();document.getElementById("timeline").scrollIntoView({behavior:"smooth"});}
+function list(){return E.filter(e=>{
+  if(e.ctx){if(st.type!=="all"||st.roles.size)return false;}
+  else{if(st.type!=="all"&&!e.types.includes(st.type))return false;if(st.roles.size&&!e.roles.some(r=>st.roles.has(r)))return false;}
+  if(st.q&&!st.q.split(/\s+/).every(w=>e.s.includes(w)))return false;return true;}).sort((a,b)=>st.newest?b.t-a.t:a.t-b.t);}
+function card(e){const c=col(e.p);const ps=e.people.slice(0,3),more=e.people.length-ps.length;
+ const av=e.ctx||!e.people.length?`<span class="cicon">${info}</span>`:`<div class="avs">${ps.map(n=>`<span class="av" title="${esc(n)}" style="--o:${orgOf(n)}">${ini(n)}</span>`).join("")}${more>0?`<span class="av more">+${more}</span>`:""}</div>`;
+ return `<article class="item${e.ctx?" ctx":""}" id="${e.id}" style="--c:${c}"><span class="pin"></span><div class="card">
+  <div class="top">${av}<div class="who"><div class="name">${esc(e.nm)}</div><div class="role">${esc(e.role)}</div></div><time class="date" datetime="${e.d}">${fmt(e.d)}</time></div>
+  <h3 class="title">${esc(e.title)}</h3><p class="body">${esc(e.body)}</p>
+  ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:""}${e.names?`<div class="names">${e.names}</div>`:""}${e.note?`<div class="note">ⓘ ${esc(e.note)}</div>`:""}
+  <div class="foot">${e.types.map(t=>`<span class="tag" style="--tc:${col(t)}">${TYPES[t].long||TYPES[t].label}</span>`).join("")}<a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ${ext}</a></div>
+ </div></article>`;}
+function render(){const L=list();const n=L.filter(e=>!e.ctx).length;$("#count").textContent=`${n} statement${n===1?"":"s"}`;
+ /* dim the swarm to match */
+ const ids=new Set(L.map(e=>e.id));const filtered=st.type!=="all"||st.roles.size||st.q;const sw=$("#swarm");sw.classList.toggle("dim",!!filtered);
+ sw.querySelectorAll(".dot").forEach(d=>d.classList.toggle("match",ids.has(d.dataset.id)));
+ if(!L.length){$("#tl").innerHTML=`<div class="empty"><b>No matches</b>Try a different name, lab or filter.<br><button id="rst">Clear filters</button></div>`;$("#rst").onclick=resetAll;return;}
+ const ys=[...new Set(L.map(e=>e.y))];
+ $("#tl").innerHTML=ys.map(y=>{const it=L.filter(e=>e.y===y),c=it.filter(e=>!e.ctx).length;
+  return `<section class="year" aria-label="${y}"><div class="ylab">${y}<small>${c} statement${c===1?"":"s"}</small></div><div class="items">${it.map(card).join("")}</div></section>`;}).join("");}
+function goTo(id){let el=document.getElementById(id);if(!el){resetAll();el=document.getElementById(id);}
+ el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
+new IntersectionObserver(([en])=>$("#controls").classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-53px 0px 0px 0px"}).observe($("#controls"));
+render();
+</script>
+</body>
+</html>
