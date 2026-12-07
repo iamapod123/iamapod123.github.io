@@ -365,15 +365,15 @@ const TYPES={
   action:{label:"Action taken",c:"var(--action)"},
   context:{label:"Background event",c:"var(--context)"}
 };
-const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Scientists",investor:"Investors & founders",policy:"Lawmakers"};
+const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Scientists",investor:"Investors",policy:"Lawmakers"};
 const ORG={};
 /* People shown on the wall: name -> [group, short role, org] */
 const PEOPLE={
 "Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],
 "Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],
 "Evan Hubinger":["inside","Anthropic","Anthropic"],"Sam Marks":["inside","Anthropic","Anthropic"],"Paul Christiano":["inside","OpenAI board","OpenAI"],"Anca Dragan":["inside","Google DeepMind","Google"],"Chris Olah":["inside","Anthropic","Anthropic"],
-"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],"Yuval Noah Harari":["sci","Historian","Academia"],
-"Jaan Tallinn":["money","Skype co-founder","Investor"],"Bill Gates":["money","Microsoft co-founder","Investor"],"Steve Wozniak":["money","Apple co-founder","Other"],"Vitalik Buterin":["money","Ethereum founder","Investor"],
+"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],
+"Jaan Tallinn":["money","Anthropic investor","Investor"],"Bill Gates":["money","Microsoft co-founder","Investor"],
 "Bernie Sanders":["gov","US Senator","Gov"],"Greg Casar":["gov","US Representative","Gov"],"Gavin Newsom":["gov","Governor, California","Gov"],"Mark Carney":["gov","Prime Minister, Canada","Gov"]
 };
 const GROUPS=[
@@ -381,13 +381,13 @@ const GROUPS=[
  ["quit","They quit","Researchers who left top labs and went public with their concerns."],
  ["inside","Still inside, still warning","Staff and board members who stayed but spoke out."],
  ["sci","Scientists & experts","Researchers who invented much of modern AI, and longtime experts on its risks."],
- ["money","Investors & founders","Billionaires and tech founders who funded or shaped the industry."],
+ ["money","Investors","Backers of the companies building AI."],
  ["gov","Lawmakers","Officials who acted on the warnings."]
 ];
 
 /* d: date (YYYY-MM-DD or YYYY-MM) · imp: 1–3 dot size · lab: label shown on the chart */
 const E=[
-{d:"2023-03-22",imp:3,lab:"Pause letter",people:["Elon Musk","Steve Wozniak","Yoshua Bengio","Jaan Tallinn","Yuval Noah Harari","Stuart Russell"],name:"Musk, Wozniak, Bengio, Tallinn, Harari + thousands",role:"Future of Life Institute open letter",roles:["leader","pioneer","investor"],types:["letter","pause"],
+{d:"2023-03-22",imp:3,lab:"Pause letter",people:["Elon Musk","Yoshua Bengio","Jaan Tallinn","Stuart Russell"],name:"Musk, Bengio, Tallinn, Russell + thousands",role:"Future of Life Institute open letter",roles:["leader","pioneer","investor"],types:["letter","pause"],
  title:"Open letter calls for a six-month pause on giant AI experiments",body:"Signers ask every lab to stop training systems more powerful than GPT-4 for at least six months while safety rules are written. No lab paused.",
  src:["Wikipedia","https://en.wikipedia.org/wiki/Pause_Giant_AI_Experiments:_An_Open_Letter"]},
 {d:"2023-03-29",people:["Eliezer Yudkowsky"],role:"Co-founder, Machine Intelligence Research Institute",roles:["researcher"],types:["warn","pause"],
@@ -429,9 +429,6 @@ const E=[
  quote:"Neither OpenAI nor any other frontier lab is ready…",
  src:["TechCrunch","https://techcrunch.com/2024/10/23/longtime-policy-researcher-miles-brundage-leaves-openai"]},
 
-{d:"2025-01-05",people:["Vitalik Buterin"],role:"Founder, Ethereum",roles:["investor"],types:["pause"],
- title:"Floats a worldwide “soft pause” on AI computing power",body:"As a fallback if AI risk escalates, he proposes being able to cut the world's available compute by 90–99% for one to two years at a critical moment.",
- src:["vitalik.eth","https://vitalik.eth.limo/general/2025/01/05/dacc2.html"]},
 {d:"2025-01-27",people:["Steven Adler"],role:"Safety researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
  title:"Leaves OpenAI “pretty terrified” by the pace of AI",body:"He calls the race to AGI a very risky gamble with a huge downside and notes no lab has solved how to keep it aligned.",
  src:["Fortune","https://fortune.com/2025/01/28/openai-researcher-steven-adler-quit-ai-labs-taking-risky-gamble-humanity-agi/"]},
@@ -447,7 +444,7 @@ const E=[
 {d:"2025-10-13",people:["Jack Clark"],role:"Co-founder, Anthropic",roles:["leader"],types:["warn"],
  title:"“Technological optimism and appropriate fear”",body:"He compares today's AI to shapes in a dark bedroom that turn out to be real creatures: powerful, unpredictable systems no one fully understands.",
  src:["Import AI","https://jack-clark.net/2025/10/13/"]},
-{d:"2025-10-22",imp:3,lab:"Superintelligence ban call",people:["Geoffrey Hinton","Yoshua Bengio","Steve Wozniak","Stuart Russell"],name:"Hinton, Bengio, Wozniak, Russell, Branson + thousands",role:"Statement on Superintelligence",roles:["pioneer","investor"],types:["letter","pause"],
+{d:"2025-10-22",imp:3,lab:"Superintelligence ban call",people:["Geoffrey Hinton","Yoshua Bengio","Stuart Russell"],name:"Hinton, Bengio, Russell + thousands of others",role:"Statement on Superintelligence",roles:["pioneer","investor"],types:["letter","pause"],
  title:"Calls for a ban on superintelligence until it's proven safe",body:"No superintelligence, signers say, until there is broad scientific agreement it is safe and controllable, plus strong public support.",
  src:["SiliconANGLE","https://siliconangle.com/2025/10/22/geoffrey-hinton-yoshua-bengio-sign-statement-urging-suspension-agi-development/"]},
 {d:"2025-12-02",people:["Jared Kaplan"],role:"Co-founder & chief scientist, Anthropic",roles:["leader","researcher"],types:["warn"],
@@ -566,9 +563,6 @@ const E=[
 {d:"2026-11-17",people:["Paul Christiano"],role:"OpenAI Foundation board",roles:["researcher"],types:["warn"],
  title:"Raises his odds of an AI takeover in the next year to about 10%",body:"OpenAI's newest board member says the risk now looks more like one in ten than one in a hundred.",
  src:["FourWeekMBA","https://fourweekmba.com/ai-openai-paul-christiano-safety-security-committee/"]},
-{d:"2026-11-21",ctx:true,people:[],name:"March Against AI Extinction",role:"Background event · London",roles:[],types:["context"],
- title:"Protesters march behind a “Pause AI” banner in London",body:"Public pressure grows as insiders' warnings spread.",
- src:["Common Dreams","https://www.commondreams.org/news/superintelligence-is-arriving"]},
 {d:"2026-11-22",imp:2,people:["Alexandr Wang"],role:"Chief AI Officer, Meta",roles:["leader"],types:["warn"],
  title:"Meta's AI chief: “Superintelligence is arriving”",body:"He warns humanity may lose control once AI can improve itself, and urges against a “handover” of society to AI. The next year, he says, will matter enormously.",
  quote:"How humanity acts over the next year will have great consequence.",
