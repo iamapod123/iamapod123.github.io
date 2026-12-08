@@ -240,6 +240,51 @@ section.story{padding:8px 0 0}
 .lk2:hover{color:var(--ink)}
 @media (max-width:860px){.stg .legend{display:flex;font-size:11px;gap:2px 10px}.stg-ft{gap:6px 10px}.ann2 span{font-size:11px;padding:4px 7px}.seg2 button{padding:4px 8px;font-size:12px}}
 
+
+/* v6: break-out zoom, lights down, words, odds */
+.tower.nt .tdot{transition:none!important}
+.tdot{transition:transform .45s cubic-bezier(.2,.9,.25,1.25),opacity .3s,background-color .45s,bottom .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1),left .9s cubic-bezier(.65,0,.35,1)}
+.stg{transition:box-shadow .6s}
+.stg.burst{box-shadow:0 0 0 1px color-mix(in srgb,var(--quit) 50%,transparent),0 30px 80px -30px color-mix(in srgb,var(--quit) 60%,transparent)}
+.stg.burst .ctrw b{animation:thump .5s ease-in-out 3}
+@keyframes thump{50%{transform:scale(1.08)}}
+.ctrw b{display:inline-block;transform-origin:left bottom}
+section.story{transition:background-color .9s ease,color .9s ease}
+.nav{transition:background-color .5s,border-color .5s}
+.nav.onDark{color-scheme:dark;background:rgba(0,0,0,.72);border-bottom-color:#1c1c1e}
+.nav.onDark .logo,.nav.onDark a.lnk,.nav.onDark .tbtn{color:#f5f5f7}
+section.story.night{background:#000;color-scheme:dark;color:var(--ink)}
+section.story.night .stg{border-color:#2c2c2e}
+section.dark{background:#000;color-scheme:dark;color:var(--ink)}
+section.dark h2{max-width:22ch}
+.words{padding:110px 0 40px}
+.qw{margin:0;padding:12vh 0;min-height:60vh;min-height:60svh;display:flex;flex-direction:column;justify-content:center;opacity:.12;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.qw.in{opacity:1;transform:none}
+.qw blockquote{margin:0;font-family:var(--mb-display,-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif);font-size:clamp(30px,5.2vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:700;max-width:20ch;text-wrap:balance}
+.qw mark{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--quit) 70%,transparent) 60%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size 1.1s cubic-bezier(.65,0,.35,1) .35s;padding:0 .04em}
+.qw.in mark{background-size:100% 100%}
+.qw figcaption{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:15px;color:var(--mut)}
+.qw figcaption b{color:var(--ink);font-weight:600}
+.qw figcaption a{margin-left:4px}
+.qw .av{width:40px;height:40px;font-size:13px;box-shadow:none}
+.odds{padding:80px 0 110px}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.oc{background:#111113;border:1px solid #2c2c2e;border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.oc.ref{background:transparent;border-style:dashed}
+.oc .ob{font-size:clamp(34px,3.6vw,46px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--quit)}
+.oc.ref .ob{color:#a1a1a6}
+.oc h3{font-size:16px;font-weight:600;letter-spacing:-.015em;margin:0}
+.oc p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.45}
+.u100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 6px}
+.u100 i{aspect-ratio:1;border-radius:50%;background:#2c2c2e;transition:background-color .35s,transform .35s}
+.u100 i.on{background:var(--quit)}
+.u100 i.mid{background:color-mix(in srgb,var(--quit) 45%,#2c2c2e)}
+.oc.ref .u100 i.on{background:#a1a1a6}
+.oc a{font-size:13px;font-weight:500;margin-top:auto}
+.fine{font-size:13.5px;color:var(--mut2);margin:18px 0 0;max-width:70ch}
+@media (max-width:900px){.ogrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ogrid{gap:10px}.oc{padding:14px}.u100{gap:3px}.qw{padding:8vh 0;min-height:50vh}}
+
 /* popover */
 #pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--pop);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--popsh);padding:14px 16px 12px;opacity:0;transform:translateY(4px) scale(.985);transition:opacity .15s,transform .15s;pointer-events:none;left:0;top:0}
 #pop.show{opacity:1;transform:none;pointer-events:auto}
@@ -415,6 +460,23 @@ footer b{color:var(--ink2);font-weight:600}
       </div>
     </div>
     <div class="chapters" id="chapters"></div>
+  </div>
+</section>
+<section class="dark words" id="words">
+  <div class="wrap">
+    <p class="kicker">In their own words</p>
+    <h2>This is what the people building it are saying.</h2>
+    <div id="qwall"></div>
+  </div>
+</section>
+
+<section class="dark odds" id="odds">
+  <div class="wrap">
+    <p class="kicker">The odds they give</p>
+    <h2>Their own estimates, out of 100.</h2>
+    <p class="sub">Each grid is 100 dots. Red dots are the chance each person has put on AI killing or overpowering humanity. Russian roulette, a phrase Stuart Russell used for the AI race, is shown for scale.</p>
+    <div class="ogrid" id="ogrid"></div>
+    <p class="fine">These are personal judgments, not measurements, and many other experts put the odds far lower. They matter because of who is saying them.</p>
   </div>
 </section>
 
@@ -827,15 +889,20 @@ $("#gbtn").onclick=()=>{guess=+$("#gin").value;$("#gdone").hidden=false;$("#gbtn
 
 /* geometry */
 let G={cw:0,pitch:0,W:0,H:0};
+const maxPre=Math.max(...cols.map(c=>c.filter(e=>tkey(e.d)<="2026-08-31").length));
+function layout(p){const sz=Math.max(5,p-2.5);G.pitch=p;
+  document.querySelectorAll("#swarm .tdot").forEach(b=>{const q=+b.dataset.q,k=+b.dataset.k;b.style.left=(G.cw*(q+.5))+"px";b.style.bottom=(p*(k+.5))+"px";b.style.width=b.style.height=sz+"px";});
+  document.querySelectorAll("#swarm .ctot").forEach(t=>{t.style.bottom=(p*(+t.dataset.n)+4)+"px";});}
 function buildTower(){
   const box=$("#swarm");const W=box.clientWidth,H=box.clientHeight;const cw=W/NQ;
-  const pitch=Math.min(cw*.82,18,(H-44)/maxCol);const size=Math.max(5,pitch-2.5);G={cw,pitch,W,H};
+  const fit=Math.min(cw*.82,18,(H-44)/maxCol),zoom=Math.min(cw*.86,30,(H-30)/(maxPre+1));G={cw,pitch:fit,W,H,fit,zoom};
   box.querySelectorAll(".tdot,.ann2,.ctot").forEach(d=>d.remove());
   cols.forEach((c,qi)=>{c.forEach((e,k)=>{const b=document.createElement("button");b.className="tdot"+(e.ctx?" ctx":"");
-    b.style.setProperty("--c",dotColor(e));b.style.left=(cw*(qi+.5))+"px";b.style.bottom=(pitch*(k+.5))+"px";b.style.width=b.style.height=size+"px";
+    b.style.setProperty("--c",dotColor(e));b.dataset.q=qi;b.dataset.k=k;
     b.dataset.id=e.id;b.dataset.d=e.d.length===7?e.d+"-15":e.d;b.tabIndex=-1;
     b.setAttribute("aria-label",`${fmt(e.d,true)}: ${e.nm}. ${e.title}`);bindPop(b,()=>popFor(e));box.appendChild(b);});
-    const n=c.filter(e=>!e.ctx).length;if(n){const t=document.createElement("span");t.className="ctot num";t.textContent=n;t.style.left=(cw*(qi+.5))+"px";t.style.bottom=(pitch*c.length+4)+"px";box.appendChild(t);}});
+    const n=c.filter(e=>!e.ctx).length;if(n){const t=document.createElement("span");t.className="ctot num";t.textContent=n;t.dataset.n=c.length;t.style.left=(cw*(qi+.5))+"px";box.appendChild(t);}});
+  box.classList.add("nt");layout(cur>=5?fit:zoom);void box.offsetWidth;box.classList.remove("nt");
   $("#flare").style.left=(cw*14.5)+"px";
   $("#axis").innerHTML=[0,1,2,3].map(y=>`<i style="left:${cw*y*4}px"></i><span data-y="${Q0+y}" style="left:${cw*(y*4+2)}px">${Q0+y}</span>`).join("")+`<i style="left:${W-1}px"></i>`;
   applyStage(cur,true);
@@ -857,12 +924,12 @@ function drawAnn(i){const box=$("#swarm");box.querySelectorAll(".ann2").forEach(
     box.appendChild(a);requestAnimationFrame(()=>a.classList.add("on"));});}
 
 /* stage state */
-let cur=-1,shown=0;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1,shown=0,zT=0;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tw=0;function tweenCtr(to){const el=$("#ctr");const from=+el.textContent||0;shown=to;const id=++tw;if(RM||from===to){el.textContent=to;return;}
   const t0=performance.now(),dur=Math.min(900,180+Math.abs(to-from)*40);
   const step=t=>{if(id!==tw)return;const k=Math.min(1,(t-t0)/dur),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 function applyStage(i,instant){
-  if(i<0)i=0;const c=CH[i],prevEnd=i>0?CH[i-1].end:"0000";const end=c.end;const last=c.final||i===CH.length-1;
+  if(i<0)i=0;document.querySelectorAll("#swarm .ann2").forEach(a=>a.remove());const c=CH[i],prevEnd=i>0?CH[i-1].end:"0000";const end=c.end;const last=c.final||i===CH.length-1;
   const dots=[...document.querySelectorAll("#swarm .tdot")];let delay=0;
   dots.sort((a,b)=>a.dataset.d<b.dataset.d?-1:1).forEach(d=>{const on=d.dataset.d<=end;const isNew=d.dataset.d>prevEnd&&on;
     if(on&&!d.classList.contains("in")){if(instant||RM)d.classList.add("in");else{const dd=delay;delay+=Math.max(14,90-dots.length);setTimeout(()=>{if(d.dataset.d<=CH[Math.max(cur,0)].end)d.classList.add("in");},dd);}}
@@ -875,6 +942,13 @@ function applyStage(i,instant){
   $(".stg").classList.toggle("hot",!!c.hot);$(".stg").classList.toggle("tot",!!c.totals);
   document.querySelectorAll("#axis span").forEach(s=>s.classList.toggle("on",i>0&&+s.dataset.y<=+end.slice(0,4)));
   document.querySelectorAll(".ch").forEach(ch=>ch.classList.toggle("on",+ch.dataset.i===i));
+  $("#story").classList.toggle("night",!!c.hot);setTimeout(navTone,950);
+  const wantFit=i>=5;clearTimeout(zT);$(".stg").classList.remove("burst");
+  if(wantFit&&G.pitch!==G.fit){
+    if(instant||RM){layout(G.fit);drawAnn(i);}
+    else{$(".stg").classList.add("burst");zT=setTimeout(()=>{layout(G.fit);$(".stg").classList.remove("burst");setTimeout(()=>drawAnn(cur),900);},delay+1100);}
+    return;}
+  if(!wantFit&&G.pitch!==G.zoom)layout(G.zoom);
   setTimeout(()=>drawAnn(i),instant||RM?0:Math.min(600,delay+120));
 }
 const io=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.i;if(i!==cur){cur=i;hidePop();applyStage(i);}}});},{rootMargin:"-45% 0px -45% 0px"});
@@ -887,6 +961,42 @@ function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-copy]");if(!b)return;ev.preventDefault();ev.stopPropagation();
   const url=location.origin+location.pathname+"#"+b.dataset.copy;
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Link copied"),()=>{prompt("Copy this link",url);});});
+
+
+/* nav follows the section under it */
+const navEl=document.querySelector(".nav");let navRaf=0;
+function navTone(){navRaf=0;const el=document.elementFromPoint(innerWidth/2,60);const dark=!!(el&&el.closest("section.dark,section.story.night"));navEl.classList.toggle("onDark",dark);}
+addEventListener("scroll",()=>{if(!navRaf)navRaf=requestAnimationFrame(navTone);},{passive:true});
+/* ===================== IN THEIR OWN WORDS ===================== */
+const WORDS=[
+ ["2024-10-23","Miles Brundage","Neither OpenAI nor any other frontier lab is ready…","is ready"],
+ ["2026-01-26","Dario Amodei","We are considerably closer to real danger in 2026 than we were in 2023.","real danger"],
+ ["2026-02-09","Mrinank Sharma","The world is in peril.","in peril",true],
+ ["2026-09-09","Jacob Coxon","They are racing straight to self-improving superintelligence and gambling with our lives.","gambling with our lives"],
+ ["2026-09-11","Joe Benton","…and we may not survive this.","may not survive this"],
+ ["2026-09-15","Bilal Chughtai","I earnestly believe that AI has the potential to kill us all.","kill us all"],
+ ["2026-11-22","Alexandr Wang","How humanity acts over the next year will have great consequence.","the next year"],
+ ["2026-12-04","Vie McCoy","I suspect we are on track for permanent human disempowerment.","permanent human disempowerment"],
+ ["2026-12-05","Jaan Tallinn","…extinction in the next few years.","extinction",true]
+];
+$("#qwall").innerHTML=WORDS.map(([d,n,q,hl])=>{const e=find(d,n);if(!e)return "";
+  const body=esc(q).replace(esc(hl),`<mark>${esc(hl)}</mark>`);
+  return `<figure class="qw" data-id="${e.id}"><blockquote>“${body}”</blockquote><figcaption>${av(n,40,13)}<span><b>${esc(n)}</b> · ${esc(PEOPLE[n]?PEOPLE[n][1]:e.role)} · ${fmt(d,true)} <a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a></span></figcaption></figure>`;}).join("");
+const qio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");}),{rootMargin:"-30% 0px -30% 0px"});
+document.querySelectorAll(".qw").forEach(q=>qio.observe(q));
+
+/* ===================== THE ODDS THEY GIVE ===================== */
+const ODDS=[
+ {n:"Geoffrey Hinton",d:"2026-10-13",lo:10,hi:20,big:"10–20%",h:"Geoffrey Hinton",p:"Nobel laureate. His odds that AI wipes out humanity. Lighter dots are the top of his range."},
+ {n:"Evan Hubinger",d:"2026-09-09",lo:10,hi:10,big:"10%+",h:"Evan Hubinger",p:"Leads alignment science at Anthropic. Odds AI kills everyone within a decade."},
+ {n:"Paul Christiano",d:"2026-11-17",lo:10,hi:10,big:"~10%",h:"Paul Christiano",p:"OpenAI board member. Odds of an AI takeover in the next year."},
+ {ref:true,lo:17,hi:17,big:"17%",h:"Russian roulette",p:"One bullet, six chambers. The comparison Stuart Russell reached for."}
+];
+$("#ogrid").innerHTML=ODDS.map((o,i)=>{const e=o.ref?null:find(o.d,o.n);
+  return `<div class="oc${o.ref?" ref":""}" data-lo="${o.lo}" data-hi="${o.hi}"><div class="ob num">${o.big}</div><div class="u100">${"<i></i>".repeat(100)}</div><h3>${o.h}</h3><p>${o.p}</p>${e?`<a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a>`:""}</div>`;}).join("");
+const oio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;oio.unobserve(en.target);const c=en.target,lo=+c.dataset.lo,hi=+c.dataset.hi;
+  [...c.querySelectorAll(".u100 i")].forEach((d,k)=>{if(k<hi)setTimeout(()=>d.classList.add(k<lo?"on":"mid"),RM?0:120+k*55);});}),{threshold:.4});
+document.querySelectorAll(".oc").forEach(c=>oio.observe(c));
 
 /* ===================== WALL ===================== */
 function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
