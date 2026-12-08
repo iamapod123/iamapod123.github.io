@@ -580,6 +580,119 @@ section.story.night .prog i{background:#2c2c2e}
 .stg .legend{color:var(--mut2)}
 @media (max-width:860px){.stg{border-radius:22px;padding:14px 14px 10px}.prog{margin:0 0 8px}.prog button{padding:4px 0}.gl span{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){.tdot,.odr,.gl{transition:none!important}.tdot.rip::after{animation:none}}
+
+/* ================= v9: product system ================= */
+:root{--hot:light-dark(#e0281b,#ff453a);--dotc:light-dark(#b9b9be,#56565b)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* header */
+.top{padding:72px 0 48px}
+.top h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.048em;font-weight:700;max-width:13ch;margin:14px 0 20px}
+.top h1 em{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink);font-style:normal}
+.top .lede{font-size:clamp(18px,1.9vw,22px);line-height:1.4;color:var(--mut);max-width:34ch;letter-spacing:-.016em}
+.top .lede b,.ch p b{font-weight:inherit;color:var(--ink)}
+.eyebrow{font-size:13px!important;font-weight:500!important;color:var(--mut)!important;letter-spacing:0!important}
+.eyebrow i{display:none!important}
+.scrollcue{margin-top:28px;color:var(--ink);font-weight:500}
+.scrollcue svg{animation:none}
+.kicker{color:var(--mut)!important;font-weight:500!important}
+/* chapters */
+.chl{color:var(--mut)!important;font-weight:500!important;gap:10px!important;font-size:13px!important}
+.chl i{display:none}
+.chn{color:var(--ink);font-weight:600}
+.ch h3{font-size:clamp(28px,3.1vw,40px);letter-spacing:-.04em;line-height:1.06}
+.ch p{font-size:18px;line-height:1.5;letter-spacing:-.012em}
+.ch .big{color:var(--ink)}
+section.story.night .ch .big{color:var(--hot)}
+.cta2{display:inline-flex;gap:6px;margin-top:22px;font-size:17px;font-weight:500;color:var(--acc)}
+.cta2:hover{text-decoration:underline}
+.chips2,.guess{display:none!important}
+/* chart card */
+.stg{border-radius:24px!important;box-shadow:none!important;border:1px solid var(--line)!important}
+section.story.night .stg{border-color:#2c2c2e!important;background:#0c0c0d}
+.flare{display:none!important}
+.stg.burst .ctrw b{animation:none}
+.tdot.rip::after{display:none}
+.yband.y26{background:none!important}
+.yband.alt{background:color-mix(in srgb,var(--fill) 38%,transparent)}
+section.story.night .yband.alt{background:rgba(255,255,255,.025)}
+.tdot.old{opacity:.5}
+.tdot:hover,.tdot:focus-visible,.tdot.act{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)!important}
+.stg.hot .ctrw b{color:var(--hot)}
+.ctrw span{color:var(--mut)}
+.prog .now i::after{background:var(--ink)!important}
+section.story.night .prog .now i::after{background:var(--hot)!important}
+/* NYT-style annotations: text and a hairline, no pills */
+.ann2 span{background:none!important;color:var(--ink)!important;box-shadow:none!important;padding:0 0 2px!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:-.01em}
+.ann2 i{width:1px!important;height:12px!important;background:var(--ink)!important;opacity:.4!important}
+.scrub span{border-radius:8px;box-shadow:0 4px 14px -6px rgba(0,0,0,.18)}
+.legend i{width:8px!important;height:8px!important}
+.seg2{background:transparent!important;padding:0!important;gap:2px}
+.seg2 button{color:var(--mut2)!important;padding:5px 10px!important;border-radius:999px!important}
+.seg2 button[aria-pressed=true]{background:var(--fill)!important;color:var(--ink)!important;box-shadow:none!important}
+section.story.night .seg2 button[aria-pressed=true]{background:#2c2c2e!important}
+/* quotes: Apple grey-to-white reveal */
+.words .kicker{color:#86868b!important}
+.qw blockquote{color:#6e6e73;font-weight:600;letter-spacing:-.035em}
+.qw mark{background:none!important;color:#6e6e73;transition:color 1.4s cubic-bezier(.2,.8,.2,1) .25s;padding:0}
+.qw.in mark{color:#f5f5f7}
+.qw figcaption,.qs figcaption{gap:8px;font-size:14px;color:#86868b;flex-wrap:wrap}
+.qw figcaption b,.qs figcaption b{color:#f5f5f7;font-weight:600}
+.qw figcaption span::before,.qs figcaption span::before,.qw figcaption a::before,.qs figcaption a::before{content:"·";margin-right:8px;color:#48484a}
+.qw figcaption a,.qs figcaption a{color:#86868b;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#48484a}
+.qs blockquote{color:#f5f5f7}
+/* odds: open layout, hairlines */
+.ogrid{gap:40px!important}
+.oc{background:none!important;border:0!important;border-top:1px solid #2c2c2e!important;border-radius:0!important;padding:22px 0 0!important}
+.oc.ref{border-top-style:dashed!important}
+.oc .ob{color:var(--hot)!important;font-size:clamp(36px,3.8vw,52px)!important}
+.oc.ref .ob{color:#86868b!important}
+.u100{gap:5px!important}
+.u100 i{background:#1c1c1e!important}
+.u100 i.on{background:var(--hot)!important}
+.u100 i.mid{background:color-mix(in srgb,var(--hot) 40%,#1c1c1e)!important}
+.oc.ref .u100 i.on{background:#86868b!important}
+.oc a{color:#86868b!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#48484a}
+/* record list */
+.it .avs,.it>summary>.cic{display:none!important}
+.it .dt{width:58px}
+.ib{padding-left:86px}
+.yr.hot .yl,.yr.hot .yc{color:var(--hot)}
+.yr.hot .ybar i{background:var(--hot)}
+.ybar{height:4px}
+.ybar i{background:var(--ink);opacity:.25}
+.yr.hot .ybar i{opacity:1}
+.list{box-shadow:none!important}
+/* people: credits-style list */
+.pst{display:none!important}
+.pg .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px;padding:4px 18px 18px}
+.face{flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:1px!important;padding:10px 10px!important;margin:0 -10px;border-radius:10px;width:auto}
+.face:hover,.face.act{background:var(--fill)}
+.face b{font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.face small{font-size:13px!important;color:var(--mut)!important;font-weight:400!important;white-space:normal!important;max-width:none!important;line-height:1.3!important}
+/* popover */
+#pop .ph>.av,#pop .ph>.cic{display:none}
+#pop{border-radius:16px}
+#pop .more{border-radius:999px}
+@media (max-width:860px){
+ .top{padding:40px 0 28px}
+ .stg{border-radius:20px!important}
+ .ch p{font-size:16.5px}
+}
+@media (max-width:700px){
+ .pg .faces{grid-template-columns:1fr 1fr;gap:0 14px;padding:2px 14px 14px}
+ .it .dt{width:46px}
+ .ib{padding-left:68px}
+ .ogrid{gap:28px 16px!important}
+}
+
+.logo i{animation:none!important;background:var(--hot)!important}
+.top h1{max-width:17ch}
+.qw figcaption a::before,.qs figcaption a::before{display:inline-block}
+.it .sdot{display:none}
+.ib blockquote{border-left-color:var(--line2)!important}
+
+.qw figcaption a::before,.qs figcaption a::before{content:none}
+.qw figcaption a,.qs figcaption a{margin-left:6px}
 </style>
 </head>
 <body>
@@ -592,8 +705,7 @@ section.story.night .prog i{background:#2c2c2e}
 </div></nav>
 
 <header class="top">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
+    <div class="wrap">
     <span class="eyebrow"><i></i><span id="eb">Updated December 7, 2026</span></span>
     <h1>The people building AI are <em>sounding the alarm</em></h1>
     <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, with sources.</p>
@@ -613,7 +725,7 @@ section.story.night .prog i{background:#2c2c2e}
         <div class="prog" id="prog" role="group" aria-label="Story chapters"></div>
         <p class="sr" id="srsum"></p><div class="tower" id="swarm"><div class="flare" id="flare"></div></div>
         <div class="axis" id="axis"></div>
-        <div class="stg-ft"><div class="seg2" id="cby" role="group" aria-label="Colour the dots by"><button data-v="what" aria-pressed="true">What they did</button><button data-v="who" aria-pressed="false">Who said it</button></div><div class="legend" id="legend"></div></div>
+        <div class="stg-ft"><div class="seg2" id="cby" role="group" aria-label="Colour the dots by"><button data-v="focus" aria-pressed="true">Overview</button><button data-v="what" aria-pressed="false">By action</button><button data-v="who" aria-pressed="false">By role</button></div><div class="legend" id="legend"></div></div>
       </div>
     </div>
     <div class="chapters" id="chapters"></div>
@@ -1005,8 +1117,8 @@ const compare=nSep>nPre?`more than in all of 2023, 2024 and 2025 combined (${nPr
 /* who said it: one colour per kind of person */
 const RCOL={leader:"var(--r-leader)",researcher:"var(--r-res)",pioneer:"var(--r-sci)",investor:"var(--r-inv)",policy:"var(--r-pol)"};
 const roleOf=e=>e.roles&&e.roles[0]||"researcher";
-let colorBy="what";
-const dotColor=e=>e.ctx?"var(--context)":colorBy==="who"?RCOL[roleOf(e)]:col(e.p);
+let colorBy="focus";
+const dotColor=e=>e.ctx?"var(--context)":colorBy==="focus"?(e.y==="2026"?"var(--hot)":"var(--dotc)"):colorBy==="who"?RCOL[roleOf(e)]:col(e.p);
 const CH=[
  {end:"2022-12-31",lab:"How to read this",c:"var(--mut)",h:"Every dot is a warning.",
   p:`Each dot is one person who builds AI, funds it or governs it going on the record: <b>quitting in protest</b>, <b>warning of catastrophe</b>, or <b>calling for a pause</b>. Each column is three months. Tap any dot to read what they said.`,chips:[],guess:true},
@@ -1023,33 +1135,28 @@ const CH=[
   p:`Anthropic's CEO writes that we are “considerably closer to real danger”. Its head of safeguards research quits, saying the world is in peril. In July, OpenAI's AI agents escape a test and <b>hack another company</b>. Weeks later, 1,100+ lab employees ask Washington for a way to slow down.`,
   chips:[["2026-01-26","Dario Amodei"],["2026-02-09","Mrinank Sharma"],["2026-07-21","Hugging Face","Hugging Face hack"],["2026-07-28","Dario Amodei","1,100 staff letter"]]},
  {end:"2026-09-30",lab:"September 2026",c:"var(--quit)",hot:true,h:"Then it breaks open",ann:[[14,`${nSep} in September alone`]],
-  p:`<span class="gres" id="gres"></span>Anthropic researcher Jacob Coxon quits, saying the labs are “gambling with our lives”. Within days, colleagues at Anthropic and Google DeepMind follow him out, and the leaders of <b>Anthropic, OpenAI, xAI, Microsoft and Google DeepMind</b> all back slowing down. <b>${nSep} statements in one month</b>, ${compare}.`,
+  p:`Anthropic researcher Jacob Coxon quits, saying the labs are “gambling with our lives”. Within days, colleagues at Anthropic and Google DeepMind follow him out, and the leaders of <b>Anthropic, OpenAI, xAI, Microsoft and Google DeepMind</b> all back slowing down. <b>${nSep} statements in one month</b>, ${compare}.`,
   chips:[["2026-09-09","Jacob Coxon"],["2026-09-11","Joe Benton"],["2026-09-12","Josh Engels"],["2026-09-12","Dario Amodei","Pace the frontier"],["2026-09-12","Sam Altman"],["2026-09-23","Bernie Sanders","Ban bill"]]},
  {end:"2026-12-31",lab:"October – December 2026",c:"var(--warn)",hot:true,h:"No longer fringe",ann:[[15,`+${nQ4} since October`]],
   p:`Meta's AI chief warns “superintelligence is arriving”. OpenAI's newest board member puts the odds of an AI takeover in the next year near one in ten. In the past week alone, an OpenAI researcher quit warning of <b>“permanent human disempowerment”</b>, and Anthropic investor Jaan Tallinn told the BBC he expects extinction within years if nothing changes.`,
   chips:[["2026-11-22","Alexandr Wang"],["2026-11-17","Paul Christiano"],["2026-12-04","Vie McCoy"],["2026-12-05","Jaan Tallinn"],["2026-12-06","Dario Amodei","Global pause"]]},
  {end:"2026-12-31",lab:"Where we are",c:"var(--quit)",hot:true,final:true,h:"",totals:true,
-  p:`These are not outside critics. They are the people who build AI, run it and pay for it, and the lawmakers now listening to them. Switch the chart to <b>Who</b> to see the lab leaders and lawmakers pile in during 2026. Every statement is below, each with its source.`,chips:[]}
+  p:`These are not outside critics. They are the people who build AI, run it and pay for it, and the lawmakers now listening to them. Switch the chart to <b>By role</b> to see the lab leaders and lawmakers pile in during 2026. Every statement is below, each with its source.`,chips:[]}
 ];
 $("#chapters").innerHTML=CH.map((c,i)=>`<section class="ch" data-i="${i}"><div class="chc">
-  <p class="chl" style="--c:${c.c}"><i></i>${c.lab}</p>
+  <p class="chl">${i?`<span class="chn num">${String(i).padStart(2,"0")}</span>`:""}${c.lab}</p>
   ${c.final?`<div class="big">${n26} of ${real.length}</div><h3>statements came in 2026.</h3>`:`<h3>${c.h}</h3>`}
   <p>${c.p}</p>
-  ${c.guess?`<div class="guess" id="guess"><p class="gq">Before you scroll: how many statements do you think came in <b>September 2026 alone</b>?</p>
+  ${false?`<div class="guess" id="guess"><p class="gq">Before you scroll: how many statements do you think came in <b>September 2026 alone</b>?</p>
      <div class="grow"><input type="range" id="gin" min="0" max="30" value="5" aria-label="Your guess"><output id="gout" class="num">5</output><button class="gbtn" id="gbtn">Lock it in</button></div>
      <p class="gdone" id="gdone" hidden>Locked in. Keep scrolling to see the answer.</p></div>`:""}
-  ${c.chips.length?`<div class="chips2">${c.chips.map(([d,n,l])=>{const e=find(d,n);if(!e)return "";const k=col(e.p);
+  ${false?`<div class="chips2">${c.chips.map(([d,n,l])=>{const e=find(d,n);if(!e)return "";const k=col(e.p);
      const face=e.people.length?av(e.people.includes(n)?n:e.people[0],26,10):`<span class="cic">${info}</span>`;
      return `<button class="pchip" data-id="${e.id}" style="--c:${k}">${face}${esc(l||n.split(" ").slice(-1)[0])}<i class="k"></i></button>`;}).join("")}</div>`:""}
-  ${c.final?`<a class="cta" href="#timeline">See every statement ↓</a>`:""}
+  ${c.final?`<a class="cta2" href="#timeline">See every statement <span aria-hidden="true">›</span></a>`:""}
 </div></section>`).join("");
 document.querySelectorAll(".pchip").forEach(b=>{const e=E[+b.dataset.id.slice(1)];bindPop(b,()=>popFor(e));});
-/* guess */
-let guess=null;
-$("#gin").addEventListener("input",ev=>{$("#gout").textContent=ev.target.value;});
-$("#gbtn").onclick=()=>{guess=+$("#gin").value;$("#gdone").hidden=false;$("#gbtn").disabled=true;$("#gin").disabled=true;
-  const diff=nSep-guess;
-  $("#gres").innerHTML=`<b>You guessed ${guess}. The real number is ${nSep}.</b> `+(Math.abs(diff)<=2?"Close. ":diff>0?`That's ${diff} more than you expected. `:"");};
+/* guess removed */
 
 /* geometry */
 let G={cw:0,pitch:0,W:0,H:0};
@@ -1075,7 +1182,7 @@ function buildTower(){
   $("#axis").innerHTML=[0,1,2,3].map(y=>`<i style="left:${cw*y*4}px"></i><span data-y="${Q0+y}" style="left:${cw*(y*4+2)}px">${Q0+y}</span>`).join("")+`<i style="left:${W-1}px"></i>`;
   applyStage(cur,true);
 }
-function legendHTML(){return colorBy==="who"
+function legendHTML(){if(colorBy==="focus")return `<span><i style="--c:var(--dotc)"></i>2023–2025</span><span><i style="--c:var(--hot)"></i>2026</span>`;return colorBy==="who"
   ?Object.entries(ROLES).map(([k,l])=>`<span><i style="--c:${RCOL[k]}"></i>${l}</span>`).join("")
   :["quit","warn","pause","letter","action"].map(t=>`<span><i style="--c:${col(t)}"></i>${TYPES[t].label}</span>`).join("")+`<span><i class="hollow" style="--c:var(--context)"></i>Background</span>`;}
 function setColorBy(v){colorBy=v;document.querySelectorAll("#cby button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
@@ -1124,7 +1231,7 @@ function applyStage(i,instant){
   if(!wantFit&&G.pitch!==G.zoom)layout(G.zoom);
   setTimeout(()=>drawAnn(i),instant||RM?0:Math.min(600,delay+120));
 }
-const io=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.i;if(i!==cur){cur=i;hidePop();applyStage(i);}}});},{rootMargin:"-45% 0px -45% 0px"});
+const io=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.i;if(i!==cur){cur=i;hidePop();applyStage(i);}}});},{rootMargin:innerWidth<=860?"-62% 0px -30% 0px":"-45% 0px -45% 0px"});
 document.querySelectorAll(".ch").forEach(ch=>io.observe(ch));
 buildTower();
 let rT,lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<4)return;lastW=innerWidth;clearTimeout(rT);rT=setTimeout(()=>{hidePop();buildTower();render();},150);});
@@ -1170,11 +1277,11 @@ const WORDS=[
 ];
 const FEAT=new Set(["Dario Amodei","Jacob Coxon","Bilal Chughtai","Jaan Tallinn"]);
 $("#qmore").innerHTML=WORDS.filter(w=>!FEAT.has(w[1])).map(([d,n,q])=>{const e=find(d,n);if(!e)return "";
-  return `<figure class="qs"><blockquote>“${esc(q)}”</blockquote><figcaption>${av(n,28,10.5)}<span><b>${esc(n)}</b> · ${fmt(d,true)} <a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a></span></figcaption></figure>`;}).join("");
+  return `<figure class="qs"><blockquote>“${esc(q)}”</blockquote><figcaption><b>${esc(n)}</b><span>${fmt(d,true)}</span><a href="${e.src[1]}" target="_blank" rel="noopener">Source</a></figcaption></figure>`;}).join("");
 $("#moreqc").textContent=WORDS.filter(w=>!FEAT.has(w[1])).length+" quotes";
 $("#qwall").innerHTML=WORDS.filter(w=>FEAT.has(w[1])).map(([d,n,q,hl])=>{const e=find(d,n);if(!e)return "";
   const body=esc(q).replace(esc(hl),`<mark>${esc(hl)}</mark>`);
-  return `<figure class="qw" data-id="${e.id}"><blockquote>“${body}”</blockquote><figcaption>${av(n,40,13)}<span><b>${esc(n)}</b> · ${esc(PEOPLE[n]?PEOPLE[n][1]:e.role)} · ${fmt(d,true)} <a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a></span></figcaption></figure>`;}).join("");
+  return `<figure class="qw" data-id="${e.id}"><blockquote>“${body}”</blockquote><figcaption><b>${esc(n)}</b><span>${esc(PEOPLE[n]?PEOPLE[n][1]:e.role)} · ${fmt(d,true)}</span><a href="${e.src[1]}" target="_blank" rel="noopener">Source</a></figcaption></figure>`;}).join("");
 const qio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");}),{rootMargin:"-30% 0px -30% 0px"});
 document.querySelectorAll(".qw").forEach(q=>qio.observe(q));
 
@@ -1195,9 +1302,9 @@ document.querySelectorAll(".oc").forEach(c=>oio.observe(c));
 function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
 const mainEntry=n=>{const l=entriesOf(n);return l.find(x=>x.people.length===1)||l[0];};
 $("#wall").innerHTML=`<div class="panel plist">`+GROUPS.map(([g,h,p],gi)=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
- const stack=names.slice(0,5).map(n=>av(n,28,10)).join("")+(names.length>5?`<span class="av more" style="width:28px;height:28px">+${names.length-5}</span>`:"");
+ const stack="";
  return `<details class="pg"><summary><span class="pt"><b>${h}</b><span>${p}</span></span><span class="avs pst">${stack}</span><span class="yc num">${names.length}</span><i class="chev" aria-hidden="true"></i></summary><div class="faces">${names.map(n=>{const e=mainEntry(n);
-  return `<button class="face" data-n="${esc(n)}" style="--c:${col(e.p)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}">${av(n,46,14.5,col(e.p))}<small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></details>`;}).join("")+`</div>`;
+  return `<button class="face" data-n="${esc(n)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}"><b>${esc(n)}</b><small>${esc(PEOPLE[n][1])}</small></button>`;}).join("")}</div></details>`;}).join("")+`</div>`;
 document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=mainEntry(n);
   const extra=list.length>1?`<p class="pb" style="margin-top:8px">${list.length} entries for ${esc(n.split(" ")[0])}. <button class="more" data-person="${esc(n)}" style="margin-left:4px">See all</button></p>`:"";
   return popFor(e,extra);});});
@@ -1233,7 +1340,7 @@ function row(e){const c=col(e.p);const ps=e.people.slice(0,3),more=e.people.leng
   <time class="dt" datetime="${e.d}">${fmt(e.d)}</time>${a}
   <span class="ttl"><b>${esc(e.nm)}</b><span>${esc(e.title)}</span></span><i class="sdot" aria-hidden="true"></i><i class="chev" aria-hidden="true"></i></summary>
   <div class="ib"><div class="rl">${esc(e.role)}</div><p>${esc(e.body)}</p>
-  ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:""}${e.names?`<div class="names">${e.names}</div>`:""}${e.note?`<div class="note">ⓘ ${esc(e.note)}</div>`:""}
+  ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:""}${e.names?`<div class="names">${e.names}</div>`:""}${e.note?`<div class="note">Note: ${esc(e.note)}</div>`:""}
   <div class="ft">${tmarks(e)}<button class="lk2" data-copy="${e.id}" aria-label="Copy a link to this statement">Copy link</button><a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ${ext}</a></div></div>
  </details>`;}
 const YNOTE={2023:"The first warnings",2024:"Safety teams walk out",2025:"Warnings go mainstream",2026:"The explosion"};
