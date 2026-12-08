@@ -285,6 +285,7 @@ section.dark h2{max-width:22ch}
 @media (max-width:900px){.ogrid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.ogrid{gap:10px}.oc{padding:14px}.u100{gap:3px}.qw{padding:8vh 0;min-height:50vh}}
 
+
 /* popover */
 #pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--pop);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--popsh);padding:14px 16px 12px;opacity:0;transform:translateY(4px) scale(.985);transition:opacity .15s,transform .15s;pointer-events:none;left:0;top:0}
 #pop.show{opacity:1;transform:none;pointer-events:auto}
@@ -424,6 +425,111 @@ footer b{color:var(--ink2);font-weight:600}
   .it h4{font-size:17px}
   .faces{grid-template-columns:repeat(5,1fr)}
 }
+
+/* v7: calm, folded */
+.scrollcue{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14px;font-weight:500;color:var(--mut);text-decoration:none}
+.scrollcue svg{width:16px;height:16px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.top{padding:44px 0 34px}
+details>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--mut2);border-bottom:2px solid var(--mut2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s cubic-bezier(.2,.8,.2,1);margin:0 4px 0 6px}
+details[open]>summary>.chev{transform:rotate(-135deg) translate(-1px,-1px)}
+.yr{border-top:1px solid var(--line)}
+.yr:last-child{border-bottom:1px solid var(--line)}
+.yr>summary{display:flex;align-items:center;gap:16px;padding:22px 2px}
+.yl{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1;min-width:2.6em}
+.yn{font-size:15px;color:var(--mut);font-weight:500;min-width:0;flex:0 1 210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ybar{flex:1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;min-width:40px}
+.ybar i{display:block;height:100%;border-radius:3px;background:var(--mut2)}
+.yr.hot .ybar i{background:var(--quit)}
+.yr.hot .yl,.yr.hot .yc{color:var(--quit)}
+.yc{font-size:15px;font-weight:600;min-width:2ch;text-align:right;color:var(--ink2)}
+.yb{padding:0 0 26px}
+.yb .month{margin-top:14px}
+.yb .month:first-child{margin-top:0}
+.it{display:block;padding:0;scroll-margin-top:170px}
+.it>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:58px}
+.it>summary:hover{background:var(--card2)}
+.it .dt{padding:0;width:50px;flex:none}
+.it .avs{flex:none}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ttl b{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.ttl span{font-size:14px;color:var(--mut);line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.it[open] .ttl span{-webkit-line-clamp:unset;color:var(--ink);font-weight:500}
+.it .sdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.it.ctx .sdot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--context)}
+.ib{padding:0 18px 18px 78px}
+.ib .rl{margin-bottom:8px}
+.ib p{font-size:15px;color:var(--mut);line-height:1.52;margin:0;max-width:68ch}
+.ib blockquote{margin:12px 0 0;padding:2px 0 2px 13px;border-left:2.5px solid var(--c);font-size:15.5px;line-height:1.45;font-weight:500;color:var(--ink);max-width:62ch}
+.it[open]{background:var(--card)}
+.it[open]>summary{background:transparent}
+.controls .row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.controls .search{flex:1 1 0;min-width:0}
+.controls .count{font-size:13px;color:var(--mut2);margin-top:8px}
+.fdd{position:relative;flex:none}
+.fbtn{height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:500;cursor:pointer;color:var(--ink)}
+.fbtn svg{width:16px;height:16px}
+.fbtn b{display:none;min-width:19px;height:19px;border-radius:10px;background:var(--acc);color:#fff;font-size:11.5px;place-items:center;padding:0 5px}
+.fbtn.on b{display:inline-grid}
+.fpanel{position:absolute;right:0;top:48px;width:min(380px,calc(100vw - 40px));padding:16px;z-index:40;box-shadow:0 20px 50px -12px rgba(0,0,0,.28)}
+.fpanel[hidden]{display:none}
+.fl{font-size:12px;font-weight:600;color:var(--mut2);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}
+.fl+.chips{margin-bottom:12px}
+.chips.wrapc{flex-wrap:wrap;overflow:visible}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.fact{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.lnkb{border:0;background:none;color:var(--acc);font-weight:500;font-size:14px;cursor:pointer;padding:6px 0}
+.donebtn{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;cursor:pointer}
+.wall{display:block}
+.plist{overflow:hidden}
+.pg+.pg{border-top:1px solid var(--line)}
+.pg>summary{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.pg>summary:hover{background:var(--card2)}
+.pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pt b{font-size:16px;font-weight:600;letter-spacing:-.018em}
+.pt span{font-size:13.5px;color:var(--mut);line-height:1.35}
+.pst .av{width:28px;height:28px;font-size:10px;box-shadow:0 0 0 2px var(--card)}
+.pst .av+.av{margin-left:-5px}
+.pst .av{font-size:9px!important;letter-spacing:-.02em}
+.controls{z-index:30}
+.pg[open] .pst{opacity:0}
+.pst{transition:opacity .2s}
+.pg .faces{padding:4px 18px 20px}
+.fold{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;font-size:15px;font-weight:600}
+.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut2);border-bottom:2px solid var(--mut2);transform:rotate(45deg);transition:transform .25s;margin-right:6px}
+.fold[open]>summary::after{transform:rotate(-135deg)}
+.fold .fc{margin-left:auto;margin-right:14px;color:var(--mut2);font-weight:500;font-size:14px}
+.fold .fbody{padding:0 2px 18px}
+.fold.dk{border-color:#2c2c2e}
+.qs{margin:0;padding:18px 0;border-top:1px solid #1c1c1e}
+.qs:first-child{border-top:0}
+.qs blockquote{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.022em;max-width:36ch}
+.qs figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.qs figcaption b{color:var(--ink)}
+.qs .av{width:28px;height:28px;font-size:10.5px;box-shadow:none}
+.words{padding-bottom:60px}
+.qw{min-height:52vh;min-height:52svh;padding:8vh 0}
+footer .fold{margin:0 0 16px}
+footer .fold>summary{font-size:14px;color:var(--ink2)}
+@media (max-width:700px){
+ .yn{display:none}
+ .yr>summary{gap:12px;padding:18px 2px}
+ .it>summary{gap:10px;padding:12px;align-items:flex-start}
+ .it .dt{width:44px;font-size:12px;padding-top:2px}
+ .it .avs{display:none}
+ .it .sdot{margin-top:6px}
+ .ib{padding:0 14px 16px 66px}
+ .pst{display:none}
+ .pg>summary{padding:14px}
+ .pg .faces{padding:4px 14px 18px}
+ .fbtn{padding:0 12px}
+ .controls{position:relative;top:auto}
+ .fpanel{right:-2px}
+}
+
 </style>
 </head>
 <body>
@@ -440,8 +546,8 @@ footer b{color:var(--ink2);font-weight:600}
   <div class="wrap">
     <span class="eyebrow"><i></i><span id="eb">Updated December 7, 2026</span></span>
     <h1>The people building AI are <em>sounding the alarm</em></h1>
-    <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, with sources. <b class="hint">Scroll to watch them pile up.</b></p>
-    <div class="stats" id="stats"></div>
+    <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, with sources.</p>
+    <a class="scrollcue" href="#story"><span>Scroll to watch them pile up</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
 </header>
 
@@ -467,6 +573,7 @@ footer b{color:var(--ink2);font-weight:600}
     <p class="kicker">In their own words</p>
     <h2>This is what the people building it are saying.</h2>
     <div id="qwall"></div>
+    <details class="fold dk" id="moreq"><summary><span>More in their own words</span><span class="fc" id="moreqc"></span></summary><div class="fbody" id="qmore"></div></details>
   </div>
 </section>
 
@@ -482,7 +589,7 @@ footer b{color:var(--ink2);font-weight:600}
 
 <section class="blk tlsec" id="timeline">
   <div class="wrap">
-    <div class="tl-head"><h2 class="h2s">Every statement</h2><p class="sub2">Filter by what happened or who said it, or search a name or lab. Each entry links to its source.</p></div>
+    <div class="tl-head"><p class="kicker">The record</p><h2 class="h2s">Every statement, by year</h2><p class="sub2">Open a year, then tap any entry for the full statement and its source.</p></div>
     <div class="controls" id="controls">
       <div class="row">
         <label class="search" id="searchBox">
@@ -490,13 +597,17 @@ footer b{color:var(--ink2);font-weight:600}
           <input id="q" type="search" placeholder="Search names, labs, quotes" autocomplete="off" aria-label="Search the timeline">
           <button class="clr" id="clr" type="button" aria-label="Clear search">×</button>
         </label>
-        <div class="seg" id="types" role="group" aria-label="Filter by what happened"></div>
+        <div class="fdd">
+          <button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fn"></b></button>
+          <div class="fpanel panel" id="fpanel" hidden>
+            <p class="fl">What happened</p><div class="chips wrapc" id="types" role="group" aria-label="Filter by what happened"></div>
+            <p class="fl">Who</p><div class="chips wrapc" id="roles" role="group" aria-label="Filter by who"></div>
+            <p class="fl">Order</p><div class="chips wrapc"><button class="chip" id="sortBtn">Newest first</button></div>
+            <div class="fact"><button class="lnkb" id="freset">Reset</button><button class="donebtn" id="fdone">Done</button></div>
+          </div>
+        </div>
       </div>
-      <div class="row">
-        <div class="chips" id="roles" role="group" aria-label="Filter by who"></div>
-        <button class="chip" id="sortBtn">Newest first</button>
-        <span class="count" id="count"></span>
-      </div>
+      <div class="count" id="count"></div>
     </div>
     <div id="tl" aria-live="polite"></div>
   </div>
@@ -508,7 +619,7 @@ footer b{color:var(--ink2);font-weight:600}
   <div class="wrap">
     <p class="kicker">Who</p>
     <h2>Everyone who has spoken up</h2>
-    <p class="sub">Tap anyone to see their latest statement. The coloured dot shows what they did.</p>
+    <p class="sub">Open a group, then tap anyone to see what they said.</p>
     <div class="wall" id="wall"></div>
   </div>
 </section>
@@ -517,8 +628,10 @@ footer b{color:var(--ink2);font-weight:600}
 </main>
 
 <footer><div class="wrap">
+  <details class="fold"><summary><span>How this list works</span></summary><div class="fbody">
   <p><b>What's included.</b> Public statements since March 2023 by people who build, fund or pioneered AI, and lawmakers acting on their warnings: resignations in protest, warnings of extinction or catastrophe, and calls for a pause, ban or deliberate slowdown. Grey entries and hollow dots are background events, not statements.</p>
   <p><b>Read positions carefully.</b> Not everyone here wants the same thing. Some call for an outright halt; others want only a coordinated, verifiable slowdown, and some lab leaders oppose pausing alone. Each entry states the person's actual position. Quotes are their own words as reported by the linked source.</p>
+  </div></details>
   <p>Spot someone missing or a mistake? Get in touch through <a href="https://michaelbraden.ca/">michaelbraden.ca</a>.</p>
 </div></footer>
 
@@ -786,7 +899,7 @@ const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.p
 const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang"];
 const n26=real.filter(e=>e.y==="2026").length,nPrev=real.filter(e=>e.y<"2026").length;
 const nSrc=new Set(E.map(e=>e.src[1])).size;
-$("#stats").innerHTML=[
+if($("#stats"))$("#stats").innerHTML=[
  [allPeople.size,"people on the record",""],
  [quitters.size,"quit labs and went public","hot"],
  [real.filter(e=>e.types.includes("pause")).length,"calls to pause or slow down",""],
@@ -979,7 +1092,11 @@ const WORDS=[
  ["2026-12-04","Vie McCoy","I suspect we are on track for permanent human disempowerment.","permanent human disempowerment"],
  ["2026-12-05","Jaan Tallinn","…extinction in the next few years.","extinction",true]
 ];
-$("#qwall").innerHTML=WORDS.map(([d,n,q,hl])=>{const e=find(d,n);if(!e)return "";
+const FEAT=new Set(["Dario Amodei","Jacob Coxon","Bilal Chughtai","Jaan Tallinn"]);
+$("#qmore").innerHTML=WORDS.filter(w=>!FEAT.has(w[1])).map(([d,n,q])=>{const e=find(d,n);if(!e)return "";
+  return `<figure class="qs"><blockquote>“${esc(q)}”</blockquote><figcaption>${av(n,28,10.5)}<span><b>${esc(n)}</b> · ${fmt(d,true)} <a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a></span></figcaption></figure>`;}).join("");
+$("#moreqc").textContent=WORDS.filter(w=>!FEAT.has(w[1])).length+" quotes";
+$("#qwall").innerHTML=WORDS.filter(w=>FEAT.has(w[1])).map(([d,n,q,hl])=>{const e=find(d,n);if(!e)return "";
   const body=esc(q).replace(esc(hl),`<mark>${esc(hl)}</mark>`);
   return `<figure class="qw" data-id="${e.id}"><blockquote>“${body}”</blockquote><figcaption>${av(n,40,13)}<span><b>${esc(n)}</b> · ${esc(PEOPLE[n]?PEOPLE[n][1]:e.role)} · ${fmt(d,true)} <a href="${e.src[1]}" target="_blank" rel="noopener">Source ↗</a></span></figcaption></figure>`;}).join("");
 const qio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("in");}),{rootMargin:"-30% 0px -30% 0px"});
@@ -1001,16 +1118,23 @@ document.querySelectorAll(".oc").forEach(c=>oio.observe(c));
 /* ===================== WALL ===================== */
 function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
 const mainEntry=n=>{const l=entriesOf(n);return l.find(x=>x.people.length===1)||l[0];};
-$("#wall").innerHTML=GROUPS.map(([g,h,p])=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
- return `<div class="panel grp"><h3>${h}<span>${names.length}</span></h3><p>${p}</p><div class="faces">${names.map(n=>{const e=mainEntry(n);
-  return `<button class="face" data-n="${esc(n)}" style="--c:${col(e.p)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}">${av(n,46,14.5,col(e.p))}<small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></div>`;}).join("");
+$("#wall").innerHTML=`<div class="panel plist">`+GROUPS.map(([g,h,p],gi)=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
+ const stack=names.slice(0,5).map(n=>av(n,28,10)).join("")+(names.length>5?`<span class="av more" style="width:28px;height:28px">+${names.length-5}</span>`:"");
+ return `<details class="pg"><summary><span class="pt"><b>${h}</b><span>${p}</span></span><span class="avs pst">${stack}</span><span class="yc num">${names.length}</span><i class="chev" aria-hidden="true"></i></summary><div class="faces">${names.map(n=>{const e=mainEntry(n);
+  return `<button class="face" data-n="${esc(n)}" style="--c:${col(e.p)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}">${av(n,46,14.5,col(e.p))}<small>${esc(n.split(" ").slice(-1)[0])}</small></button>`;}).join("")}</div></details>`;}).join("")+`</div>`;
 document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=mainEntry(n);
   const extra=list.length>1?`<p class="pb" style="margin-top:8px">${list.length} entries for ${esc(n.split(" ")[0])}. <button class="more" data-person="${esc(n)}" style="margin-left:4px">See all</button></p>`:"";
   return popFor(e,extra);});});
 
 /* ===================== TIMELINE ===================== */
 const st={type:"all",roles:new Set(),q:"",newest:true};
-$("#types").innerHTML=[["all","All"],["quit","Quit"],["warn","Warnings"],["pause","Pause / slowdown"],["letter","Letters"],["action","Actions"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${k!=="all"?`<i style="--c:${col(k)}"></i>`:""}${l}</button>`).join("");
+$("#types").innerHTML=[["all","All"],["quit","Quit"],["warn","Warnings"],["pause","Pause / slowdown"],["letter","Letters"],["action","Actions"]].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k==="all"}">${k!=="all"?`<i style="--c:${col(k)}"></i>`:""}${l}</button>`).join("");
+const fp=$("#fpanel"),fb=$("#fbtn");
+function fOpen(o){fp.hidden=!o;fb.setAttribute("aria-expanded",o);}
+fb.onclick=ev=>{ev.stopPropagation();fOpen(fp.hidden);};
+$("#fdone").onclick=()=>fOpen(false);$("#freset").onclick=()=>{resetAll();};
+document.addEventListener("click",ev=>{if(!fp.hidden&&!ev.target.closest(".fdd"))fOpen(false);});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!fp.hidden){fOpen(false);fb.focus();}});
 $("#roles").innerHTML=Object.entries(ROLES).map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join("");
 $("#types").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;st.type=b.dataset.k;syncCtl();render();};
 $("#roles").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.k;st.roles.has(k)?st.roles.delete(k):st.roles.add(k);syncCtl();render();};
@@ -1019,7 +1143,8 @@ let qT;$("#q").addEventListener("input",ev=>{clearTimeout(qT);$("#searchBox").cl
 $("#clr").onclick=()=>{$("#q").value="";st.q="";$("#searchBox").classList.remove("has");render();$("#q").focus();};
 function syncCtl(){$("#types").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.type));
  $("#roles").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",st.roles.has(b.dataset.k)));
- $("#sortBtn").textContent=st.newest?"Newest first":"Oldest first";}
+ $("#sortBtn").textContent=st.newest?"Newest first":"Oldest first";
+ const nf=(st.type!=="all")+st.roles.size+(!st.newest);$("#fn").textContent=nf||"";fb.classList.toggle("on",!!nf);}
 function resetAll(){st.type="all";st.roles.clear();st.q="";$("#q").value="";$("#searchBox").classList.remove("has");syncCtl();render();}
 function filterPerson(n){resetAll();st.q=n.toLowerCase();$("#q").value=n;$("#searchBox").classList.add("has");render();document.getElementById("timeline").scrollIntoView({behavior:"smooth"});}
 function list(){return E.filter(e=>{
@@ -1027,22 +1152,30 @@ function list(){return E.filter(e=>{
   else{if(st.type!=="all"&&!e.types.includes(st.type))return false;if(st.roles.size&&!e.roles.some(r=>st.roles.has(r)))return false;}
   if(st.q&&!st.q.split(/\s+/).every(w=>e.s.includes(w)))return false;return true;}).sort((a,b)=>st.newest?b.t-a.t:a.t-b.t);}
 function row(e){const c=col(e.p);const ps=e.people.slice(0,3),more=e.people.length-ps.length;
- const a=e.ctx||!e.people.length?`<span class="cic">${info}</span>`:`<div class="avs">${ps.map(n=>av(n,30,11)).join("")}${more>0?`<span class="av more" style="width:30px;height:30px">+${more}</span>`:""}</div>`;
- return `<article class="it${e.ctx?" ctx":""}" id="${e.id}" style="--c:${c}">
-  <time class="dt" datetime="${e.d}">${fmt(e.d)}</time>
-  <div><div class="who">${a}<div><div class="nm">${esc(e.nm)}</div><div class="rl">${esc(e.role)}</div></div></div>
-  <h4>${esc(e.title)}</h4><p>${esc(e.body)}</p>
+ const a=e.ctx||!e.people.length?`<span class="cic">${info}</span>`:`<span class="avs">${ps.map(n=>av(n,30,11)).join("")}${more>0?`<span class="av more" style="width:30px;height:30px">+${more}</span>`:""}</span>`;
+ return `<details class="it${e.ctx?" ctx":""}" id="${e.id}" style="--c:${c}"><summary>
+  <time class="dt" datetime="${e.d}">${fmt(e.d)}</time>${a}
+  <span class="ttl"><b>${esc(e.nm)}</b><span>${esc(e.title)}</span></span><i class="sdot" aria-hidden="true"></i><i class="chev" aria-hidden="true"></i></summary>
+  <div class="ib"><div class="rl">${esc(e.role)}</div><p>${esc(e.body)}</p>
   ${e.quote?`<blockquote>“${esc(e.quote)}”</blockquote>`:""}${e.names?`<div class="names">${e.names}</div>`:""}${e.note?`<div class="note">ⓘ ${esc(e.note)}</div>`:""}
   <div class="ft">${tmarks(e)}<button class="lk2" data-copy="${e.id}" aria-label="Copy a link to this statement">Copy link</button><a class="src" href="${e.src[1]}" target="_blank" rel="noopener">${esc(e.src[0])} ${ext}</a></div></div>
- </article>`;}
-function render(){const L=list();const n=L.filter(e=>!e.ctx).length;$("#count").textContent=`${n} of ${real.length} statements`;
- const ids=new Set(L.map(e=>e.id));const filtered=st.type!=="all"||st.roles.size||st.q;const sw=$("#swarm");sw.classList.toggle("dim",!!filtered);
+ </details>`;}
+const YNOTE={2023:"The first warnings",2024:"Safety teams walk out",2025:"Warnings go mainstream",2026:"The explosion"};
+function render(){const L=list();const n=L.filter(e=>!e.ctx).length;
+ const filtered=st.type!=="all"||st.roles.size||st.q;
+ $("#count").textContent=filtered?`${n} of ${real.length} statements match`:`${real.length} statements from ${new Set(real.flatMap(e=>e.people)).size} people`;
+ const ids=new Set(L.map(e=>e.id));const sw=$("#swarm");sw.classList.toggle("dim",!!filtered);
  sw.querySelectorAll(".tdot").forEach(d=>d.classList.toggle("match",ids.has(d.dataset.id)));
  if(!L.length){$("#tl").innerHTML=`<div class="empty"><b>No matches</b>Try a different name, lab or filter.<br><button id="rst">Clear filters</button></div>`;$("#rst").onclick=resetAll;return;}
- const ms=[...new Set(L.map(e=>e.ym))];
- $("#tl").innerHTML=ms.map(m=>{const it=L.filter(e=>e.ym===m),c=it.filter(e=>!e.ctx).length;
-  return `<section class="month"><h3 class="mh">${MONL[+m.slice(5)-1]} ${m.slice(0,4)}<span>${c?c+" statement"+(c===1?"":"s"):"Background"}</span></h3><div class="panel list">${it.map(row).join("")}</div></section>`;}).join("");}
-function goTo(id){let el=document.getElementById(id);if(!el){resetAll();el=document.getElementById(id);}
+ const yrs=[...new Set(L.map(e=>e.ym.slice(0,4)))];const maxY=Math.max(...yrs.map(y=>L.filter(e=>!e.ctx&&e.ym.startsWith(y)).length));
+ $("#tl").innerHTML=yrs.map(y=>{const yi=L.filter(e=>e.ym.startsWith(y)),yc=yi.filter(e=>!e.ctx).length;
+  const ms=[...new Set(yi.map(e=>e.ym))];const open=filtered||y==="2026";
+  const bar=`<span class="ybar"><i style="width:${Math.max(4,yc/maxY*100)}%"></i></span>`;
+  return `<details class="yr${y==="2026"?" hot":""}" data-y="${y}"${open?" open":""}><summary><span class="yl num">${y}</span><span class="yn">${YNOTE[y]||""}</span>${bar}<span class="yc num">${yc}</span><i class="chev" aria-hidden="true"></i></summary>
+   <div class="yb">${ms.map(m=>{const it=yi.filter(e=>e.ym===m),c=it.filter(e=>!e.ctx).length;
+    return `<div class="month"><h3 class="mh">${MONL[+m.slice(5)-1]}<span>${c?c+" statement"+(c===1?"":"s"):"Background"}</span></h3><div class="panel list">${it.map(row).join("")}</div></div>`;}).join("")}</div></details>`;}).join("");}
+function goTo(id){let el=document.getElementById(id);if(!el){resetAll();el=document.getElementById(id);}if(!el)return;
+ const y=el.closest(".yr");if(y)y.open=true;el.open=true;
  el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
 new IntersectionObserver(([en])=>$("#controls").classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-53px 0px 0px 0px"}).observe($("#controls"));
 render();
