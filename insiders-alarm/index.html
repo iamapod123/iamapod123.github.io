@@ -739,7 +739,7 @@ details[open]::details-content{block-size:auto;opacity:1}
 
 <header class="top">
     <div class="wrap">
-    <span class="eyebrow"><i></i><span id="eb">Updated December 8, 2026</span></span>
+    <span class="eyebrow"><i></i><span id="eb">Updated December 9, 2026</span></span>
     <h1>The people building AI are <em>sounding the alarm</em></h1>
     <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, with sources.</p>
     <a class="scrollcue" href="#story"><span>Scroll to watch them pile up</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -844,15 +844,16 @@ const TYPES={
 };
 const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Scientists",investor:"Investors",policy:"Lawmakers"};
 const ORG={};
-/* People shown on the wall: name -> [group, short role, org] */
+/* People shown on the wall: name -> [group or [groups], short role, org, {group: role shown in that group}] */
 const PEOPLE={
 "Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],"Brad Smith":["run","President, Microsoft","Microsoft"],"Mustafa Suleyman":["run","CEO, Microsoft AI","Microsoft"],"Greg Brockman":["run","President, OpenAI","OpenAI"],
-"Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],"Jonathan Richard Schwarz":["quit","Google DeepMind","Google"],"Gavin Weinberg":["quit","Anthropic","Anthropic"],
+"Geoffrey Hinton":[["sci","quit"],"Nobel laureate","Academia",{quit:"Google"}],"Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Gretchen Krueger":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Richard Ngo":["quit","OpenAI","OpenAI"],"Rosie Campbell":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Igor Babuschkin":["quit","Co-founder, xAI","xAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"Robert O'Callahan":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],"Jonathan Richard Schwarz":["quit","Google DeepMind","Google"],"Gavin Weinberg":["quit","Anthropic","Anthropic"],
 "Evan Hubinger":["inside","Anthropic","Anthropic"],"Sam Marks":["inside","Anthropic","Anthropic"],"Paul Christiano":["inside","OpenAI board","OpenAI"],"Anca Dragan":["inside","Google DeepMind","Google"],"Chris Olah":["inside","Anthropic","Anthropic"],"Jason Wolfe":["inside","OpenAI","OpenAI"],
-"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],"Dwarkesh Patel":["sci","Podcast host","Other"],
+"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],"Dwarkesh Patel":["sci","Podcast host","Other"],
 "Jaan Tallinn":["money","Anthropic investor","Investor"],"Bill Gates":["money","Microsoft co-founder","Investor"],
 "Bernie Sanders":["gov","US Senator","Gov"],"Greg Casar":["gov","US Representative","Gov"],"Gavin Newsom":["gov","Governor, California","Gov"],"Mark Carney":["gov","Prime Minister, Canada","Gov"],"Andy Burnham":["gov","Prime Minister, UK","Gov"]
 };
+const grp=n=>[].concat(PEOPLE[n][0]);const roleIn=(n,g)=>(PEOPLE[n][3]&&PEOPLE[n][3][g])||PEOPLE[n][1];
 const GROUPS=[
  ["run","They run the labs","CEOs, founders and chief scientists of the companies building frontier AI."],
  ["quit","They quit","Researchers who left top labs and went public with their concerns."],
@@ -892,6 +893,9 @@ const E=[
 {d:"2024-05-17",imp:3,lab:"OpenAI safety exodus",people:["Jan Leike"],role:"Head of alignment, OpenAI",roles:["researcher"],types:["quit","warn"],
  title:"Resigns, saying safety took a backseat to “shiny products”",body:"He writes that building smarter-than-human machines is inherently dangerous and that his team had been starved of resources.",
  src:["Fortune","https://fortune.com/2024/05/17/openai-researcher-resigns-safety/"]},
+{d:"2024-05-22",people:["Gretchen Krueger"],role:"Former policy researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Third OpenAI departure in a week: “I share their concerns”",body:"She says she resigned hours before Sutskever and Leike, independently, and warns that tech firms can sideline the people trying to hold them accountable.",
+ src:["Business Insider via AOL","https://www.aol.com/another-openai-employee-announced-she-232246150.html"]},
 {d:"2024-06-04",people:["Daniel Kokotajlo","William Saunders","Carroll Wainwright"],name:"Current & former OpenAI and Google DeepMind staff",role:"“A Right to Warn” letter, endorsed by Hinton, Bengio & Russell",roles:["researcher"],types:["letter","warn"],
  title:"Insiders demand the right to warn the public",body:"They say labs have strong financial incentives to avoid oversight and ask for protections so employees can flag risks up to and including human extinction.",
  src:["righttowarn.ai","https://righttowarn.ai/"]},
@@ -906,6 +910,12 @@ const E=[
  quote:"Neither OpenAI nor any other frontier lab is ready…",
  src:["TechCrunch","https://techcrunch.com/2024/10/23/longtime-policy-researcher-miles-brundage-leaves-openai"]},
 
+{d:"2024-11-13",people:["Richard Ngo"],role:"Former governance researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Quits OpenAI's governance team, no longer sure his work there helps",body:"He says unanswered questions about the past year made it harder to trust that his work would benefit the world, and that making AGI “go well” proved far harder to contribute to than he hoped.",
+ src:["Transformer","https://transformernews.ai/p/richard-ngo-openai-resign-safety"]},
+{d:"2024-11-30",people:["Rosie Campbell"],role:"Former policy researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
+ title:"Leaves OpenAI after its AGI Readiness team is dissolved",body:"She says she has been unsettled by shifts at the company over the past year, and that she can better pursue safe AGI from outside.",
+ src:["Futurism","https://futurism.com/openai-safety-researcher-quits-agi"]},
 {d:"2025-01-27",people:["Steven Adler"],role:"Safety researcher, OpenAI",roles:["researcher"],types:["quit","warn"],
  title:"Leaves OpenAI “pretty terrified” by the pace of AI",body:"He calls the race to AGI a very risky gamble with a huge downside and notes no lab has solved how to keep it aligned.",
  src:["Fortune","https://fortune.com/2025/01/28/openai-researcher-steven-adler-quit-ai-labs-taking-risky-gamble-humanity-agi/"]},
@@ -915,6 +925,10 @@ const E=[
 {d:"2025-06-03",people:["Yoshua Bengio"],role:"Turing Award winner; most-cited AI scientist",roles:["pioneer"],types:["warn"],
  title:"Launches LawZero as models start showing deception",body:"He starts a nonprofit to build honest, safe-by-design AI, warning that advanced systems show deception and other signs of pursuing their own goals.",
  src:["Wikipedia","https://en.wikipedia.org/wiki/Yoshua_Bengio"]},
+{d:"2025-08-13",people:["Igor Babuschkin"],role:"Co-founder, xAI",roles:["leader"],types:["quit"],
+ title:"xAI co-founder leaves to work on AI safety",body:"He starts a venture firm to fund safety research, saying he decided after a dinner with Max Tegmark about building AI that is safe for the next generation.",
+ note:"He left on good terms; his stated reason is to fund safety work.",
+ src:["SiliconANGLE","https://siliconangle.com/2025/08/13/xai-co-founder-igor-babuschkin-leaving-company-focus-ai-safety/"]},
 {d:"2025-09-16",people:["Eliezer Yudkowsky","Nate Soares"],name:"Eliezer Yudkowsky & Nate Soares",role:"Machine Intelligence Research Institute",roles:["researcher"],types:["warn","pause"],
  title:"“If Anyone Builds It, Everyone Dies” becomes a bestseller",body:"The book argues superintelligence built with current techniques would very likely cause extinction, and calls for an international halt.",
  src:["Wikipedia","https://en.wikipedia.org/wiki/If_Anyone_Builds_It,_Everyone_Dies"]},
@@ -1029,6 +1043,9 @@ const E=[
 {d:"2026-09-25",people:["Bill Gates"],role:"Co-founder, Microsoft",roles:["investor"],types:["warn"],
  title:"Warns AI is powerful enough to “cause a billion deaths”",body:"He says industry self-policing isn't enough and Congress must require safeguards.",
  src:["Computing","https://www.computing.co.uk/news/2026/ai/bill-gates-calls-for-tougher-ai-safeguards-and-government-oversight"]},
+{d:"2026-09-25",people:["Robert O'Callahan"],role:"Former chip-design engineer, Google DeepMind",roles:["researcher"],types:["quit","warn"],
+ title:"Quits DeepMind: aiming for superintelligence soon is “inherently irresponsible”",body:"He built chip-design tools that make AI cheaper and faster, and says he can no longer justify the work. He calls the risk real but uncertain and the pace of change far too high.",
+ src:["The Decoder","https://the-decoder.com/another-google-deepmind-researcher-quits-says-building-superintelligent-ai-soon-is-inherently-irresponsible/"]},
 {d:"2026-09-29",ctx:true,people:[],name:"White House Accord on Superintelligence",role:"Background event",roles:[],types:["context"],
  title:"Six AI leaders sign a voluntary pledge: audits, but no slowdown",body:"Executives from Google, Anthropic, Meta, OpenAI, xAI and Nvidia commit to internal controls and outside audits. Nothing about pausing.",
  src:["Silicon AI News","https://siliconainews.com/stories/white-house-superintelligence-accord"]},
@@ -1141,7 +1158,7 @@ $("#themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("dat
 
 /* ===================== NUMBERS ===================== */
 const allPeople=new Set();real.forEach(e=>e.people.forEach(p=>allPeople.add(p)));
-const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.people.forEach(p=>quitters.add(p)));Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]==="quit").forEach(n=>quitters.add(n));
+const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.people.forEach(p=>quitters.add(p)));Object.keys(PEOPLE).filter(n=>grp(n).includes("quit")).forEach(n=>quitters.add(n));
 const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang","Mustafa Suleyman"];
 const n26=real.filter(e=>e.y==="2026").length,nPrev=real.filter(e=>e.y<"2026").length;
 const nSrc=new Set(E.map(e=>e.src[1])).size;
@@ -1151,7 +1168,7 @@ if($("#stats"))$("#stats").innerHTML=[
  [real.filter(e=>e.types.includes("pause")).length,"calls to pause or slow down",""],
  [ceos.length,"heads of major AI labs",""]
 ].map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
-$("#eb").textContent=`Updated Dec 8, 2026 · ${real.length} statements · ${nSrc} sources`;
+$("#eb").textContent=`Updated Dec 9, 2026 · ${real.length} statements · ${nSrc} sources`;
 
 /* ===================== POPOVER ===================== */
 const pop=$("#pop");let popOwner=null,hideT=null;
@@ -1384,11 +1401,11 @@ document.querySelectorAll(".oc").forEach(c=>oio.observe(c));
 /* ===================== WALL ===================== */
 function entriesOf(n){return real.filter(e=>e.people.includes(n)).sort((a,b)=>b.t-a.t);}
 const mainEntry=n=>{const l=entriesOf(n);return l.find(x=>x.people.length===1)||l[0];};
-$("#wall").innerHTML=`<div class="panel plist">`+GROUPS.map(([g,h,p],gi)=>{const names=Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]===g&&entriesOf(n).length);
+$("#wall").innerHTML=`<div class="panel plist">`+GROUPS.map(([g,h,p],gi)=>{const names=Object.keys(PEOPLE).filter(n=>grp(n).includes(g)&&entriesOf(n).length);
  const stack="";
  return `<details class="pg"><summary><span class="pt"><b>${h}</b><span>${p}</span></span><span class="avs pst">${stack}</span><span class="yc num">${names.length}</span><i class="chev" aria-hidden="true"></i></summary><div class="faces">${names.map(n=>{const e=mainEntry(n);
-  return `<button class="face" data-n="${esc(n)}" aria-label="${esc(n)}, ${esc(PEOPLE[n][1])}"><b>${esc(n)}</b><small>${esc(PEOPLE[n][1])}</small></button>`;}).join("")}</div></details>`;}).join("")+`</div>`;
-document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=mainEntry(n);
+  return `<button class="face" data-n="${esc(n)}" data-g="${g}" aria-label="${esc(n)}, ${esc(roleIn(n,g))}"><b>${esc(n)}</b><small>${esc(roleIn(n,g))}</small></button>`;}).join("")}</div></details>`;}).join("")+`</div>`;
+document.querySelectorAll(".face").forEach(f=>{const n=f.dataset.n;bindPop(f,()=>{const list=entriesOf(n);const e=(f.dataset.g==="quit"&&list.find(x=>x.types.includes("quit")))||mainEntry(n);
   const extra=list.length>1?`<p class="pb" style="margin-top:8px">${list.length} entries for ${esc(n.split(" ")[0])}. <button class="more" data-person="${esc(n)}" style="margin-left:4px">See all</button></p>`:"";
   return popFor(e,extra);});});
 
