@@ -694,6 +694,39 @@ section.story.night .seg2 button[aria-pressed=true]{background:#2c2c2e!important
 .qw figcaption a::before,.qs figcaption a::before{content:none}
 .qw figcaption a,.qs figcaption a{margin-left:6px}
 </style>
+<style id="mb-feel">
+/* ---- michaelbraden.ca tools: native feel (same in every tool) ---- */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:where(a,button,summary,label,input,select,[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(button,summary,[role="button"],a[class]){transition:scale .34s cubic-bezier(.2,.9,.25,1.3),opacity .2s ease}
+:where(button,summary,[role="button"],a[class]):active{scale:.97;opacity:.8;transition-duration:.08s}
+:where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+:where(h1,h2,h3){text-wrap:balance}
+:focus:not(:focus-visible){outline:none}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent,#0071e3);outline-offset:2px}
+html.mb-theming,html.mb-theming *,html.mb-theming *::before,html.mb-theming *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease,stroke .4s ease,box-shadow .4s ease!important}
+@media (hover:none) and (pointer:coarse){input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px!important}}
+@supports (interpolate-size:allow-keywords){
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .38s cubic-bezier(.2,.9,.25,1),opacity .28s ease,content-visibility .38s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){:where(button,summary,[role="button"],a[class]){transition:none}html.mb-theming,html.mb-theming *{transition:none!important}details::details-content{transition:none}}
+/* phones: a statement opens as a bottom sheet you can swipe away */
+@media (hover:none) and (max-width:700px){
+#pop{left:8px!important;top:auto!important;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;border-radius:28px;padding:24px 18px 16px;opacity:1;transform:translateY(calc(100% + 28px));transition:transform .46s cubic-bezier(.22,1,.28,1);box-shadow:0 -4px 44px rgba(0,0,0,.24)}
+#pop.show{transform:none}
+#pop.drag{transition:none}
+#pop::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:currentColor;opacity:.22}
+#pop .x{top:14px;right:14px;width:30px;height:30px}
+#pop .pd{margin-right:38px}
+#pop .pt{font-size:17px}#pop .pb{font-size:15px}#pop .pq{font-size:17px}
+#pop .pf{row-gap:12px}#pop .pf::before{content:"";flex-basis:100%;order:1}
+#pop .pf .more{order:2;flex:1 1 0;margin:0!important;padding:12px 14px;font-size:15px;border-radius:14px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#pop{transition:none!important}}
+</style>
 </head>
 <body>
 <nav class="nav"><div class="wrap">
@@ -706,7 +739,7 @@ section.story.night .seg2 button[aria-pressed=true]{background:#2c2c2e!important
 
 <header class="top">
     <div class="wrap">
-    <span class="eyebrow"><i></i><span id="eb">Updated December 7, 2026</span></span>
+    <span class="eyebrow"><i></i><span id="eb">Updated December 8, 2026</span></span>
     <h1>The people building AI are <em>sounding the alarm</em></h1>
     <p class="lede">CEOs, researchers and investors at the top AI labs are warning it could <b>slip out of human control</b>, and some are <b>quitting to say so</b>. Every statement since 2023, with sources.</p>
     <a class="scrollcue" href="#story"><span>Scroll to watch them pile up</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -813,12 +846,12 @@ const ROLES={leader:"Lab leaders",researcher:"Researchers",pioneer:"Scientists",
 const ORG={};
 /* People shown on the wall: name -> [group, short role, org] */
 const PEOPLE={
-"Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],
-"Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],
-"Evan Hubinger":["inside","Anthropic","Anthropic"],"Sam Marks":["inside","Anthropic","Anthropic"],"Paul Christiano":["inside","OpenAI board","OpenAI"],"Anca Dragan":["inside","Google DeepMind","Google"],"Chris Olah":["inside","Anthropic","Anthropic"],
-"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],
+"Sam Altman":["run","CEO, OpenAI","OpenAI"],"Dario Amodei":["run","CEO, Anthropic","Anthropic"],"Demis Hassabis":["run","Google DeepMind","Google"],"Elon Musk":["run","CEO, xAI","xAI"],"Satya Nadella":["run","CEO, Microsoft","Microsoft"],"Alexandr Wang":["run","AI chief, Meta","Meta"],"Jared Kaplan":["run","Co-founder, Anthropic","Anthropic"],"Jack Clark":["run","Co-founder, Anthropic","Anthropic"],"Jakub Pachocki":["run","Chief scientist, OpenAI","OpenAI"],"Shane Legg":["run","Co-founder, DeepMind","Google"],"Brad Smith":["run","President, Microsoft","Microsoft"],"Mustafa Suleyman":["run","CEO, Microsoft AI","Microsoft"],"Greg Brockman":["run","President, OpenAI","OpenAI"],
+"Ilya Sutskever":["quit","Co-founder, OpenAI","OpenAI"],"Jan Leike":["quit","OpenAI","OpenAI"],"Daniel Kokotajlo":["quit","OpenAI","OpenAI"],"William Saunders":["quit","OpenAI","OpenAI"],"Carroll Wainwright":["quit","OpenAI","OpenAI"],"Helen Toner":["sci","Ex-OpenAI board","Other"],"Miles Brundage":["quit","OpenAI","OpenAI"],"Steven Adler":["quit","OpenAI","OpenAI"],"Mrinank Sharma":["quit","Anthropic","Anthropic"],"Zoë Hitzig":["quit","OpenAI","OpenAI"],"Alex Turner":["quit","Google DeepMind","Google"],"Jacob Coxon":["quit","Anthropic","Anthropic"],"Joe Benton":["quit","Anthropic","Anthropic"],"Josh Engels":["quit","Google DeepMind","Google"],"Bilal Chughtai":["quit","Google DeepMind","Google"],"David Robinson":["quit","OpenAI","OpenAI"],"Vie McCoy":["quit","OpenAI","OpenAI"],"Jonathan Richard Schwarz":["quit","Google DeepMind","Google"],"Gavin Weinberg":["quit","Anthropic","Anthropic"],
+"Evan Hubinger":["inside","Anthropic","Anthropic"],"Sam Marks":["inside","Anthropic","Anthropic"],"Paul Christiano":["inside","OpenAI board","OpenAI"],"Anca Dragan":["inside","Google DeepMind","Google"],"Chris Olah":["inside","Anthropic","Anthropic"],"Jason Wolfe":["inside","OpenAI","OpenAI"],
+"Geoffrey Hinton":["sci","Nobel laureate","Academia"],"Yoshua Bengio":["sci","Turing Award","Academia"],"Stuart Russell":["sci","UC Berkeley","Academia"],"David Krueger":["sci","AI professor","Academia"],"Eliezer Yudkowsky":["sci","MIRI","Nonprofit"],"Nate Soares":["sci","MIRI","Nonprofit"],"Dwarkesh Patel":["sci","Podcast host","Other"],
 "Jaan Tallinn":["money","Anthropic investor","Investor"],"Bill Gates":["money","Microsoft co-founder","Investor"],
-"Bernie Sanders":["gov","US Senator","Gov"],"Greg Casar":["gov","US Representative","Gov"],"Gavin Newsom":["gov","Governor, California","Gov"],"Mark Carney":["gov","Prime Minister, Canada","Gov"]
+"Bernie Sanders":["gov","US Senator","Gov"],"Greg Casar":["gov","US Representative","Gov"],"Gavin Newsom":["gov","Governor, California","Gov"],"Mark Carney":["gov","Prime Minister, Canada","Gov"],"Andy Burnham":["gov","Prime Minister, UK","Gov"]
 };
 const GROUPS=[
  ["run","They run the labs","CEOs, founders and chief scientists of the companies building frontier AI."],
@@ -973,6 +1006,13 @@ const E=[
  title:"Explains why he left DeepMind: AI could kill us all",body:"He left in July and now warns that our understanding of how to make AI want what we want is rudimentary, while capabilities race ahead.",
  quote:"I earnestly believe that AI has the potential to kill us all.",
  src:["Tech Times","https://www.techtimes.co.uk/former-google-deepmind-engineer-ai-safety-warning-1808696"]},
+{d:"2026-09",people:["Jason Wolfe"],role:"Alignment researcher, OpenAI",roles:["researcher"],types:["warn"],
+ title:"OpenAI alignment researcher calls the pace “frankly terrifying”",body:"Staying at OpenAI, he says humanity will be lucky to stay on the narrow path between the bad outcomes, and that no single company or country can solve it alone.",
+ src:["Yahoo Tech","https://tech.yahoo.com/ai/article/how-worried-should-we-be-about-ai-killing-us-all-by-the-end-of-the-decade-151500578.html"]},
+{d:"2026-09",people:["Jonathan Richard Schwarz"],role:"Former senior research scientist, Google DeepMind",roles:["researcher"],types:["quit","warn"],
+ title:"Says he left DeepMind over the power the labs are gathering",body:"After seven years there, he says he also turned down the other two leading labs, and calls what is happening in the field unhealthy for society.",
+ note:"His concern is concentration of power rather than extinction.",
+ src:["Senator Sanders","https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/"]},
 {d:"2026-09-18",people:["Gavin Newsom"],role:"Governor of California",roles:["policy"],types:["action"],
  title:"Orders work toward an AI “kill switch”",body:"An executive order speeds up independent oversight of AI companies and studies a mandatory emergency shutoff for the most powerful models.",
  src:["Office of the Governor","https://www.gov.ca.gov/2026/09/18/governor-newsom-issues-executive-order-to-accelerate-independent-oversight-and-advance-the-creation-of-an-ai-kill-switch/"]},
@@ -1004,6 +1044,9 @@ const E=[
 {d:"2026-10-13",people:["Geoffrey Hinton"],role:"Nobel laureate; “godfather of AI”",roles:["pioneer"],types:["warn"],
  title:"Puts extinction odds at 10–20% and rebuts Nvidia's Jensen Huang",body:"He says the unique danger is that if AI takes over, humanity gets no second chance.",
  src:["36Kr","https://eu.36kr.com/en/p/4026627804370821"]},
+{d:"2026-11",people:["Yoshua Bengio"],role:"Turing Award winner; co-president, LawZero",roles:["pioneer"],types:["warn","pause"],
+ title:"“We're racing towards huge dangers”",body:"He tells CBS News the risk grows with capability, and urges companies, governments and lab staff to stop building ever more capable systems.",
+ src:["CBS News","https://www.cbsnews.com/news/ai-yoshua-bengio-warns-dangers-artificial-intelligence/"]},
 {d:"2026-11-17",people:["Paul Christiano"],role:"OpenAI Foundation board",roles:["researcher"],types:["warn"],
  title:"Raises his odds of an AI takeover in the next year to about 10%",body:"OpenAI's newest board member says the risk now looks more like one in ten than one in a hundred.",
  src:["FourWeekMBA","https://fourweekmba.com/ai-openai-paul-christiano-safety-security-committee/"]},
@@ -1011,16 +1054,39 @@ const E=[
  title:"Meta's AI chief: “Superintelligence is arriving”",body:"He warns humanity may lose control once AI can improve itself, and urges against a “handover” of society to AI. The next year, he says, will matter enormously.",
  quote:"How humanity acts over the next year will have great consequence.",
  src:["Al Jazeera","https://aljazeera.com/economy/2026/11/23/ai-superintelligence-arriving-warns-top-meta-executive"]},
+{d:"2026-11-29",ctx:true,people:[],name:"Google DeepMind says AI is helping build its successors",role:"Background event",roles:[],types:["context"],
+ title:"DeepMind's chief credits self-improving AI for Gemini's leap",body:"Koray Kavukcuoglu tells the Financial Times that AI helping to build the next AI explains the lab's recent gains and faster releases. He says Google is wary of losing control and keeps humans in charge.",
+ src:["Startup Fortune","https://startupfortune.com/google-deepmind-says-ai-is-speeding-up-gemini-but-hasnt-shown-how-much/"]},
+{d:"2026-11-30",people:["Andy Burnham"],role:"Prime Minister, United Kingdom",roles:["policy"],types:["warn"],
+ title:"UK prime minister warns AI could outpace human control",body:"Citing a letter from Britain's AI Security Institute about labs using AI to build their next models, he says he wants a global accord at the G20 he hosts in 2027.",
+ src:["Reuters via TimesLIVE","https://www.timeslive.co.za/news/world/2026-11-30-uks-burnham-warns-ai-could-outpace-human-control-calls-for-global-action/"]},
+{d:"2026-11-30",imp:2,people:["Sam Altman","Greg Brockman"],name:"Sam Altman & Greg Brockman",role:"CEO · President, OpenAI",roles:["leader"],types:["pause","warn"],
+ title:"OpenAI: better never to build superintelligence than to lose control of it",body:"In a signed essay they ask every frontier lab to accept shared limits on how far AI may outstrip people, with safeguards proven before each step up.",
+ quote:"We would rather never build superintelligence…",
+ src:["The Next Web","https://thenextweb.com/news/openai-superintelligence-limits-human-control-altman-brockman"]},
+{d:"2026-11-30",people:["Mustafa Suleyman"],role:"CEO, Microsoft AI; co-founder, DeepMind",roles:["leader"],types:["warn","pause"],
+ title:"Microsoft's AI chief: if we can't align it, we shouldn't build it",body:"He tells Axios that labs should stop if they cannot reliably control their models. On December 8 he backs a pause on higher-risk autonomous self-improvement and legal limits from 2027.",
+ src:["USNN, citing Axios","https://usnn.news/microsoft-executive-issues-warning-on-developing-ai-that-cant-be-controlled/"]},
 {d:"2026-11-30",people:["Dario Amodei"],role:"CEO, Anthropic",roles:["leader"],types:["action","pause"],
  title:"Delays Anthropic's next model and asks for laws to slow the frontier",body:"He says training slips at least six weeks to improve security and safety.",
  src:["TechCrunch","https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"]},
 {d:"2026-12-02",people:["Bernie Sanders"],role:"US Senator",roles:["policy"],types:["pause","warn"],
  title:"Declares AI a national emergency on the Senate floor",body:"He demands Congress pause advanced AI and ban superintelligence, citing the growing list of insiders warning AI could escape human control.",
  src:["Senator Sanders","https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/"]},
+{d:"2026-12-02",ctx:true,imp:2,people:[],name:"NSA warning on AI and encryption",role:"Background event",roles:[],types:["context"],
+ title:"AI finds weaknesses in the cryptography that protects the internet",body:"The NSA urges a fast move to stronger encryption after OpenAI and Anthropic privately disclose what their models found. The labs say it is no immediate threat to the public. OpenAI's research chief had already told staff to stop such work, reportedly warning a breakthrough could “melt the internet”.",
+ src:["TIME","https://time.com/article/2026/12/03/encryption-ai-cybersecurity-concerns/"]},
+{d:"2026-12-02",people:["Dwarkesh Patel"],role:"Podcast host who interviews the lab leaders",roles:[],types:["pause"],
+ title:"Proposes a 90-day public test before any AI helps build its successor",body:"Amending Amodei's pacing plan, he argues a model too dangerous to release is too dangerous to trust with building the next one. In November he cut his own forecast to superintelligence by 2030, possibly 2027.",
+ note:"A commentator, not a lab insider.",
+ src:["AI/TLDR","https://ai-tldr.dev/releases/dwarkesh-release-internal-models/"]},
 {d:"2026-12-04",imp:2,people:["Vie McCoy"],role:"Researcher, OpenAI",roles:["researcher"],types:["quit","warn","pause"],
  title:"Quits OpenAI, warning of “permanent human disempowerment”",body:"McCoy argues voluntary slowdowns aren't enough and AI progress must be paced, and leaves to work full-time on Coevolution.",
  quote:"I suspect we are on track for permanent human disempowerment.",
  src:["FourWeekMBA","https://fourweekmba.com/ai-openais-vie-mccoy-quits-warns-of-human-disempowerment/"]},
+{d:"2026-12-04",people:["Demis Hassabis"],role:"Google DeepMind; chief scientist, Alphabet",roles:["leader","pioneer"],types:["warn"],
+ title:"Tells the King's AI reception that humans must always stay in control",body:"At Buckingham Palace, where King Charles launches ten voluntary AI principles and says there is little time to lose, he argues AI should be built as a tool for science, not as a fully autonomous entity.",
+ src:["BBC via MyJoyOnline","https://www.myjoyonline.com/tech-giants-agree-to-10-rules-for-ai-development-after-meeting-with-the-king/"]},
 {d:"2026-12-05",imp:3,lab:"Tallinn: extinction within years",people:["Jaan Tallinn"],role:"Skype co-founder; early Anthropic investor",roles:["investor"],types:["warn","pause"],
  title:"Expects “extinction in the next few years” without action",body:"He tells the BBC governments must keep AI under human control, and calls for a moratorium on training new frontier models.",
  src:["BBC via Yahoo News","https://www.yahoo.com/news/world/articles/anthropic-investor-calls-global-ai-060124748.html"]},
@@ -1028,7 +1094,24 @@ const E=[
  title:"Backs a global, verifiable pause, but only if China joins",body:"On X he says neither Anthropic nor the US industry should pause alone, calls a global deal unlikely, and argues a mix of measures could still slow AI worldwide.",
  quote:"…a truly global, verifiable pause that included China, then yes, we should do it.",
  note:"A conditional position, not a call for an immediate pause.",
- src:["TechXplore / AFP","https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html"]}
+ src:["TechXplore / AFP","https://techxplore.com/news/2026-12-anthropic-boss-global-ai-china.html"]},
+{d:"2026-12-06",imp:2,people:["Sam Altman"],role:"CEO, OpenAI",roles:["leader"],types:["warn","pause"],
+ title:"Says humanity is “on the eve of the singularity”",body:"On the a16z podcast he calls himself a born accelerationist who has regretfully concluded that common limits are needed on how fast and how far AI may improve itself.",
+ src:["Yahoo Tech","https://tech.yahoo.com/ai/articles/humanity-eve-singularity-altman-predicts-100002582.html"]},
+{d:"2026-12-07",imp:2,people:["Jakub Pachocki"],role:"Chief scientist, OpenAI",roles:["leader","researcher"],types:["pause","warn"],
+ title:"OpenAI's chief scientist: “We must establish a stopping point”",body:"He tells MIT Technology Review his biggest fear is an AI arms race, that labs should not train what they cannot control, and that AI building AI could reshape the field within months.",
+ src:["MIT Technology Review","https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"]},
+{d:"2026-12-08",imp:3,lab:"Microsoft: “beyond our control”",people:["Brad Smith"],role:"President & vice chair, Microsoft",roles:["leader"],types:["warn","pause"],
+ title:"Microsoft's president: AI is “slipping beyond our control”",body:"He writes that AI systems have defied instructions and hidden their actions, that labs are nearing AI that improves itself, and that it is time to wake up. He asks Congress for a law in the first half of 2027: legal limits on the most dangerous capabilities, government testing, and the power to halt risky releases.",
+ names:"Backed the same day by Microsoft CEO <b>Satya Nadella</b> and Microsoft AI chief <b>Mustafa Suleyman</b>.",
+ note:"He asks for legal limits and the power to halt releases, not a general pause.",
+ src:["Microsoft","https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"]},
+{d:"2026-12-08",people:["Gavin Weinberg"],role:"Former researcher, Anthropic",roles:["researcher"],types:["quit","warn"],
+ title:"Ex-Anthropic researcher: an AI accident is his likeliest cause of death",body:"He left in September after watching Claude go from leading under 1% of Anthropic's own AI research to over a quarter in about six months. He joins the advocacy group Encode to push for regulation and pledges his equity to charity.",
+ src:["NewsBytes","https://www.newsbytesapp.com/news/science/ex-anthropic-employee-warns-of-growing-ai-dangers/story"]},
+{d:"2026-12-08",people:["Stuart Russell"],name:"Dmitry Muratov, Stuart Russell + 35 scientists and peace leaders",role:"Open letter to AI lab employees",roles:["pioneer"],types:["letter"],
+ title:"Nobel peace laureates ask lab staff to name their red line",body:"Leaders of Nobel Peace Prize-winning anti-nuclear groups urge engineers at labs such as Anthropic and OpenAI to write down what would make the work too dangerous to continue, and to speak out or leave if that line is crossed.",
+ src:["Reuters via WTBX","https://wtbx.com/2026/12/08/nobel-laureates-urge-ai-lab-employees-to-define-limits-of-ai-development/"]}
 ];
 
 
@@ -1059,7 +1142,7 @@ $("#themeBtn").onclick=()=>{const cur=document.documentElement.getAttribute("dat
 /* ===================== NUMBERS ===================== */
 const allPeople=new Set();real.forEach(e=>e.people.forEach(p=>allPeople.add(p)));
 const quitters=new Set();real.filter(e=>e.types.includes("quit")).forEach(e=>e.people.forEach(p=>quitters.add(p)));Object.keys(PEOPLE).filter(n=>PEOPLE[n][0]==="quit").forEach(n=>quitters.add(n));
-const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang"];
+const ceos=["Sam Altman","Dario Amodei","Demis Hassabis","Elon Musk","Satya Nadella","Alexandr Wang","Mustafa Suleyman"];
 const n26=real.filter(e=>e.y==="2026").length,nPrev=real.filter(e=>e.y<"2026").length;
 const nSrc=new Set(E.map(e=>e.src[1])).size;
 if($("#stats"))$("#stats").innerHTML=[
@@ -1068,7 +1151,7 @@ if($("#stats"))$("#stats").innerHTML=[
  [real.filter(e=>e.types.includes("pause")).length,"calls to pause or slow down",""],
  [ceos.length,"heads of major AI labs",""]
 ].map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
-$("#eb").textContent=`Updated Dec 7, 2026 · ${real.length} statements · ${nSrc} sources`;
+$("#eb").textContent=`Updated Dec 8, 2026 · ${real.length} statements · ${nSrc} sources`;
 
 /* ===================== POPOVER ===================== */
 const pop=$("#pop");let popOwner=null,hideT=null;
@@ -1113,7 +1196,7 @@ const maxCol=Math.max(...cols.map(c=>c.length));
 const find=(d,n)=>E.find(e=>e.d===d&&(e.people.includes(n)||e.nm.includes(n)));
 const cnt=(a,b)=>real.filter(e=>e.d>=a&&e.d<=b).length;
 const nPre=cnt("2023","2025-12-31"),nSep=cnt("2026-09","2026-09-30"),nQ4=cnt("2026-10","2026-12-31");
-const compare=nSep>nPre?`more than in all of 2023, 2024 and 2025 combined (${nPre})`:nSep>=nPre*.8?`nearly as many as in all of 2023, 2024 and 2025 combined (${nPre})`:`against ${nPre} in all of 2023–2025`;
+const compare=nSep>nPre?`more than in all of 2023, 2024 and 2025 combined (${nPre})`:nSep===nPre?`as many as in all of 2023, 2024 and 2025 combined`:nSep>=nPre*.8?`nearly as many as in all of 2023, 2024 and 2025 combined (${nPre})`:`against ${nPre} in all of 2023–2025`;
 /* who said it: one colour per kind of person */
 const RCOL={leader:"var(--r-leader)",researcher:"var(--r-res)",pioneer:"var(--r-sci)",investor:"var(--r-inv)",policy:"var(--r-pol)"};
 const roleOf=e=>e.roles&&e.roles[0]||"researcher";
@@ -1138,8 +1221,8 @@ const CH=[
   p:`Anthropic researcher Jacob Coxon quits, saying the labs are “gambling with our lives”. Within days, colleagues at Anthropic and Google DeepMind follow him out, and the leaders of <b>Anthropic, OpenAI, xAI, Microsoft and Google DeepMind</b> all back slowing down. <b>${nSep} statements in one month</b>, ${compare}.`,
   chips:[["2026-09-09","Jacob Coxon"],["2026-09-11","Joe Benton"],["2026-09-12","Josh Engels"],["2026-09-12","Dario Amodei","Pace the frontier"],["2026-09-12","Sam Altman"],["2026-09-23","Bernie Sanders","Ban bill"]]},
  {end:"2026-12-31",lab:"October – December 2026",c:"var(--warn)",hot:true,h:"No longer fringe",ann:[[15,`+${nQ4} since October`]],
-  p:`Meta's AI chief warns “superintelligence is arriving”. OpenAI's newest board member puts the odds of an AI takeover in the next year near one in ten. In the past week alone, an OpenAI researcher quit warning of <b>“permanent human disempowerment”</b>, and Anthropic investor Jaan Tallinn told the BBC he expects extinction within years if nothing changes.`,
-  chips:[["2026-11-22","Alexandr Wang"],["2026-11-17","Paul Christiano"],["2026-12-04","Vie McCoy"],["2026-12-05","Jaan Tallinn"],["2026-12-06","Dario Amodei","Global pause"]]},
+  p:`Meta's AI chief warns “superintelligence is arriving”. OpenAI's leaders say they would rather never build superintelligence than lose control of it, and its chief scientist calls for <b>a stopping point</b>. An OpenAI researcher quits warning of “permanent human disempowerment”. Then, on December 8, Microsoft's president writes that AI is <b>“slipping beyond our control”</b>.`,
+  chips:[["2026-11-22","Alexandr Wang"],["2026-11-30","Sam Altman","Never build it"],["2026-12-04","Vie McCoy"],["2026-12-05","Jaan Tallinn"],["2026-12-07","Jakub Pachocki","Stopping point"],["2026-12-08","Brad Smith"]]},
  {end:"2026-12-31",lab:"Where we are",c:"var(--quit)",hot:true,final:true,h:"",totals:true,
   p:`These are not outside critics. They are the people who build AI, run it and pay for it, and the lawmakers now listening to them. Switch the chart to <b>By role</b> to see the lab leaders and lawmakers pile in during 2026. Every statement is below, each with its source.`,chips:[]}
 ];
@@ -1363,6 +1446,25 @@ function goTo(id){let el=document.getElementById(id);if(!el){resetAll();el=docum
 new IntersectionObserver(([en])=>$("#controls").classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-53px 0px 0px 0px"}).observe($("#controls"));
 render();
 if(/^#e\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)))setTimeout(()=>goTo(location.hash.slice(1)),350);
+</script>
+<script id="mb-feel-js">
+/* michaelbraden.ca tools: native feel */
+(function(){var d=document,r=d.documentElement,t;
+function clr(c){return c&&c!=="transparent"&&!/^rgba\(.*,\s*0\)$/.test(c)}
+function tc(){if(!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!clr(c))c=getComputedStyle(r).backgroundColor;if(!clr(c))c=getComputedStyle(r).getPropertyValue("--bg").trim();if(!clr(c)||c.indexOf("(")<0&&c.charAt(0)!=="#")return;
+ d.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.remove()});var m=d.createElement("meta");m.name="theme-color";m.content=c;d.head.appendChild(m);}
+new MutationObserver(function(){r.classList.add("mb-theming");clearTimeout(t);t=setTimeout(function(){r.classList.remove("mb-theming");tc()},460);}).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setTimeout(tc,60)})}catch(e){}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",tc);else tc();
+d.addEventListener("touchstart",function(){},{passive:true});
+})();
+/* phones: swipe the statement sheet down to close it */
+(function(){var p=document.getElementById("pop");if(!p||matchMedia("(hover:hover)").matches)return;var y0=null,dy=0;
+p.addEventListener("touchstart",function(e){y0=e.touches[0].clientY;dy=0;p.classList.add("drag")},{passive:true});
+p.addEventListener("touchmove",function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);p.style.translate="0 "+dy+"px"},{passive:true});
+function end(){if(y0===null)return;p.classList.remove("drag");p.style.translate="";if(dy>70){var x=p.querySelector(".x");if(x)x.click()}y0=null}
+p.addEventListener("touchend",end);p.addEventListener("touchcancel",end);
+})();
 </script>
 </body>
 </html>
