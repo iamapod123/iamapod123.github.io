@@ -26,9 +26,10 @@ ul,ol{padding:0;list-style:none}
 .plate{text-align:center;padding:10px 0 20px}
 .plate a{font-family:var(--text);font-weight:600;font-size:clamp(2.25rem,7.4vw,4.5rem);line-height:1;letter-spacing:-.025em;text-decoration:none;display:inline-block}
 .plate.small{padding:2px 0 14px}
+.tag{text-align:center;font-family:var(--head);font-size:.875rem;color:var(--ink-2);margin:-8px 0 16px}
 .plate.small a{font-size:clamp(1.5rem,4vw,2rem)}
 .strip{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);min-height:42px;font-family:var(--head);font-size:.8125rem}
-.strip nav{display:flex;gap:26px;font-weight:600;font-size:.875rem}
+.strip nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-weight:600;font-size:.875rem}
 .strip nav a{text-decoration:none}
 .strip nav a:hover{text-decoration:underline}
 .strip span:last-child{text-align:right}
@@ -135,7 +136,7 @@ footer a{color:var(--ink)}
  body{font-size:1.0625rem}
  .strip{grid-template-columns:1fr;gap:0;min-height:0;padding:9px 0;text-align:center}
  .strip span{display:none}
- .strip nav{justify-content:center;gap:22px}
+ .strip nav{gap:6px 14px;font-size:.8125rem;flex-wrap:nowrap}
  .grid,.two{grid-template-columns:minmax(0,1fr)}
  .grid .story:nth-child(n+2){border-top:1px solid var(--rule);padding-top:16px}
  .two .block+.block{margin-top:30px;border-top:1px solid var(--rule);padding-top:18px}
