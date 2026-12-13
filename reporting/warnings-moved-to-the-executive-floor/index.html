@@ -29,16 +29,18 @@
 </head>
 <body>
 <a class="skip" href="#story">Skip to the article</a>
-<div class="page">
+<header class="band"><div class="page">
 <div class="util"><a href="/">michaelbraden.ca</a><button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
 <div class="plate small"><a href="/reporting/">The Rideau Dispatch</a></div>
-<div class="strip"><span>Ottawa, Canada</span><nav aria-label="Sections"><a href="/reporting/warnings-moved-to-the-executive-floor/">Analysis</a><a href="/reporting/canada-un-frontier-ai-statement/">Canada</a><a href="/reporting/how-to-read-an-extinction-estimate/">Explainers</a><a href="/reporting/#data">Data</a><a href="/reporting/about/">About</a><a href="/reporting/#tips">Tips</a></nav><span>Updated <time datetime="2026-12-13">Dec. 13, 2026</time></span></div>
+</div></header>
+<div class="navbar"><div class="page"><div class="strip"><span>Ottawa, Canada</span><nav aria-label="Sections"><a href="/reporting/warnings-moved-to-the-executive-floor/">Analysis</a><a href="/reporting/canada-un-frontier-ai-statement/">Canada</a><a href="/reporting/how-to-read-an-extinction-estimate/">Explainers</a><a href="/reporting/#data">Data</a><a href="/reporting/about/">About</a><a href="/reporting/#tips">Tips</a></nav><span>Updated <time datetime="2026-12-13">Dec. 13, 2026</time></span></div></div></div>
+<div class="page">
 <main>
 <article class="art" id="story">
   <p class="kicker">Analysis</p>
   <h1>The AI warnings have moved from the safety teams to the executive floor</h1>
   <p class="dek">In September, most of the people sounding the alarm were researchers, many on their way out the door. Since October, more of them have been the people who run the labs.</p>
-  <div class="byline"><img src="/reporting/michael-braden.jpg" width="44" height="44" alt=""><div><b>By <a href="/reporting/#about">Michael Braden</a></b><span>Ottawa <span style="display:inline" aria-hidden="true">|</span> <time datetime="2026-12-13">Dec. 13, 2026</time> <span style="display:inline" aria-hidden="true">|</span> 3 min read</span></div></div>
+  <div class="byline"><img src="/reporting/michael-braden.jpg" width="44" height="44" alt=""><div><b>By <a href="/reporting/#about">Michael Braden</a></b><span>Ottawa <span style="display:inline" aria-hidden="true">|</span> <time datetime="2026-12-13">Dec. 13, 2026</time> <span style="display:inline" aria-hidden="true">|</span> 3 min read</span></div><div class="share"><button type="button" id="copy">Copy link</button><a href="mailto:?subject=AI&#x27;s warnings have moved from the safety teams to the executive floor&amp;body=https://michaelbraden.ca/reporting/warnings-moved-to-the-executive-floor/">Email</a><a href="https://x.com/intent/post?url=https://michaelbraden.ca/reporting/warnings-moved-to-the-executive-floor/" target="_blank" rel="noopener">Post</a></div></div>
   
   <figure><img src="/reporting/insiders-chart.png" width="1140" height="760" alt=""><figcaption>Each dot is one public warning, resignation or call for a pause by an AI insider, grouped by quarter. <span>Chart: Michael Braden</span></figcaption></figure>
   <div class="body">
@@ -71,18 +73,18 @@
   </section>
 </article>
 </main>
-<footer>
-  <p>The Rideau Dispatch is an independent publication written and published by Michael Braden in Ottawa, Canada. It began publishing in December 2026 and is not affiliated with any broadcaster or other news organization. © 2026 Michael Braden.</p>
-  <ul>
-    <li><a href="/reporting/">Front page</a></li>
-    <li><a href="/reporting/about/">About and standards</a></li>
-    <li><a href="/reporting/#tips">Send a tip</a></li>
-    <li><a href="/reporting/feed.xml">RSS</a></li>
-    <li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">Source on GitHub</a></li>
-  </ul>
-</footer>
 </div>
+<footer class="foot"><div class="page">
+  <div class="cols">
+    <div><a class="np" href="/reporting/">The Rideau Dispatch</a><p>Independent news and analysis on artificial intelligence, published in Ottawa.</p></div>
+    <div><h3>Sections</h3><ul><li><a href="/reporting/warnings-moved-to-the-executive-floor/">Analysis</a></li><li><a href="/reporting/canada-un-frontier-ai-statement/">Canada</a></li><li><a href="/reporting/how-to-read-an-extinction-estimate/">Explainers</a></li><li><a href="/reporting/#data">Data and trackers</a></li></ul></div>
+    <div><h3>About</h3><ul><li><a href="/reporting/about/">About and standards</a></li><li><a href="/reporting/about/">Corrections policy</a></li><li><a href="/reporting/#disclosure">Disclosure</a></li><li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">Source on GitHub</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="/reporting/#tips">Send a tip</a></li><li><a href="mailto:pacblood22@proton.me?subject=Media%20request">Media requests</a></li><li><a href="/reporting/feed.xml">RSS feed</a></li><li><a href="/">michaelbraden.ca</a></li></ul></div>
+  </div>
+  <div class="legal"><p>The Rideau Dispatch is an independent publication written and published by Michael Braden in Ottawa, Canada. It began publishing in December 2026 and is not affiliated with any broadcaster or other news organization. © 2026 Michael Braden.</p></div>
+</div></footer>
 <script>
+var cp=document.getElementById("copy");if(cp)cp.addEventListener("click",function(){try{navigator.clipboard.writeText(location.href).then(function(){cp.textContent="Link copied"})}catch(e){}});
 document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,t=r.getAttribute("data-theme"),d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=d?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}});
 </script>
 </body>
