@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Michael Braden | Independent reporting on AI risk</title>
-<meta name="description" content="Michael Braden reports on the risks of advanced AI from Ottawa: source-linked records of what the people building it say in public. Latest work, standards, disclosure and press contact.">
+<title>The Frontier Record | Independent reporting on AI risk</title>
+<meta name="description" content="Independent reporting on AI risk from Ottawa by Michael Braden: analysis, explainers and source-linked records of what the people building AI say in public.">
+<meta name="author" content="Michael Braden">
 <link rel="canonical" href="https://michaelbraden.ca/reporting/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Michael Braden | Independent reporting on AI risk">
-<meta property="og:description" content="Source-linked records of what the people building AI say in public about its risks. Reported from Ottawa.">
+<meta property="og:site_name" content="The Frontier Record">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Frontier Record | Independent reporting on AI risk">
+<meta property="og:description" content="Independent reporting on AI risk from Ottawa by Michael Braden: analysis, explainers and source-linked records of what the people building AI say in public.">
 <meta property="og:url" content="https://michaelbraden.ca/reporting/">
 <meta property="og:image" content="https://michaelbraden.ca/reporting/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,274 +19,97 @@
 <meta name="twitter:image" content="https://michaelbraden.ca/reporting/og.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23fff'%3EMB%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23fff'%3EFR%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="The Frontier Record" href="/reporting/feed.xml">
+<link rel="preload" href="/reporting/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/reporting/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/reporting/site.css">
 <script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "dateModified": "2026-12-13",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "Michael Braden",
-    "url": "https://michaelbraden.ca/reporting/",
-    "image": "https://michaelbraden.ca/reporting/michael-braden.jpg",
-    "description": "Independent writer and researcher in Ottawa who reports on the risks of advanced artificial intelligence.",
-    "homeLocation": {"@type": "Place", "name": "Ottawa, Canada"},
-    "knowsAbout": ["AI risk and safety", "AI policy in Canada", "Extinction-risk forecasts", "Effective giving"],
-    "affiliation": {"@type": "Organization", "name": "PauseAI Canada"},
-    "sameAs": ["https://github.com/iamapod123", "https://substack.com/@michael659173"]
-  }
-}
-</script>
-<style>
-@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/libre-franklin.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader.woff2) format("woff2")}
-
-:root{
-  --bg:#fff; --ink:#000; --ink-2:#555; --rule:#d8d8d8; --sig:#c8102e;
-  --head:"Libre Franklin","Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;
-  --text:"Newsreader","Iowan Old Style",Georgia,serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:where(:not([data-theme="light"])){--bg:#000; --ink:#f2f2f2; --ink-2:#a8a8a8; --rule:#333; --sig:#ff5c6f; color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#000; --ink:#f2f2f2; --ink-2:#a8a8a8; --rule:#333; --sig:#ff5c6f; color-scheme:dark}
-
-*,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.5;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.17em}
-h1,h2,h3,p,figure,ul{margin:0}
-:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
-::selection{background:var(--ink);color:var(--bg)}
-.page{max-width:1128px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-.skip{position:absolute;left:-9999px}
-.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px 12px;z-index:5}
-
-/* site bar */
-.bar{display:flex;align-items:center;gap:8px;height:52px;border-bottom:1px solid var(--ink);font-family:var(--head);font-size:.875rem}
-.bar a{text-decoration:none}
-.bar a:hover{text-decoration:underline}
-.bar .home{font-weight:500;color:var(--ink-2)}
-.bar .slash{color:var(--rule)}
-.bar .here{font-weight:800;letter-spacing:-.01em}
-.bar nav{margin-left:auto;display:flex;gap:26px;font-weight:500}
-.bar button{margin-left:18px;width:34px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;padding:0}
-.bar button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-
-/* profile */
-.profile{display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-areas:"photo head" "photo intro" "photo links";column-gap:40px;align-content:start;padding:44px 0 46px}
-.portrait{grid-area:photo}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.head{grid-area:head}
-h1{font-family:var(--head);font-weight:800;font-size:clamp(2.5rem,6.2vw,4.25rem);line-height:.96;letter-spacing:-.038em;margin-top:-.04em}
-.role{font-family:var(--head);font-weight:600;font-size:1.0625rem;line-height:1.3;margin-top:12px}
-.intro{grid-area:intro;font-size:clamp(1.3125rem,2.1vw,1.5625rem);line-height:1.36;max-width:29em;margin-top:20px;text-wrap:pretty}
-.links{grid-area:links;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:22px;font-family:var(--head);font-size:.9375rem;font-weight:600}
-
-/* body grid */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 316px;column-gap:56px;border-top:4px solid var(--ink)}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0 22px}
-h2{font-family:var(--head);font-weight:800;font-size:1.0625rem;line-height:1.3;letter-spacing:-.005em}
-.sec-h span{font-family:var(--head);font-size:.8125rem;color:var(--ink-2)}
-
-/* stories */
-.kicker{font-family:var(--head);font-weight:700;font-size:.8125rem;line-height:1.3;color:var(--sig)}
-.story h3{font-family:var(--head);font-weight:700;letter-spacing:-.018em;text-wrap:balance}
-.story h3 a{text-decoration:none}
-.story h3 a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
-.story time{font-family:var(--head);font-size:.8125rem;line-height:1.3;color:var(--ink-2);white-space:nowrap}
-
-.lead figure{margin-bottom:20px}
-.lead img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#0c0c0d}
-.lead figcaption span{white-space:nowrap}
-.lead figcaption{font-family:var(--head);font-size:.8125rem;line-height:1.4;color:var(--ink-2);margin-top:8px}
-.lead h3{font-weight:800;font-size:clamp(1.875rem,4.1vw,2.75rem);line-height:1.04;letter-spacing:-.03em;margin-top:8px}
-.lead .dek{font-size:clamp(1.1875rem,1.9vw,1.3125rem);line-height:1.42;margin-top:14px;max-width:34em}
-.lead time{display:block;margin-top:14px}
-.lead{padding-bottom:30px}
-
-.row{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:20px;border-top:1px solid var(--rule);padding:20px 0 24px}
-.row time{padding-top:1px}
-.row h3{font-size:1.3125rem;line-height:1.16;margin-top:5px}
-.row .dek{font-size:1.0625rem;line-height:1.45;margin-top:7px;max-width:34em}
-
-/* rail */
-.rail section{border-top:1px solid var(--rule);padding:12px 0 26px}
-.rail section:first-child{border-top:0}
-.rail h2{margin-bottom:10px}
-.rail p{font-size:1.0625rem;line-height:1.5}
-.rail p+p{margin-top:.75em}
-.rail .mail{font-family:var(--head);font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;overflow-wrap:anywhere}
-
-footer{margin-top:44px;border-top:1px solid var(--ink);padding:18px 0 56px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-family:var(--head);font-size:.8125rem;color:var(--ink-2)}
-footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
-footer a{color:var(--ink)}
-
-@media (max-width:900px){
-  .cols{grid-template-columns:minmax(0,1fr)}
-  .rail{border-top:4px solid var(--ink);margin-top:14px}
-}
-@media (max-width:640px){
-  body{font-size:1.0625rem}
-  .bar nav{display:none}
-  .bar button{margin-left:auto}
-  .profile{grid-template-columns:88px minmax(0,1fr);grid-template-areas:"photo head" "intro intro" "links links";column-gap:16px;align-items:center;padding:26px 0 32px}
-  h1{margin-top:0}
-  .role{font-size:.9375rem;margin-top:8px}
-  .intro{margin-top:20px}
-  .row{grid-template-columns:minmax(0,1fr);padding:18px 0 22px}
-  .row time{margin-bottom:8px;display:block}
-}
-@media print{.bar nav,.bar button{display:none}}
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Frontier Record","url":"https://michaelbraden.ca/reporting/","description":"Independent reporting on AI risk, published in Ottawa by Michael Braden.","publisher":{"@type":"Person","name":"Michael Braden","image":"https://michaelbraden.ca/reporting/michael-braden.jpg","homeLocation":{"@type":"Place","name":"Ottawa, Canada"},"affiliation":{"@type":"Organization","name":"PauseAI Canada"},"sameAs":["https://github.com/iamapod123","https://substack.com/@michael659173"]}}</script>
 </head>
 <body>
-<a class="skip" href="#latest">Skip to latest work</a>
+<a class="skip" href="#latest">Skip to the latest stories</a>
 <div class="page">
-
-<header class="bar">
-  <a class="home" href="/">michaelbraden.ca</a><span class="slash" aria-hidden="true">/</span><span class="here">Reporting</span>
-  <nav aria-label="On this page">
-    <a href="#latest">Latest</a>
-    <a href="#how">How I work</a>
-    <a href="#disclosure">Disclosure</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button type="button" id="theme" aria-label="Switch between light and dark">
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
-  </button>
+<div class="util"><a href="/">michaelbraden.ca</a><button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
+<header>
+  <h1 class="plate"><a href="/reporting/">The Frontier Record</a></h1>
+  <div class="strip"><span>Independent reporting on AI risk</span><nav aria-label="Sections"><a href="#latest">Latest</a><a href="#data">Data</a><a href="#about">About</a><a href="#tips">Tips</a></nav><span>Ottawa, Canada</span></div>
 </header>
-
 <main>
-  <div class="profile">
-    <figure class="portrait">
-      <img src="michael-braden.jpg" width="300" height="375" alt="Michael Braden, in a dark suit and pale green tie, photographed outdoors">
-    </figure>
-    <div class="head">
-      <h1>Michael Braden</h1>
-      <p class="role">Independent reporting on AI risk, from Ottawa</p>
+  <section id="latest" class="top" aria-label="Latest stories">
+    <article class="story lead">
+      <figure><a href="/reporting/warnings-moved-to-the-executive-floor/" tabindex="-1" aria-hidden="true"><img src="/reporting/insiders-chart.png" width="1140" height="760" alt=""></a><figcaption>Each dot is one public warning, resignation or call for a pause by an AI insider, grouped by quarter. <span>Chart: Michael Braden</span></figcaption></figure>
+      <p class="kicker">Analysis</p>
+      <h3><a href="/reporting/warnings-moved-to-the-executive-floor/">The AI warnings have moved from the safety teams to the executive floor</a></h3>
+      <p class="dek">In September, most of the people sounding the alarm were researchers, many on their way out the door. Since October, more of them have been the people who run the labs.</p>
+      <p class="meta">By Michael Braden, <time datetime="2026-12-13">Dec. 13, 2026</time>, 3 min read</p>
+    </article>
+    <div class="side"><article class="story"><p class="kicker">Canada</p><h3><a href="/reporting/canada-un-frontier-ai-statement/">Canada signed a 20-country warning on frontier AI. Its own bills are about something else</a></h3><p class="dek">At the United Nations in September, Ottawa said the most advanced AI poses serious security risks. The legislation before Parliament deals with privacy, deepfakes and chatbots.</p><p class="meta"><time datetime="2026-12-13">Dec. 13, 2026</time>, 3 min read</p></article><article class="story"><p class="kicker">Explainer</p><h3><a href="/reporting/how-to-read-an-extinction-estimate/">How to read an AI extinction estimate</a></h3><p class="dek">Five per cent. Ten to 20 per cent. Less than half of one per cent. The numbers are far apart because they answer different questions, asked of different people.</p><p class="meta"><time datetime="2026-12-13">Dec. 13, 2026</time>, 2 min read</p></article></div>
+  </section>
+
+  <section id="data" aria-labelledby="data-h">
+    <div class="sec-h"><h2 id="data-h">Data and trackers</h2><span>Every figure links to its source</span></div>
+    <div class="grid"><article class="story"><p class="kicker">Tracker</p><h3><a href="/insiders-alarm/">Insiders Sounding the Alarm</a></h3><p class="dek">A running record of 76 public warnings, resignations and pause calls by AI insiders since 2023, each dated and sourced.</p><p class="meta">Updated Dec. 9, 2026</p></article><article class="story"><p class="kicker">In their own words</p><h3><a href="/ai-risk-on-the-record/">AI Risk on the Record</a></h3><p class="dek">What eleven of the most influential people in AI have said about the risk to humanity, year by year.</p><p class="meta">Updated Dec. 8, 2026</p></article><article class="story"><p class="kicker">Survey data</p><h3><a href="https://claude.ai/artifact/4WakDXmXZ6csFdFTJFzfUG" target="_blank" rel="noopener">Seventeen surveys on AI extinction risk, on one scale</a></h3><p class="dek">Estimates from researchers, the public, safety leaders and forecasters, translated into human lives.</p><p class="meta">Updated Dec. 7, 2026</p></article><article class="story"><p class="kicker">Forecasts</p><h3><a href="https://claude.ai/artifact/GKSPKnHGyVw66jqw6EFKCR" target="_blank" rel="noopener">Extinction this century, cause by cause</a></h3><p class="dek">AI, nuclear war, pandemics, climate and natural disasters, from Toby Ord to the superforecasters.</p><p class="meta">Updated Dec. 7, 2026</p></article><article class="story"><p class="kicker">Interactive</p><h3><a href="/x-risk/">What a sliver of extinction risk is worth</a></h3><p class="dek">Start from a 10 per cent chance of extinction by 2050, nudge it, and see the change in expected lives.</p><p class="meta">Updated Dec. 8, 2026</p></article><article class="story"><p class="kicker">Effective giving</p><h3><a href="/giving-impact/">What a donation does at GiveWell&#x27;s top charities</a></h3><p class="dek">A calculator for malaria nets, vitamin A, vaccines and cash transfers, built on 55 sources.</p><p class="meta">Updated Dec. 8, 2026</p></article></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-h"><h2 id="about-h">About</h2></div>
+    <div class="about">
+      <div class="bio">
+        <img src="/reporting/michael-braden.jpg" width="300" height="375" alt="Michael Braden, in a dark suit and pale green tie, photographed outdoors">
+        <div class="hd"><h3>Michael Braden</h3><p class="role">Reporter and publisher</p></div>
+        <p class="txt">I report on the risks of advanced artificial intelligence, mostly by keeping a careful record of what the people building it say in public: who has warned, who has quit, and what odds the forecasters give. I started The Frontier Record in December 2026 to publish that work in one place. I'm based in Ottawa and I also cover what Parliament is doing about it.</p>
+        <ul class="links"><li><a href="mailto:pacblood22@proton.me">Email</a></li><li><a href="https://substack.com/@michael659173" target="_blank" rel="noopener">Substack</a></li><li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">GitHub</a></li><li><a href="/reporting/feed.xml">RSS</a></li></ul>
+      </div>
+      <div class="rail">
+        <div class="block" id="how"><h3>How I work</h3>
+          <p>Every quote, date and figure links to where it was said or published, so you can check it yourself. Forecasts are labelled as forecasts, and I include the experts who put the risk far lower.</p>
+          <p>If I get something wrong, <a href="mailto:pacblood22@proton.me?subject=Correction">email me</a> and I'll fix it and say so. The change history of every page is <a href="https://github.com/iamapod123" target="_blank" rel="noopener">public on GitHub</a>.</p></div>
+        <div class="block" id="disclosure"><h3>Disclosure</h3>
+          <p>I am not neutral on this subject. I lead the Ottawa chapter of PauseAI Canada, which campaigns for an international pause on the most powerful AI systems, and I donate to AI safety organizations. <a href="/#giving">My giving is published in full</a>.</p>
+          <p><a href="/write-to-parliament/">Write to Parliament</a>, a letter-writing tool I built for PauseAI groups, is advocacy, and I keep it separate from what is published here.</p></div>
+      </div>
     </div>
-    <p class="intro">I report on the risks of advanced artificial intelligence, mostly by keeping a careful record of what the people building it say in public.</p>
-    <ul class="links">
-      <li><a href="mailto:pacblood22@proton.me">Email</a></li>
-      <li><a href="https://substack.com/@michael659173" target="_blank" rel="noopener">Substack</a></li>
-      <li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-  </div>
+  </section>
 
-  <div class="cols">
-    <section id="latest" aria-labelledby="latest-h">
-      <div class="sec-h"><h2 id="latest-h">Latest</h2><span>Newest updates first</span></div>
-
-      <article class="story lead">
-        <figure>
-          <a href="/insiders-alarm/" tabindex="-1" aria-hidden="true"><img src="insiders-chart.png" width="1140" height="760" alt=""></a>
-          <figcaption>Each dot is one public warning, resignation or call for a pause by an AI insider, grouped by quarter. <span>Chart: Michael Braden</span></figcaption>
-        </figure>
-        <p class="kicker">Tracker</p>
-        <h3><a href="/insiders-alarm/">The AI insiders who have quit, warned of extinction or called for a pause</a></h3>
-        <p class="dek">A running record of 76 public statements by AI executives, researchers and investors since 2023, with 22 of them since October. Every entry is dated and sourced.</p>
-        <time datetime="2026-12-09">Updated Dec. 9, 2026</time>
-      </article>
-
-      <article class="story row">
-        <time datetime="2026-12-08">Dec. 8, 2026</time>
-        <div>
-          <p class="kicker">In their own words</p>
-          <h3><a href="/ai-risk-on-the-record/">What eleven of the most influential people in AI have said about the risk to humanity</a></h3>
-          <p class="dek">Their statements year by year, with a source for every line.</p>
-        </div>
-      </article>
-
-      <article class="story row">
-        <time datetime="2026-12-08">Dec. 8, 2026</time>
-        <div>
-          <p class="kicker">Interactive</p>
-          <h3><a href="/x-risk/">What a sliver of extinction risk is worth in expected lives</a></h3>
-          <p class="dek">Start from a 10 per cent chance of human extinction by 2050, nudge it up or down, and see what the change is worth.</p>
-        </div>
-      </article>
-
-      <article class="story row">
-        <time datetime="2026-12-08">Dec. 8, 2026</time>
-        <div>
-          <p class="kicker">Effective giving</p>
-          <h3><a href="/giving-impact/">What a donation does at GiveWell's top charities</a></h3>
-          <p class="dek">A calculator for malaria nets, malaria medicine, vitamin A, vaccines and cash transfers, built on 55 sources.</p>
-        </div>
-      </article>
-
-      <article class="story row">
-        <time datetime="2026-12-07">Dec. 7, 2026</time>
-        <div>
-          <p class="kicker">Survey data</p>
-          <h3><a href="https://claude.ai/artifact/4WakDXmXZ6csFdFTJFzfUG" target="_blank" rel="noopener">Seventeen surveys on AI extinction risk, put on one scale</a></h3>
-          <p class="dek">Estimates from researchers, the public, safety leaders and forecasters, translated into human lives.</p>
-        </div>
-      </article>
-
-      <article class="story row">
-        <time datetime="2026-12-07">Dec. 7, 2026</time>
-        <div>
-          <p class="kicker">Forecasts</p>
-          <h3><a href="https://claude.ai/artifact/GKSPKnHGyVw66jqw6EFKCR" target="_blank" rel="noopener">How likely is human extinction this century? The forecasts, cause by cause</a></h3>
-          <p class="dek">AI, nuclear war, pandemics, climate and natural disasters, from Toby Ord to the superforecasters.</p>
-        </div>
-      </article>
-    </section>
-
-    <aside class="rail" aria-label="About Michael Braden's reporting">
-      <section aria-labelledby="cover-h">
-        <h2 id="cover-h">What I cover</h2>
-        <p>What AI executives, researchers and investors say on the record about where the technology is heading. Who has left a lab over safety, and why. What surveys and forecasters say about the odds of catastrophe.</p>
-        <p>I also write about effective giving.</p>
-      </section>
-
-      <section id="how" aria-labelledby="how-h">
-        <h2 id="how-h">How I work</h2>
-        <p>Every quote, date and figure links to where it was said or published, so you can check it yourself. Forecasts are labelled as forecasts, with who made them and when, and I include the experts who put the risk far lower.</p>
-        <p>If I get something wrong, <a href="mailto:pacblood22@proton.me?subject=Correction">email me</a> and I'll fix it. The full change history of every project is <a href="https://github.com/iamapod123" target="_blank" rel="noopener">public on GitHub</a>.</p>
-      </section>
-
-      <section id="disclosure" aria-labelledby="disc-h">
-        <h2 id="disc-h">Disclosure</h2>
-        <p>I am not neutral on this subject. I lead the Ottawa chapter of PauseAI Canada, which campaigns for an international pause on the most powerful AI systems, and I donate to AI safety organizations. <a href="/#giving">My giving is published in full</a>.</p>
-        <p>This work is self-published. I am not on staff at any news organization. <a href="/write-to-parliament/">Write to Parliament</a>, a letter-writing tool I built for PauseAI groups, is advocacy, and I keep it separate from the work listed here.</p>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-h">
-        <h2 id="contact-h">Contact</h2>
-        <p>Editors and producers: I'm available for interviews and comment, in Ottawa or remotely.</p>
-        <p><a class="mail" href="mailto:pacblood22@proton.me?subject=Media%20request">pacblood22@proton.me</a></p>
-      </section>
-    </aside>
-  </div>
+  <section id="tips" aria-labelledby="tips-h">
+    <div class="sec-h"><h2 id="tips-h">Tips and contact</h2></div>
+    <div class="two">
+      <div class="block">
+        <h3>Send a tip</h3>
+        <p>If you work at an AI lab, for a regulator or on Parliament Hill, I'd like to hear what you are seeing.</p>
+        <ul>
+          <li>Before we talk, we agree whether it is on the record, on background or off the record. I don't publish anything you tell me until we have agreed.</li>
+          <li>Write from a personal device and account, not a work one.</li>
+          <li>My address is a Proton Mail account. Messages from another Proton account are end-to-end encrypted.</li>
+        </ul>
+        <a class="mail" href="mailto:pacblood22@proton.me?subject=Tip">pacblood22@proton.me</a>
+      </div>
+      <div class="block" id="contact">
+        <h3>Editors and producers</h3>
+        <p>I'm available for interviews and comment on AI risk, AI policy in Canada and the PauseAI movement, in Ottawa or remotely.</p>
+        <p class="shortbio">Michael Braden is the reporter and publisher of The Frontier Record, an independent publication on AI risk based in Ottawa. He also leads the Ottawa chapter of PauseAI Canada.</p>
+        <ul>
+          <li><a href="/reporting/michael-braden.jpg" download="michael-braden.jpg">Download headshot (JPG)</a></li>
+          <li><a href="mailto:pacblood22@proton.me?subject=Media%20request">Email a media request</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
-
 <footer>
-  <span>© 2026 Michael Braden. Self-published in Ottawa, Canada. Page updated Dec. 13, 2026.</span>
+  <p>The Frontier Record is an independent publication written and published by Michael Braden in Ottawa, Canada. It began publishing in December 2026 and is not affiliated with any broadcaster or other news organization. © 2026 Michael Braden.</p>
   <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/#giving">Giving</a></li>
+    <li><a href="/reporting/">Front page</a></li>
+    <li><a href="/reporting/#about">About</a></li>
+    <li><a href="/reporting/#tips">Send a tip</a></li>
+    <li><a href="/reporting/feed.xml">RSS</a></li>
     <li><a href="https://github.com/iamapod123" target="_blank" rel="noopener">Source on GitHub</a></li>
   </ul>
 </footer>
-
 </div>
 <script>
-(function(){
-  var root=document.documentElement;
-  document.getElementById("theme").addEventListener("click",function(){
-    var t=root.getAttribute("data-theme"), dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches, n=dark?"light":"dark";
-    root.setAttribute("data-theme",n);
-    try{localStorage.setItem("iamapod-theme",n)}catch(e){}
-  });
-})();
+document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,t=r.getAttribute("data-theme"),d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=d?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}});
 </script>
 </body>
 </html>
