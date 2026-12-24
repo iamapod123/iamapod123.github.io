@@ -194,6 +194,16 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 .th-wp .stamp{fill:#fff;stroke:#D6C9AF;stroke-dasharray:2 1.5}.th-wp .leaf{fill:#E0362C}
 .th-wp .wseg{fill:#fff;stroke:#D6C9AF}.th-wp .wseg-on{fill:#1D1D1F}
 .th-wp .t-chip2{font-size:8.5px;font-weight:700;fill:#fff}.th-wp .t-chip2.m{fill:#6E6E73}
+.th-ae{--tbg:linear-gradient(180deg,#F5F5F7 0%,#E8E8ED 100%);--ui:#fff;--ti:#1D1D1F;--tm:#6E6E73;--acc:#0071E3;--bar:#E5E5EA}
+.th-ae .t-mo{font-size:13px;font-weight:600;letter-spacing:-.02em;fill:var(--ti)}
+.th-ae .t-wd{font-size:8px;font-weight:500;fill:var(--tm)}
+.th-ae .t-dn{font-size:9.5px;font-weight:500;fill:var(--ti)}
+.th-ae .t-dn.q{fill:var(--tm)}
+.th-ae .t-dn.on{fill:#fff;font-weight:700}
+.th-ae .today{fill:var(--acc)}
+.th-ae .dot-i{fill:var(--acc)}
+.th-ae .dot-o{fill:none;stroke:var(--tm);stroke-width:1.2}
+.th-ae .step{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) .th-gi{--tbg:linear-gradient(180deg,#0E1B2B 0%,#0A2A4A 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--chip:#0F2A47;--bar:#38383A}
 :root:not([data-theme="light"]) .th-gi .g-sph{fill:#0A84FF;fill-opacity:.06;stroke:#409CFF;stroke-opacity:.5}.th-gi .g-line{stroke:#409CFF;stroke-opacity:.28}.th-gi .g-pin,:root:not([data-theme="light"]) .th-gi .g-pulse{fill:#409CFF}
@@ -204,6 +214,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 :root:not([data-theme="light"]) .th-ia{--tbg:linear-gradient(180deg,#22151A 0%,#160E13 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--bar:#3A3A3C}
 :root:not([data-theme="light"]) .th-wp .env{fill:#3A332A}.th-wp .env-fl{stroke:#544A3C}.th-wp .paper{fill:#F5F1E8}
 :root:not([data-theme="light"]) .th-wp .wseg{fill:rgba(255,255,255,.12)}.th-wp .wseg-on{fill:#F5F5F7}.th-wp .t-chip2{fill:#1D1D1F}.th-wp .t-chip2.m{fill:#C7C7CC}
+:root:not([data-theme="light"]) .th-ae{--tbg:linear-gradient(180deg,#1C1C1E 0%,#000 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
 }
 :root[data-theme="dark"] .th-gi{--tbg:linear-gradient(180deg,#0E1B2B 0%,#0A2A4A 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--chip:#0F2A47;--bar:#38383A}
 :root[data-theme="dark"] .th-gi .g-sph{fill:#0A84FF;fill-opacity:.06;stroke:#409CFF;stroke-opacity:.5}.th-gi .g-line{stroke:#409CFF;stroke-opacity:.28}.th-gi .g-pin,:root[data-theme="dark"] .th-gi .g-pulse{fill:#409CFF}
@@ -214,6 +225,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 :root[data-theme="dark"] .th-ia{--tbg:linear-gradient(180deg,#22151A 0%,#160E13 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--bar:#3A3A3C}
 :root[data-theme="dark"] .th-wp .env{fill:#3A332A}.th-wp .env-fl{stroke:#544A3C}.th-wp .paper{fill:#F5F1E8}
 :root[data-theme="dark"] .th-wp .wseg{fill:rgba(255,255,255,.12)}.th-wp .wseg-on{fill:#F5F5F7}.th-wp .t-chip2{fill:#1D1D1F}.th-wp .t-chip2.m{fill:#C7C7CC}
+:root[data-theme="dark"] .th-ae{--tbg:linear-gradient(180deg,#1C1C1E 0%,#000 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
 .tb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .tb b{font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .tb b span{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
@@ -345,10 +357,32 @@ details[open]::details-content{block-size:auto;opacity:1}
 
   <!-- TOOLS -->
   <details class="row" id="tools">
-    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">7</span><span class="pm" aria-hidden="true">+</span></summary>
-    <ul class="peek"><li>Giving Impact</li><li>AI Risk on the Record</li><li>Insiders Sounding the Alarm</li><li>X Risk (all causes) Forecaster Compilation</li><li>X Risk from AI Survey Compilation</li><li>Astronomical effects of microscopic adjustments to Pdoom</li><li>Write to Parliament</li></ul>
+    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">8</span><span class="pm" aria-hidden="true">+</span></summary>
+    <ul class="peek"><li>AI Safety Events</li><li>Giving Impact</li><li>AI Risk on the Record</li><li>Insiders Sounding the Alarm</li><li>X Risk (all causes) Forecaster Compilation</li><li>X Risk from AI Survey Compilation</li><li>Astronomical effects of microscopic adjustments to Pdoom</li><li>Write to Parliament</li></ul>
     <div class="panel">
       <div class="tools">
+        <a class="tool" href="https://aisafetyevents.com" target="_blank" rel="noopener">
+          <div class="thumb th-ae"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A December calendar with event dots, beside two upcoming AI safety events"><defs><filter id="shAE" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-opacity=".13"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".08"/></filter></defs>
+<g filter="url(#shAE)"><rect x="22" y="16" width="214" height="138" rx="16" class="ui"/></g>
+<path d="M46 34 l-6 6 l6 6" class="step"/>
+<text x="129" y="40" class="t-mo" text-anchor="middle">December</text>
+<path d="M212 34 l6 6 l-6 6" class="step"/>
+<text x="42" y="56" class="t-wd" text-anchor="middle">S</text><text x="68" y="56" class="t-wd" text-anchor="middle">M</text><text x="94" y="56" class="t-wd" text-anchor="middle">T</text><text x="120" y="56" class="t-wd" text-anchor="middle">W</text><text x="146" y="56" class="t-wd" text-anchor="middle">T</text><text x="172" y="56" class="t-wd" text-anchor="middle">F</text><text x="198" y="56" class="t-wd" text-anchor="middle">S</text>
+<text x="94" y="72" class="t-dn" text-anchor="middle">1</text><text x="120" y="72" class="t-dn" text-anchor="middle">2</text><text x="146" y="72" class="t-dn" text-anchor="middle">3</text><circle cx="146" cy="78" r="2.1" class="dot-i"/><text x="172" y="72" class="t-dn" text-anchor="middle">4</text><text x="198" y="72" class="t-dn" text-anchor="middle">5</text>
+<text x="42" y="90" class="t-dn" text-anchor="middle">6</text><text x="68" y="90" class="t-dn" text-anchor="middle">7</text><circle cx="68" cy="96" r="2.1" class="dot-o"/><text x="94" y="90" class="t-dn" text-anchor="middle">8</text><text x="120" y="90" class="t-dn" text-anchor="middle">9</text><circle cx="120" cy="96" r="2.1" class="dot-i"/><text x="146" y="90" class="t-dn" text-anchor="middle">10</text><text x="172" y="90" class="t-dn" text-anchor="middle">11</text><text x="198" y="90" class="t-dn" text-anchor="middle">12</text><circle cx="198" cy="96" r="2.1" class="dot-i"/>
+<text x="42" y="108" class="t-dn" text-anchor="middle">13</text><text x="68" y="108" class="t-dn" text-anchor="middle">14</text><text x="94" y="108" class="t-dn" text-anchor="middle">15</text><circle cx="94" cy="114" r="2.1" class="dot-o"/><text x="120" y="108" class="t-dn" text-anchor="middle">16</text><text x="146" y="108" class="t-dn" text-anchor="middle">17</text><text x="172" y="108" class="t-dn" text-anchor="middle">18</text><text x="198" y="108" class="t-dn" text-anchor="middle">19</text>
+<text x="42" y="126" class="t-dn" text-anchor="middle">20</text><text x="68" y="126" class="t-dn" text-anchor="middle">21</text><circle cx="68" cy="132" r="2.1" class="dot-i"/><text x="94" y="126" class="t-dn" text-anchor="middle">22</text><text x="120" y="126" class="t-dn" text-anchor="middle">23</text><circle cx="146" cy="122" r="9" class="today"/><text x="146" y="126" class="t-dn on" text-anchor="middle">24</text><text x="172" y="126" class="t-dn" text-anchor="middle">25</text><text x="198" y="126" class="t-dn" text-anchor="middle">26</text>
+<text x="42" y="144" class="t-dn q" text-anchor="middle">27</text><text x="68" y="144" class="t-dn q" text-anchor="middle">28</text><text x="94" y="144" class="t-dn q" text-anchor="middle">29</text><text x="120" y="144" class="t-dn q" text-anchor="middle">30</text><text x="146" y="144" class="t-dn q" text-anchor="middle">31</text>
+<g filter="url(#shAE)"><rect x="250" y="28" width="128" height="52" rx="12" class="ui"/></g>
+<circle cx="266" cy="46" r="3.2" class="dot-i"/>
+<text x="276" y="49" class="t-s3">Meetup</text>
+<text x="262" y="66" class="t-k">Ottawa · tonight</text>
+<g filter="url(#shAE)"><rect x="250" y="90" width="128" height="52" rx="12" class="ui"/></g>
+<circle cx="266" cy="108" r="3.2" class="dot-o"/>
+<text x="276" y="111" class="t-s3">Talk</text>
+<text x="262" y="128" class="t-k">Online · Friday</text></svg></div>
+          <div class="tb"><b>AI Safety Events <span>iCal · free</span></b><p>Every AI safety meetup, workshop, conference, talk and online session on one calendar. Filter by city, subscribe with iCal, or post an event.</p><span class="go">Open ↗</span></div>
+        </a>
         <a class="tool" href="https://iamapod123.github.io/giving-impact/" target="_blank" rel="noopener">
           <div class="thumb th-gi"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A globe and a result card: C$7,000 protects 699 children"><defs><filter id="shGI" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-opacity=".13"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".08"/></filter></defs><circle cx="292" cy="92" r="66" class="g-sph"/><ellipse cx="292" cy="92" rx="66.0" ry="66" class="g-line"/><ellipse cx="292" cy="92" rx="57.2" ry="66" class="g-line"/><ellipse cx="292" cy="92" rx="33.0" ry="66" class="g-line"/><ellipse cx="292" cy="142.6" rx="42.4" ry="6.8" class="g-line"/><ellipse cx="292" cy="119.9" rx="59.8" ry="9.6" class="g-line"/><ellipse cx="292" cy="92.0" rx="66.0" ry="10.6" class="g-line"/><ellipse cx="292" cy="64.1" rx="59.8" ry="9.6" class="g-line"/><ellipse cx="292" cy="41.4" rx="42.4" ry="6.8" class="g-line"/><circle cx="270" cy="110" r="4.5" class="g-pin"/><circle cx="270" cy="110" r="11" class="g-pulse"/>
 <g filter="url(#shGI)"><rect x="28" y="30" width="196" height="112" rx="16" class="ui"/></g>
@@ -424,7 +458,7 @@ details[open]::details-content{block-size:auto;opacity:1}
 </nav>
 
 <footer>
-  <span class="foot">Updated December 14, 2026</span>
+  <span class="foot">Updated December 23, 2026</span>
   <span class="foot"><a href="https://github.com/iamapod123">Source on GitHub</a></span>
 </footer>
 </div>
