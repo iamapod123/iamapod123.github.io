@@ -469,7 +469,6 @@ details[open]::details-content{block-size:auto;opacity:1}
 /* ---- contact: fill these in; empty values are simply left off the page ---- */
 var CONTACT = {
   email: "pacblood22@proton.me",
-  phone: "613-314-9323",
   x: "iampod",
   instagram: "iamapod123",
   tiktok: "michael.braden70",
@@ -483,7 +482,6 @@ var CONTACT = {
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   var rows=[];
   rows.push({l:"Email", v:CONTACT.email, href:"mailto:"+CONTACT.email, copy:CONTACT.email});
-  if(CONTACT.phone) rows.push({l:"Phone", v:CONTACT.phone, href:"tel:"+(/^\+/.test(CONTACT.phone)?"":"+1")+CONTACT.phone.replace(/[^+\d]/g,""), copy:CONTACT.phone});
   if(CONTACT.x) rows.push({l:"X", v:"@"+CONTACT.x, href:"https://x.com/"+CONTACT.x, ext:1});
   if(CONTACT.instagram) rows.push({l:"Instagram", v:"@"+CONTACT.instagram, href:"https://instagram.com/"+CONTACT.instagram, ext:1});
   if(CONTACT.tiktok) rows.push({l:"TikTok", v:"@"+CONTACT.tiktok, href:"https://www.tiktok.com/@"+CONTACT.tiktok, ext:1});
