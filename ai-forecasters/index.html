@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top AI forecasters and their catastrophe estimates</title>
+<meta name="description" content="The top 10 AI forecasters by 2025 AI Forecasting Survey track record, and each person's stated chance of AI-caused extinction or a comparable catastrophe.">
+<meta property="og:title" content="Top AI forecasters and their catastrophe estimates">
+<meta property="og:description" content="Ranked by the 2025 AI Forecasting Survey of 413 people. Each estimate is shown as that person stated it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelbraden.ca/ai-forecasters/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://michaelbraden.ca/ai-forecasters/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("iamapod-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* VOICE calm, precise, carefully sourced. Same tool look as the rest of michaelbraden.ca.
+   IDEA a ranked list of people, each with one estimate drawn on a 0–100 scale.
+   Ranges are spans. Bounds stay open. Nothing is averaged. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#d2d2d7);--mut:light-dark(#6e6e73,#a1a1a6);--card:light-dark(#fff,#1c1c1e);--line:light-dark(#e3e3e8,#2c2c2e);--fill:light-dark(#f2f2f5,#2c2c2e);--pill:light-dark(#fff,#3a3a3c);--acc:light-dark(#0071e3,#2997ff);--mark:light-dark(#1d1d1f,#f5f5f7);--open:light-dark(#8e8e93,#98989d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--card);padding:8px 12px;z-index:20;border-radius:8px}
+.skip:focus{left:12px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
+.logo{font-weight:600;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-width:0}
+.logo i{flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7cc4ff,#0071e3 55%,#0a2540)}
+.nav .links{display:flex;gap:16px;margin-left:auto}
+.nav .links a{color:var(--ink);opacity:.8;font-size:14px;white-space:nowrap}
+.hero{padding:clamp(32px,5vw,64px) 0 8px}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;max-width:16em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);margin:0 0 16px;max-width:40em}
+.asof{font-size:14px;color:var(--mut);margin:0 0 18px}
+.limits{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 28px}
+.limits p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+.limits p:last-child{margin:0}
+.limits b{color:var(--ink);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 16px}
+.toolbar label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.toolbar select{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mut);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:28px;height:10px;border-radius:99px;background:var(--fill);position:relative;flex:none}
+.swatch.pt::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--mark);transform:translate(-50%,-50%)}
+.swatch.rg::after{content:"";position:absolute;left:18%;right:42%;top:2px;bottom:2px;border-radius:99px;background:var(--mark)}
+.swatch.bd::after{content:"";position:absolute;left:28%;right:0;top:2px;bottom:2px;border-radius:99px 0 0 99px;background:linear-gradient(90deg,var(--mark),transparent)}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px);box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 30px rgb(0 0 0/.04)}
+.toprow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.rank{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--mut)}
+.card h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.03em;margin:0;line-height:1.15}
+.aff{margin:4px 0 0;color:var(--mut);font-size:15px}
+.survey{margin:10px 0 0;font-size:15px;color:var(--ink2)}
+.est{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:16px 0 8px}
+.est b{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.est span{color:var(--mut);font-size:14px}
+.scale{position:relative;height:28px;margin:8px 0 4px}
+.track{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;background:var(--fill)}
+.span,.bound{position:absolute;top:10px;height:10px;border-radius:99px;background:var(--mark)}
+.bound.open-r{border-radius:99px 0 0 99px;background:linear-gradient(90deg,var(--mark) 0%,color-mix(in srgb,var(--mark) 55%,transparent) 55%,transparent 100%)}
+.bound.open-l{border-radius:0 99px 99px 0;background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--mark) 55%,transparent) 45%,var(--mark) 100%)}
+.bound.open-b{border-radius:0;background:linear-gradient(90deg,transparent 0%,var(--mark) 12%,var(--mark) 88%,transparent 100%)}
+.tick{position:absolute;top:6px;width:2px;height:18px;background:var(--mark);transform:translateX(-50%)}
+.pt{position:absolute;top:8px;width:14px;height:14px;border-radius:50%;background:var(--mark);transform:translateX(-50%);box-shadow:0 0 0 3px var(--card)}
+.pt.approx{background:transparent;border:2.5px solid var(--mark);box-shadow:none}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;margin:0 0 12px}
+.meta{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.meta dt{color:var(--mut);font-weight:600;font-size:13px;padding-top:2px}
+.meta dd{margin:0}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.more>summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";font-weight:500;color:var(--mut);width:1em}
+details.more[open]>summary::before{content:"–"}
+.quote{margin:8px 0 12px;padding:12px 14px;background:var(--fill);border-radius:14px;font-size:16px}
+.quote p{margin:0}
+.quote .tr{margin:8px 0 0;color:var(--ink2);font-size:15px}
+.quote .src{display:block;margin-top:8px;font-size:13px}
+.notes,.ev{margin:0;padding:0;list-style:none}
+.notes li,.ev li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.notes li:first-child,.ev li:first-child{border-top:0}
+h3.subh{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}
+.how,.skipd,.cav{padding:clamp(28px,4vw,52px) 0}
+.how h2,.skipd h2,.cav h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+.how p,.skipd p,.cav p{color:var(--ink2);max-width:44em}
+.how ol,.cav ul,.skipd ul{padding-left:1.2em;color:var(--ink2)}
+.how li,.cav li,.skipd li{margin:0 0 8px}
+.src-list{list-style:none;padding:0;margin:16px 0 0}
+.src-list li{margin:0 0 8px;font-size:15px}
+.alt{background:light-dark(#f5f5f7,#0d0d0f)}
+.person{padding:12px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border:0}
+.person b{display:block}
+.person span{color:var(--mut);font-size:14px}
+footer{font-size:13px;color:var(--mut);text-align:center;padding:24px 16px 48px;border-top:1px solid var(--line)}
+.err{padding:40px 0;color:var(--mut)}
+@media(max-width:640px){
+ .nav .links{display:none}
+ .meta{grid-template-columns:minmax(0,1fr);gap:2px 0}
+ .meta dt{margin-top:8px}
+ .meta dt:first-child{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- michaelbraden.ca tools: shared theme (same in every tool) ---- */
+:root{--mb-bg:light-dark(#fbfbfd,#000);--mb-bg2:light-dark(#f5f5f7,#0d0d0e);--mb-ink:light-dark(#1d1d1f,#f5f5f7);--mb-ink2:light-dark(#424245,#d2d2d7);--mb-mut:light-dark(#6e6e73,#a1a1a6);--mb-card:light-dark(#fff,#1c1c1e);--mb-card2:light-dark(#fff,#161617);--mb-fill:light-dark(#f2f2f5,#2c2c2e);--mb-line:light-dark(#e3e3e8,#2c2c2e);--mb-line2:light-dark(#d2d2d7,#3a3a3c);--mb-acc:light-dark(#0071e3,#2997ff);--mb-grad:linear-gradient(92deg,light-dark(#e0352b,#ff5a4f),light-dark(#8e44c9,#c77dff) 55%,light-dark(#0071e3,#2997ff));--mb-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--mb-display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+:root:root:root{color-scheme:light dark}
+:root:root:root[data-theme=light]{color-scheme:light}
+:root:root:root[data-theme=dark]{color-scheme:dark}
+.mb-r{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.mb-home{font:500 14px/1 var(--mb-font);color:var(--mb-ink2)!important;white-space:nowrap;text-decoration:none!important;padding:8px 6px;letter-spacing:-.01em}
+.mb-home:hover{color:var(--mb-ink)!important}
+.mb-s{display:none}
+.mb-tg{border:0;background:transparent;width:32px;height:32px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;color:var(--mb-ink2);padding:0;flex:none}
+.mb-tg:hover{background:var(--mb-fill)}
+@media (max-width:640px){.mb-l{display:none}.mb-s{display:inline}}
+.nav .links{margin-left:auto}.mb-r{margin-left:10px}
+</style>
+<style id="mb-feel">
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:where(a,button,summary,label,input,select,[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(button,summary,[role="button"],a[class]){transition:scale .34s cubic-bezier(.2,.9,.25,1.3),opacity .2s ease}
+:where(button,summary,[role="button"],a[class]):active{scale:.97;opacity:.8;transition-duration:.08s}
+:where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+:where(h1,h2,h3){text-wrap:balance}
+:focus:not(:focus-visible){outline:none}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent,#0071e3);outline-offset:2px}
+html.mb-theming,html.mb-theming *,html.mb-theming *::before,html.mb-theming *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease,stroke .4s ease,box-shadow .4s ease!important}
+@media (hover:none) and (pointer:coarse){input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px!important}}
+@supports (interpolate-size:allow-keywords){
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .38s cubic-bezier(.2,.9,.25,1),opacity .28s ease,content-visibility .38s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){:where(button,summary,[role="button"],a[class]){transition:none}html.mb-theming,html.mb-theming *{transition:none!important}details::details-content{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the forecasters</a>
+<nav class="nav"><div class="wrap">
+ <a class="logo" href="#top"><i></i>AI forecasters</a>
+ <div class="links"><a href="#list">The 10</a><a href="#how">Method</a><a href="#skipped">Skipped</a></div>
+ <span class="mb-r"><a class="mb-home" href="https://michaelbraden.ca/"><span class="mb-l">michaelbraden.ca</span><span class="mb-s">Home</span></a><button class="mb-tg" type="button" aria-label="Switch light or dark mode" onclick="mbToggle()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></span>
+</div></nav>
+
+<main id="top">
+ <header class="hero">
+  <div class="wrap">
+   <h1>Who the top AI forecasters are, and how likely each thinks catastrophe is.</h1>
+   <p class="lede">The ranking comes from the <a href="https://ai2025.org/">2025 AI Forecasting Survey</a> of 413 people. I walked down that leaderboard and kept the first 10 who are publicly named and have stated a numeric chance of AI-caused extinction or a comparable catastrophe. The size of anyone's estimate played no part in who made the list, or in the order.</p>
+   <p class="asof" id="asof">Loading the research notes…</p>
+   <div class="limits">
+    <p><b>These estimates are not directly comparable.</b> They cover different outcomes, time horizons and conditions, and they were given on different dates. Several are loose, off-the-cuff figures.</p>
+    <p>The survey scored 10 questions over about a one-year horizon, so placement near the top partly reflects luck. Score gaps between many of these forecasters are small. Requiring a public number also leaves out people who never published one.</p>
+   </div>
+  </div>
+ </header>
+
+ <section class="wrap" id="list" aria-labelledby="list-h">
+  <h2 id="list-h" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The 10 forecasters</h2>
+  <div class="toolbar">
+   <div>
+    <label for="sort">Order</label>
+    <select id="sort" aria-describedby="sort-help">
+     <option value="track" selected>Track record</option>
+     <option value="name">Name</option>
+    </select>
+   </div>
+   <p id="sort-help" class="asof" style="margin:0;max-width:28em">Default order is survey track record. Sorting does not treat the risk figures as comparable.</p>
+  </div>
+  <p class="legend" aria-hidden="true">
+   <span><i class="swatch pt"></i> Point estimate</span>
+   <span><i class="swatch rg"></i> Stated range</span>
+   <span><i class="swatch bd"></i> Bound, open at the unnamed end</span>
+  </p>
+  <div class="list" id="cards"><p class="err">Loading…</p></div>
+ </section>
+
+ <section class="how" id="how">
+  <div class="wrap" id="method"></div>
+ </section>
+
+ <section class="skipd alt" id="skipped">
+  <div class="wrap" id="skipped-body"></div>
+ </section>
+
+ <section class="cav" id="caveats">
+  <div class="wrap" id="caveat-body"></div>
+ </section>
+</main>
+
+<footer>Built from public sources. Each estimate is shown as the person stated it. Nothing on this page is an average.</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtDate = iso => {
+ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+ if (!m) return iso || '';
+ return MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+};
+const ord = n => { const v = n % 100; if (v >= 11 && v <= 13) return n + 'th'; return n + ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'); };
+const link = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label || url)}</a>` : '';
+
+function scale(risk) {
+ const type = risk.type;
+ let marks = '';
+ let label = risk.display + ' on a 0 to 100 scale';
+ if (type === 'point') {
+  const v = risk.value;
+  marks = `<i class="pt${risk.approximate ? ' approx' : ''}" style="left:${v}%"></i>`;
+  label = (risk.approximate ? 'Approximate point ' : 'Point ') + risk.display;
+ } else if (type === 'range') {
+  const left = risk.low, width = Math.max(risk.high - risk.low, 0.8);
+  marks = `<i class="span" style="left:${left}%;width:${width}%"></i><i class="tick" style="left:${risk.low}%"></i><i class="tick" style="left:${risk.high}%"></i>`;
+  label = 'Range ' + risk.display;
+ } else if (type === 'lower_bound') {
+  marks = `<i class="bound open-r" style="left:${risk.low}%;right:0"></i><i class="tick" style="left:${risk.low}%"></i>`;
+  label = 'Lower bound ' + risk.display + ', open toward 100';
+ } else if (type === 'upper_bound') {
+  marks = `<i class="bound open-l" style="left:0;width:${risk.high}%"></i><i class="tick" style="left:${risk.high}%"></i>`;
+  label = 'Upper bound ' + risk.display + ', open toward 0';
+ } else if (type === 'bounds') {
+  const left = risk.low, width = Math.max(risk.high - risk.low, 0.8);
+  marks = `<i class="bound open-b" style="left:${left}%;width:${width}%"></i><i class="tick" style="left:${risk.low}%"></i><i class="tick" style="left:${risk.high}%"></i>`;
+  label = 'Bounds ' + risk.display + ', open at both stated ends';
+ }
+ return `<div class="scale" role="img" aria-label="${esc(label)}"><i class="track"></i>${marks}</div><div class="ends"><span>0</span><span>100</span></div>`;
+}
+
+function details(f) {
+ const r = f.risk;
+ const notes = (r.notes || []).map(n => `<li>${esc(n.text)} ${n.url ? link(n.url, 'Source') : ''}</li>`).join('');
+ const ev = (f.track_record_evidence || []).map(e => `<li>${esc(e.claim)} ${e.url ? link(e.url, 'Source') : ''}</li>`).join('');
+ const ctx = r.context_quote ? `<p class="quote"><p>${esc(r.context_quote)}</p>${r.context_url ? `<span class="src">${link(r.context_url, 'Context source')}</span>` : ''}</p>` : '';
+ const trans = r.quote_translation ? `<p class="tr">Translation: ${esc(r.quote_translation)}</p>` : '';
+ return `<details class="more">
+  <summary>Quote, notes and sources</summary>
+  ${ctx}
+  <blockquote class="quote"><p>${esc(r.quote)}</p>${trans}<span class="src">${link(r.url, r.source_label || 'Source')} · ${esc(fmtDate(r.date))}</span></blockquote>
+  ${notes ? `<h3 class="subh">Notes</h3><ul class="notes">${notes}</ul>` : ''}
+  ${ev ? `<h3 class="subh">Track-record evidence</h3><ul class="ev">${ev}</ul>` : ''}
+ </details>`;
+}
+
+function card(f) {
+ const r = f.risk;
+ const aff = f.affiliation_url ? `<a href="${esc(f.affiliation_url)}" target="_blank" rel="noopener">${esc(f.affiliation)}</a>` : esc(f.affiliation);
+ return `<article class="card" id="p-${f.rank}">
+  <div class="toprow"><span class="rank">${f.rank} of 10</span></div>
+  <h2>${esc(f.name)}</h2>
+  <p class="aff">${aff}</p>
+  <p class="survey">2025 AI Forecasting Survey: ${esc(ord(f.survey_rank))} of 413, score ${esc(String(f.survey_score))}${f.survey_name_listed && f.survey_name_listed !== f.name ? ', listed as ' + esc(f.survey_name_listed) : ''}.</p>
+  <div class="est"><b>${esc(r.display)}</b><span>as stated</span></div>
+  ${scale(r)}
+  <dl class="meta">
+   <dt>Outcome</dt><dd>${esc(r.outcome)}</dd>
+   <dt>Horizon</dt><dd>${esc(r.horizon)}</dd>
+   <dt>Conditions</dt><dd>${esc(r.conditions)}</dd>
+   <dt>Date</dt><dd><time datetime="${esc(r.date)}">${esc(fmtDate(r.date))}</time></dd>
+  </dl>
+  ${details(f)}
+ </article>`;
+}
+
+function renderList(data, mode) {
+ const rows = data.forecasters.slice();
+ if (mode === 'name') rows.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+ else rows.sort((a, b) => a.rank - b.rank);
+ $('cards').innerHTML = rows.map(card).join('');
+}
+
+function renderMethod(data) {
+ const m = data.methodology;
+ const src = m.ranking_source;
+ $('asof').innerHTML = `As of <time datetime="${esc(data.as_of)}">${esc(fmtDate(data.as_of))}</time>. Figures and claims are unchanged from the research notes.`;
+ $('method').innerHTML = `<h2>How this list was made.</h2>
+  <p>${esc(m.summary)}</p>
+  <p>${esc(src.description)} Ranking source: ${link(src.url, src.name)}. Analysis: ${link(src.analysis_url, 'Anson Ho at Epoch AI')}. Setup: ${link(src.setup_url, 'how the 2025 forecasts fared')}.</p>
+  <ol>${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+  <p>${esc(m.eligibility_filter_disclosure)}</p>
+  <h3 class="subh">Other sources considered</h3>
+  <ul class="src-list">${m.sources_considered_but_not_used.map(s => `<li>${esc(s.claim)} ${link(s.url, 'Source')}</li>`).join('')}</ul>
+  <p>To update this page later, edit <a href="data.json">data.json</a>.</p>`;
+}
+
+function renderSkipped(data) {
+ const anon = (data.anonymous_above_last_included || []).map(n => ord(n)).join(', ');
+ $('skipped-body').innerHTML = `<h2>Higher-ranked people who were skipped.</h2>
+  <p>Only forecasters with a public, sourced numeric extinction or catastrophe estimate are included. These higher-ranked entries were skipped for identification or because no personal numeric estimate was found.</p>
+  ${anon ? `<p>Anonymous entries at survey ranks ${esc(anon)}.</p>` : ''}
+  ${data.excluded.map(p => `<div class="person"><b>${esc(ord(p.survey_rank))} · ${esc(p.name)}</b>${p.affiliation ? `<span>${esc(p.affiliation)}</span>` : ''}<p>${esc(p.reason)} ${link(p.url, 'Source')}${p.additional_url ? ' · ' + link(p.additional_url, 'More') : ''}</p></div>`).join('')}`;
+}
+
+function renderCaveats(data) {
+ $('caveat-body').innerHTML = `<h2>Limits of this ranking.</h2>
+  <ul>${data.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+  <p>Sources: ${data.caveat_sources.map((u, i) => link(u, ['Epoch AI analysis','Forecasting Research Institute','2025 AI Forecasting Survey'][i] || 'Source')).join(' · ')}</p>`;
+}
+
+fetch('data.json').then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }).then(data => {
+ renderList(data, 'track');
+ renderMethod(data);
+ renderSkipped(data);
+ renderCaveats(data);
+ $('sort').addEventListener('change', e => renderList(data, e.target.value));
+}).catch(() => {
+ $('cards').innerHTML = '<p class="err">The research file did not load. Reload the page, or open <a href="data.json">data.json</a>.</p>';
+ $('asof').textContent = 'The as-of date is in data.json.';
+});
+}
+</script>
+<script>function mbToggle(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("iamapod-theme",n)}catch(e){}try{window.dispatchEvent(new Event("mbtheme"))}catch(e){}}</script>
+<script id="mb-feel-js">
+(function(){var d=document,r=d.documentElement,t;
+function clr(c){return c&&c!=="transparent"&&!/^rgba\(.*,\s*0\)$/.test(c)}
+function tc(){if(!d.body)return;var c=getComputedStyle(d.body).backgroundColor;if(!clr(c))c=getComputedStyle(r).backgroundColor;if(!clr(c))c=getComputedStyle(r).getPropertyValue("--bg").trim();if(!clr(c)||c.indexOf("(")<0&&c.charAt(0)!=="#")return;
+ d.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.remove()});var m=d.createElement("meta");m.name="theme-color";m.content=c;d.head.appendChild(m);}
+new MutationObserver(function(){r.classList.add("mb-theming");clearTimeout(t);t=setTimeout(function(){r.classList.remove("mb-theming");tc()},460);}).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setTimeout(tc,60)})}catch(e){}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",tc);else tc();
+d.addEventListener("touchstart",function(){},{passive:true});
+})();
+</script>
+</body>
+</html>
