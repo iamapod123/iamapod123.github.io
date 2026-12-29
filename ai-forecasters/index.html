@@ -48,10 +48,7 @@ h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;letter-spacing:-.035em;font
 .limits p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
 .limits p:last-child{margin:0}
 .limits b{color:var(--ink);font-weight:600}
-.toolbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 16px}
-.toolbar label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
-.toolbar select{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px}
-.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mut);margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mut);margin:8px 0 18px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .swatch{width:28px;height:10px;border-radius:99px;background:var(--fill);position:relative;flex:none}
 .swatch.pt::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--mark);transform:translate(-50%,-50%)}
@@ -66,7 +63,6 @@ h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;letter-spacing:-.035em;font
 .survey{margin:10px 0 0;font-size:15px;color:var(--ink2)}
 .est{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:16px 0 8px}
 .est b{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
-.est span{color:var(--mut);font-size:14px}
 .scale{position:relative;height:28px;margin:8px 0 4px}
 .track{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:99px;background:var(--fill)}
 .span,.bound{position:absolute;top:10px;height:10px;border-radius:99px;background:var(--mark)}
@@ -162,7 +158,7 @@ details[open]::details-content{block-size:auto;opacity:1}
   <div class="wrap">
    <h1>Who the top AI forecasters are, and how likely each thinks catastrophe is.</h1>
    <p class="lede">The ranking comes from the <a href="https://ai2025.org/">2025 AI Forecasting Survey</a> of 413 people. I walked down that leaderboard and kept the first 10 who are publicly named and have stated a numeric chance of AI-caused extinction or a comparable catastrophe. The size of anyone's estimate played no part in who made the list, or in the order.</p>
-   <p class="asof" id="asof">Loading the research notes…</p>
+   <p class="asof" id="asof">Loading…</p>
    <div class="limits">
     <p><b>These estimates are not directly comparable.</b> They cover different outcomes, time horizons and conditions, and they were given on different dates. Several are loose, off-the-cuff figures.</p>
     <p>The survey scored 10 questions over about a one-year horizon, so placement near the top partly reflects luck. Score gaps between many of these forecasters are small. Requiring a public number also leaves out people who never published one.</p>
@@ -172,20 +168,10 @@ details[open]::details-content{block-size:auto;opacity:1}
 
  <section class="wrap" id="list" aria-labelledby="list-h">
   <h2 id="list-h" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The 10 forecasters</h2>
-  <div class="toolbar">
-   <div>
-    <label for="sort">Order</label>
-    <select id="sort" aria-describedby="sort-help">
-     <option value="track" selected>Track record</option>
-     <option value="name">Name</option>
-    </select>
-   </div>
-   <p id="sort-help" class="asof" style="margin:0;max-width:28em">Default order is survey track record. Sorting does not treat the risk figures as comparable.</p>
-  </div>
   <p class="legend" aria-hidden="true">
    <span><i class="swatch pt"></i> Point estimate</span>
-   <span><i class="swatch rg"></i> Stated range</span>
-   <span><i class="swatch bd"></i> Bound, open at the unnamed end</span>
+   <span><i class="swatch rg"></i> Range</span>
+   <span><i class="swatch bd"></i> Bound, fading at the open end</span>
   </p>
   <div class="list" id="cards"><p class="err">Loading…</p></div>
  </section>
@@ -203,7 +189,7 @@ details[open]::details-content{block-size:auto;opacity:1}
  </section>
 </main>
 
-<footer>Built from public sources. Each estimate is shown as the person stated it. Nothing on this page is an average.</footer>
+<footer>Built from public sources. No figures on this page are combined or averaged.</footer>
 
 <script>
 {
@@ -267,7 +253,7 @@ function card(f) {
   <h2>${esc(f.name)}</h2>
   <p class="aff">${aff}</p>
   <p class="survey">2025 AI Forecasting Survey: ${esc(ord(f.survey_rank))} of 413, score ${esc(String(f.survey_score))}${f.survey_name_listed && f.survey_name_listed !== f.name ? ', listed as ' + esc(f.survey_name_listed) : ''}.</p>
-  <div class="est"><b>${esc(r.display)}</b><span>as stated</span></div>
+  <div class="est"><b>${esc(r.display)}</b></div>
   ${scale(r)}
   <dl class="meta">
    <dt>Outcome</dt><dd>${esc(r.outcome)}</dd>
@@ -279,25 +265,22 @@ function card(f) {
  </article>`;
 }
 
-function renderList(data, mode) {
- const rows = data.forecasters.slice();
- if (mode === 'name') rows.sort((a, b) => a.name.localeCompare(b.name, 'en'));
- else rows.sort((a, b) => a.rank - b.rank);
+function renderList(data) {
+ const rows = data.forecasters.slice().sort((a, b) => a.rank - b.rank);
  $('cards').innerHTML = rows.map(card).join('');
 }
 
 function renderMethod(data) {
  const m = data.methodology;
  const src = m.ranking_source;
- $('asof').innerHTML = `As of <time datetime="${esc(data.as_of)}">${esc(fmtDate(data.as_of))}</time>. Figures and claims are unchanged from the research notes.`;
+ $('asof').innerHTML = `As of <time datetime="${esc(data.as_of)}">${esc(fmtDate(data.as_of))}</time>.`;
  $('method').innerHTML = `<h2>How this list was made.</h2>
   <p>${esc(m.summary)}</p>
   <p>${esc(src.description)} Ranking source: ${link(src.url, src.name)}. Analysis: ${link(src.analysis_url, 'Anson Ho at Epoch AI')}. Setup: ${link(src.setup_url, 'how the 2025 forecasts fared')}.</p>
   <ol>${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-  <p>${esc(m.eligibility_filter_disclosure)}</p>
+  <p>Only forecasters with a public, sourced numeric extinction or catastrophe estimate are included. Higher-ranked people who were skipped for this or identification reasons are listed below.</p>
   <h3 class="subh">Other sources considered</h3>
-  <ul class="src-list">${m.sources_considered_but_not_used.map(s => `<li>${esc(s.claim)} ${link(s.url, 'Source')}</li>`).join('')}</ul>
-  <p>To update this page later, edit <a href="data.json">data.json</a>.</p>`;
+  <ul class="src-list">${m.sources_considered_but_not_used.map(s => `<li>${esc(s.claim)} ${link(s.url, 'Source')}</li>`).join('')}</ul>`;
 }
 
 function renderSkipped(data) {
@@ -315,14 +298,13 @@ function renderCaveats(data) {
 }
 
 fetch('data.json').then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }).then(data => {
- renderList(data, 'track');
+ renderList(data);
  renderMethod(data);
  renderSkipped(data);
  renderCaveats(data);
- $('sort').addEventListener('change', e => renderList(data, e.target.value));
 }).catch(() => {
- $('cards').innerHTML = '<p class="err">The research file did not load. Reload the page, or open <a href="data.json">data.json</a>.</p>';
- $('asof').textContent = 'The as-of date is in data.json.';
+ $('cards').innerHTML = '<p class="err">This page didn\'t load. Reload it and try again.</p>';
+ $('asof').textContent = 'This page didn\'t load.';
 });
 }
 </script>
