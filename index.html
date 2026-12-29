@@ -194,6 +194,8 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 .th-wp .stamp{fill:#fff;stroke:#D6C9AF;stroke-dasharray:2 1.5}.th-wp .leaf{fill:#E0362C}
 .th-wp .wseg{fill:#fff;stroke:#D6C9AF}.th-wp .wseg-on{fill:#1D1D1F}
 .th-wp .t-chip2{font-size:8.5px;font-weight:700;fill:#fff}.th-wp .t-chip2.m{fill:#6E6E73}
+.th-af{--tbg:linear-gradient(180deg,#F4F7FB 0%,#E4EAF3 100%);--ui:#fff;--ti:#1D1D1F;--tm:#6E6E73;--acc:#0071E3;--bar:#E5E5EA}
+.th-af .trk{fill:var(--bar)}.th-af .pt{fill:var(--ti)}.th-af .rg{fill:var(--ti)}.th-af .bd{fill:url(#afFade)}
 .th-ae{--tbg:linear-gradient(180deg,#F5F5F7 0%,#E8E8ED 100%);--ui:#fff;--ti:#1D1D1F;--tm:#6E6E73;--acc:#0071E3;--bar:#E5E5EA}
 .th-ae .t-mo{font-size:13px;font-weight:600;letter-spacing:-.02em;fill:var(--ti)}
 .th-ae .t-wd{font-size:8px;font-weight:500;fill:var(--tm)}
@@ -215,6 +217,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 :root:not([data-theme="light"]) .th-wp .env{fill:#3A332A}.th-wp .env-fl{stroke:#544A3C}.th-wp .paper{fill:#F5F1E8}
 :root:not([data-theme="light"]) .th-wp .wseg{fill:rgba(255,255,255,.12)}.th-wp .wseg-on{fill:#F5F5F7}.th-wp .t-chip2{fill:#1D1D1F}.th-wp .t-chip2.m{fill:#C7C7CC}
 :root:not([data-theme="light"]) .th-ae{--tbg:linear-gradient(180deg,#1C1C1E 0%,#000 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
+:root:not([data-theme="light"]) .th-af{--tbg:linear-gradient(180deg,#141820 0%,#0C1018 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
 }
 :root[data-theme="dark"] .th-gi{--tbg:linear-gradient(180deg,#0E1B2B 0%,#0A2A4A 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--chip:#0F2A47;--bar:#38383A}
 :root[data-theme="dark"] .th-gi .g-sph{fill:#0A84FF;fill-opacity:.06;stroke:#409CFF;stroke-opacity:.5}.th-gi .g-line{stroke:#409CFF;stroke-opacity:.28}.th-gi .g-pin,:root[data-theme="dark"] .th-gi .g-pulse{fill:#409CFF}
@@ -226,6 +229,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;m
 :root[data-theme="dark"] .th-wp .env{fill:#3A332A}.th-wp .env-fl{stroke:#544A3C}.th-wp .paper{fill:#F5F1E8}
 :root[data-theme="dark"] .th-wp .wseg{fill:rgba(255,255,255,.12)}.th-wp .wseg-on{fill:#F5F5F7}.th-wp .t-chip2{fill:#1D1D1F}.th-wp .t-chip2.m{fill:#C7C7CC}
 :root[data-theme="dark"] .th-ae{--tbg:linear-gradient(180deg,#1C1C1E 0%,#000 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
+:root[data-theme="dark"] .th-af{--tbg:linear-gradient(180deg,#141820 0%,#0C1018 100%);--ui:#1C1C1E;--ti:#F5F5F7;--tm:#98989D;--acc:#409CFF;--bar:#3A3A3C}
 .tb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .tb b{font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .tb b span{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
@@ -357,8 +361,8 @@ details[open]::details-content{block-size:auto;opacity:1}
 
   <!-- TOOLS -->
   <details class="row" id="tools">
-    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">8</span><span class="pm" aria-hidden="true">+</span></summary>
-    <ul class="peek"><li>AI Safety Events</li><li>Giving Impact</li><li>AI Risk on the Record</li><li>Insiders Sounding the Alarm</li><li>X Risk (all causes) Forecaster Compilation</li><li>X Risk from AI Survey Compilation</li><li>Astronomical effects of microscopic adjustments to Pdoom</li><li>Write to Parliament</li></ul>
+    <summary><span class="t">Tools</span><span class="lead"></span><span class="n">9</span><span class="pm" aria-hidden="true">+</span></summary>
+    <ul class="peek"><li>AI Safety Events</li><li>Giving Impact</li><li>AI Risk on the Record</li><li>Insiders Sounding the Alarm</li><li>X Risk (all causes) Forecaster Compilation</li><li>X Risk from AI Survey Compilation</li><li>Astronomical effects of microscopic adjustments to Pdoom</li><li>Write to Parliament</li><li>Top AI forecasters</li></ul>
     <div class="panel">
       <div class="tools">
         <a class="tool" href="https://aisafetyevents.com" target="_blank" rel="noopener">
@@ -441,6 +445,16 @@ details[open]::details-content{block-size:auto;opacity:1}
 <rect x="74" y="122" width="58" height="18" rx="9" class="wseg"/><rect x="76" y="124" width="28" height="14" rx="7" class="wseg-on"/>
 <text x="90" y="134.5" class="t-chip2" text-anchor="middle">EN</text><text x="118" y="134.5" class="t-chip2 m" text-anchor="middle">FR</text></svg></div>
           <div class="tb"><b>Write to Parliament <span>EN · FR</span></b><p>A free campaign kit for PauseAI groups: write your MP to back an international ban on superintelligence, alone or as a group.</p><span class="go">Open ↗</span></div>
+        </a>
+        <a class="tool" href="https://iamapod123.github.io/ai-forecasters/" target="_blank" rel="noopener">
+          <div class="thumb th-af"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three 0 to 100 scales: a point, a range, and an open-ended bound"><defs><filter id="shAF" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-opacity=".13"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".08"/></filter><linearGradient id="afFade" x1="0" x2="1"><stop offset="0" stop-color="#1D1D1F"/><stop offset="1" stop-color="#1D1D1F" stop-opacity="0"/></linearGradient></defs>
+<g filter="url(#shAF)"><rect x="28" y="18" width="344" height="134" rx="16" class="ui"/></g>
+<text x="46" y="42" class="t-k">Ranked by track record</text>
+<text x="46" y="68" class="t-s3">Point</text><rect x="128" y="60" width="226" height="8" rx="4" class="trk"/><circle cx="196" cy="64" r="5" class="pt"/>
+<text x="46" y="98" class="t-s3">Range</text><rect x="128" y="90" width="226" height="8" rx="4" class="trk"/><rect x="207" y="88" width="28" height="12" rx="6" class="rg"/>
+<text x="46" y="128" class="t-s3">Bound</text><rect x="128" y="120" width="226" height="8" rx="4" class="trk"/><rect x="241" y="118" width="113" height="12" rx="6" class="bd"/>
+<text x="128" y="146" class="t-tick">0</text><text x="354" y="146" class="t-tick" text-anchor="end">100</text></svg></div>
+          <div class="tb"><b>Top AI forecasters <span>10 people</span></b><p>The top 10 by 2025 AI Forecasting Survey track record, and how likely each thinks AI-caused extinction or a comparable catastrophe is.</p><span class="go">Open ↗</span></div>
         </a>
       </div>
     </div>

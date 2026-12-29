@@ -1,0 +1,600 @@
+{
+  "title": "Top AI forecasters and their estimates of AI catastrophe risk",
+  "as_of": "2026-12-29",
+  "methodology": {
+    "summary": "Forecasters are ranked solely by their finishing position on the 2025 AI Forecasting Survey leaderboard, a scored head-to-head AI forecasting exercise. We walked down the leaderboard in order and took the first 10 people who are publicly identifiable and have personally stated a numeric probability of AI-caused extinction or a comparable catastrophe. The size of a person's risk estimate played no part in selection or ordering.",
+    "ranking_source": {
+      "name": "2025 AI Forecasting Survey (AI Digest)",
+      "url": "https://ai2025.org/",
+      "analysis_url": "https://epochai.substack.com/p/how-well-did-forecasters-predict",
+      "setup_url": "https://www.lesswrong.com/posts/FwS8THsPGi36M2tj6/how-2025-ai-forecasts-fared-so-far",
+      "description": "Opened Nov 30, 2024 and closed Jan 20, 2025. Participants forecast AI outcomes for Dec 31, 2025. 413 forecasters are ranked on 10 scored questions: five capability benchmarks (RE-Bench, SWE-bench Verified, Cybench, OSWorld, FrontierMath), three OpenAI preparedness-level probabilities, combined revenue of OpenAI, Anthropic and xAI, and the share of Americans naming AI as the most important issue. A question score above zero means the forecast beat the average on that question."
+    },
+    "steps": [
+      "Use the published 2025 AI Forecasting Survey leaderboard order without reweighting.",
+      "Skip anonymous entries and entries that show only a first name unless a public source identifies the person.",
+      "Include a person only if they personally stated a numeric probability, as a point, a range, or a numeric bound, for AI-caused extinction or a comparable catastrophe such as AI takeover, disempowerment, or p(doom).",
+      "Take the first 10 eligible people in leaderboard order.",
+      "For each person, use their most recent personal numeric statement of overall risk found. If a later remark lacked a number or covered only a narrow slice of risk, keep the latest overall numeric statement and note the later remark.",
+      "Record outcome, time horizon, conditions, date, quote and source for each estimate. Keep ranges as ranges and bounds as bounds.",
+      "Do not rank on supplementary track-record evidence. It is shown only as context."
+    ],
+    "eligibility_filter_disclosure": "Only forecasters with a public, sourced numeric extinction or catastrophe estimate are included. Higher-ranked people who were skipped for this or identification reasons are listed under excluded.",
+    "sources_considered_but_not_used": [
+      {
+        "claim": "Metaculus AI tournament leaderboards: the leaders are mostly pseudonymous, and scores depend heavily on how many questions someone forecast.",
+        "url": "https://www.metaculus.com/api/leaderboards/project/2907/?primary_only=true"
+      },
+      {
+        "claim": "Forecasting Research Institute's LEAP panel: FRI said it could not yet confidently identify its most accurate participants.",
+        "url": "https://forecastingresearch.substack.com/p/improving-accuracy-ai-progress-forecasts"
+      },
+      {
+        "claim": "Existential Risk Persuasion Tournament: results are reported for groups rather than named individuals.",
+        "url": "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and"
+      },
+      {
+        "claim": "Samotsvety's published track record is largely general geopolitical forecasting rather than AI-specific.",
+        "url": "https://samotsvety.org/track-record/"
+      },
+      {
+        "claim": "Retrospective pundit scorecards, such as SiPoly, cover small, hand-picked samples of public claims, often without stated probabilities.",
+        "url": "https://sipoly.si/leaderboards/"
+      },
+      {
+        "claim": "The AI Prediction Index's top entries include company CEOs, and many people have only one or two resolved claims.",
+        "url": "https://www.aipredictionindex.com/leaderboard/"
+      },
+      {
+        "claim": "The 2026 AI Forecasting Survey had not published results at the time of writing.",
+        "url": "https://forecast2026.ai/"
+      }
+    ]
+  },
+  "caveats": [
+    "The ranking rests on one survey with 10 scored questions over about a one-year horizon, so placement near the top partly reflects luck. Score gaps between many of these forecasters are small.",
+    "The participant pool was self-selected and recruited mainly through AI Digest. Epoch AI reports that half of respondents expected human-level AI by 2030 and three-quarters gave more than 10% to extremely bad outcomes from it.",
+    "Well-known forecasters who did not enter the survey, or entered anonymously, cannot appear. Only opted-in names are shown.",
+    "Requiring a public numerical risk estimate favors people who publish such numbers and may tilt the sample toward people who are more worried about AI.",
+    "The estimates are not directly comparable. They cover different outcomes, time horizons and conditions, and were given on different dates. Several are loose, off-the-cuff figures.",
+    "Some estimates are only bounds. In the data, the open end of a bound is set to 0 or 100 for display. That open end was not stated by the person.",
+    "Short-run forecasting skill is weak evidence about long-run risk. The Forecasting Research Institute found no consistent correlation between short-run accuracy and long-term risk beliefs in its XPT data.",
+    "For most people, identity is matched by the name on the leaderboard. We may have missed more recent or other public statements, especially in podcasts without transcripts."
+  ],
+  "caveat_sources": [
+    "https://epochai.substack.com/p/how-well-did-forecasters-predict",
+    "https://forecastingresearch.substack.com/p/what-did-forecasters-get-right-and",
+    "https://ai2025.org/"
+  ],
+  "risk_schema_notes": {
+    "type": "point, range, lower_bound, upper_bound, or bounds",
+    "value": "Single stated percentage, for type point.",
+    "low_high": "The stated range, or for bounds the stated bound plus an open end of 0 or 100.",
+    "display": "The percentage as expressed by the person.",
+    "dates": "X post dates are in America/Toronto time."
+  },
+  "forecasters": [
+    {
+      "rank": 1,
+      "name": "Ryan Greenblatt",
+      "affiliation": "Technical Staff, METR (formerly Chief Scientist, Redwood Research)",
+      "affiliation_url": "https://metr.org/team/ryan-greenblatt/",
+      "survey_rank": 2,
+      "survey_score": 1.99,
+      "survey_name_listed": "Ryan Greenblatt",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Second of 413 in the 2025 AI Forecasting Survey (score 1.99), the highest-ranked person with a public AI catastrophe estimate.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 2 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.99, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "He described his survey result as 2nd of 413 and said he generally overestimated benchmark progress and underestimated revenue growth.",
+          "url": "https://x.com/RyanGreenblatt/status/2012321704190578755"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "range",
+        "low": 35,
+        "high": 40,
+        "display": "35–40%",
+        "outcome": "AI takeover (any outcome that people would categorize as a takeover)",
+        "horizon": "By 2040",
+        "conditions": "Unconditional overall estimate across scenarios.",
+        "date": "2026-08-11",
+        "quote": "By 2040? Let’s see. Maybe around 35 or 40%?",
+        "url": "https://www.dwarkesh.com/p/ryan-greenblatt",
+        "source_label": "Dwarkesh Podcast"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Ajeya Cotra",
+      "affiliation": "Technical Staff, METR",
+      "affiliation_url": "https://metr.org/team/ajeya-cotra/",
+      "survey_rank": 3,
+      "survey_score": 1.91,
+      "survey_name_listed": "Ajeya",
+      "submitted_after_o3_announcement": false,
+      "track_record_summary": "Third of 413 in the 2025 AI Forecasting Survey (score 1.91). She has since said some of her separate 2026 software-engineering forecasts were too conservative.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 3 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.91, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "Epoch AI's analysis of the survey identifies Ajeya Cotra as the forecaster who came in 3rd.",
+          "url": "https://epochai.substack.com/p/how-well-did-forecasters-predict"
+        },
+        {
+          "claim": "In March 2026 she wrote that her January 2026 forecasts for software engineering capabilities already felt much too conservative.",
+          "url": "https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "upper_bound",
+        "low": 0,
+        "high": 50,
+        "display": "<50%",
+        "outcome": "p(doom), not further defined in this statement",
+        "horizon": "Not stated",
+        "conditions": "Stated while agreeing that using hard leverage against humans is a dangerous gamble for an AI.",
+        "date": "2025-01-12",
+        "quote": "I think it's really hard to pull this off successfully, which is why my P(doom) is below 50%.",
+        "url": "https://x.com/ajeya_cotra/status/1878530302156411205",
+        "source_label": "X post",
+        "notes": [
+          {
+            "text": "In November 2026 she wrote that very capable systems from a recursive AI-progress loop would likely disempower humanity if seriously misaligned, without giving a new overall probability.",
+            "url": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Aaron Scher",
+      "affiliation": "Senior Researcher, Machine Intelligence Research Institute (MIRI)",
+      "affiliation_url": "https://intelligence.org/team/",
+      "survey_rank": 7,
+      "survey_score": 1.84,
+      "survey_name_listed": "Aaron Scher",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Seventh of 413 in the 2025 AI Forecasting Survey (score 1.84).",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 7 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.84, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "lower_bound",
+        "low": 50,
+        "high": 100,
+        "display": ">50%",
+        "outcome": "Human extinction caused by artificial superintelligence",
+        "horizon": "Not stated",
+        "conditions": "If superintelligence is built soon without a substantial slowdown first.",
+        "date": "2026-09-18",
+        "quote": "I think ASI is more likely than not, or >50%, to cause human extinction if we build it soon without a substantial slowdown first.",
+        "url": "https://x.com/aaronscher/status/2101142198280737093",
+        "source_label": "X post",
+        "notes": [
+          {
+            "text": "Ten days earlier he put his position at roughly 2 years and 70% while discussing AI timelines and p(doom).",
+            "url": "https://x.com/aaronscher/status/2097487259805356277"
+          },
+          {
+            "text": "In October 2026 he gave a narrower estimate of around 8% for a 'point of no return' from 2026 AI development.",
+            "url": "https://x.com/aaronscher/status/2110863304759644336"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Hunter Jay",
+      "affiliation": "Lyptus Research",
+      "affiliation_url": "https://hunterjay.com/",
+      "survey_rank": 8,
+      "survey_score": 1.81,
+      "survey_name_listed": "Hunter Jay",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Eighth of 413 in the 2025 AI Forecasting Survey (score 1.81). He has also repeatedly self-graded a set of AI predictions he made in October 2023.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 8 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.81, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "He cites placing in the top 2% of the AI Digest annual forecasting survey.",
+          "url": "https://www.greaterwrong.com/users/hunterjay?show=comments"
+        },
+        {
+          "claim": "In a January 2025 self-review of his 2023 predictions, he marked 13 true or mostly true, 6 false or mostly false, and 3 debatable.",
+          "url": "https://simplythought.substack.com/p/grading-ai-predictions-1-year-and"
+        },
+        {
+          "claim": "In a February 2026 self-review of his 2023 predictions for 2025, he scored 6 true or leaning true, 2 debatable, and 2 false or leaning false.",
+          "url": "https://simplythought.substack.com/p/grading-ai-predictions-2-years-and"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "point",
+        "value": 30,
+        "display": "~30%",
+        "approximate": true,
+        "outcome": "Doom (p(doom)), not further defined in this statement",
+        "horizon": "Not stated",
+        "conditions": "Revised down from about 50% in response to mechanistic interpretability work.",
+        "date": "2024-01-13",
+        "quote": "Going from about 50% doom to 30% ish",
+        "url": "https://x.com/HunterJayPerson/status/1746122821359833094",
+        "source_label": "X post",
+        "notes": [
+          {
+            "text": "In February 2026 he said his p(doom) had gone up, without giving a new number. This figure is nearly three years old.",
+            "url": "https://x.com/HunterJayPerson/status/2027523314944811230"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Jonas Vollmer",
+      "affiliation": "Co-founder and Director, Macroscopic Ventures; Director of Strategy, Polaris Research Institute",
+      "affiliation_url": "https://macroscopic.org/about",
+      "survey_rank": 10,
+      "survey_score": 1.79,
+      "survey_name_listed": "Jonas Vollmer",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Tenth of 413 in the 2025 AI Forecasting Survey (score 1.79).",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 10 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.79, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "point",
+        "value": 25,
+        "display": "25%",
+        "outcome": "AI kills most humans",
+        "horizon": "Not stated",
+        "conditions": "Described as what his deliberate ('system 2') thinking says.",
+        "date": "2025-04-14",
+        "quote": "My system 2 thinks there's a 25% chance AI will kill most humans.",
+        "url": "https://x.com/JonasVollmer/status/1911804928999522396",
+        "source_label": "X post",
+        "notes": [
+          {
+            "text": "In September 2026 he said extinction is not his median scenario; his median is that humans largely hand over control and become dependent on AI. He gave no number for that.",
+            "url": "https://www.nzz.ch/wirtschaft/die-schweizer-organisation-macroscopic-ventures-wurde-mit-anthropic-reich-ihr-mitgruender-sagt-in-einigen-jahren-wird-ki-die-physische-welt-direkt-beeinflussen-ld.10024302"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Luke Emberson",
+      "affiliation": "Senior researcher, Epoch AI; listed on the leaderboard as Luke Frymire",
+      "affiliation_url": "https://epoch.ai/about/team/luke-frymire",
+      "survey_rank": 11,
+      "survey_score": 1.79,
+      "survey_name_listed": "Luke Frymire",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Eleventh of 413 in the 2025 AI Forecasting Survey (score 1.79), listed there as Luke Frymire.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 11 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.79, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "Epoch AI's former Luke Frymire profile address now shows Luke Emberson, linking the two names.",
+          "url": "https://epoch.ai/about/team/luke-frymire"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "lower_bound",
+        "low": 5,
+        "high": 100,
+        "display": ">5%",
+        "outcome": "Humans have little control over AI, which either kills them or leaves them at its whims",
+        "horizon": "100 years from April 2026",
+        "conditions": "One of several overlapping scenarios he listed; the >5% floor applies to each of them.",
+        "date": "2026-04-21",
+        "quote": "- we have little control over AI, either killing us or leaving us entirely at its whims.",
+        "url": "https://x.com/luke__emberson/status/2046482124484776327",
+        "source_label": "X thread",
+        "notes": [
+          {
+            "text": "The >5% floor is stated in the opening post of the thread. He added that this scenario isn't totally doom-y, as people could be living in 'Claude’s Garden of Eden'.",
+            "url": "https://x.com/luke__emberson/status/2046482121087390156"
+          }
+        ],
+        "context_quote": "An incomplete and partially overlapping list of ways AI could pan out, 100 years from now, which all seem at least decently plausible to me (>5% likely):",
+        "context_url": "https://x.com/luke__emberson/status/2046482121087390156"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Meeri Kuoppala",
+      "affiliation": "Research Manager, ERA (Cambridge)",
+      "affiliation_url": "https://meerikuoppala.fi/en/",
+      "survey_rank": 12,
+      "survey_score": 1.76,
+      "survey_name_listed": "Meeri Kuoppala",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Twelfth of 413 in the 2025 AI Forecasting Survey (score 1.76).",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 12 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.76, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "lower_bound",
+        "low": 50,
+        "high": 100,
+        "display": ">50%",
+        "outcome": "AI destroys humanity",
+        "horizon": "By the end of this decade (before 2030)",
+        "conditions": "If the current course of AI development continues and superintelligence is allowed to be developed.",
+        "date": "2026-11-05",
+        "quote": "mä näen öö yli 50% todennäköisyys että tapahtuu tällä vuosikymmenellä, mutta me voidaan tehdä sääntelyä, joka estää superan kehityksen.",
+        "quote_translation": "I see, uh, over a 50% probability that it happens this decade, but we can make regulation that prevents the development of superintelligence. (The automatic transcript renders 'superintelligence' as 'superan'.)",
+        "quote_language": "fi",
+        "url": "https://www.youtube.com/watch?v=KHPwj3zaSLo",
+        "source_label": "Sanna Ukkola interview (Finnish)",
+        "notes": [
+          {
+            "text": "Asked whether there is over 50% chance humanity is destroyed by the end of the decade if nothing changes, she answered 'roughly' and said timing is hard to predict. The quote comes from an automatic Finnish transcript.",
+            "url": "https://www.youtube.com/watch?v=KHPwj3zaSLo"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Peter Wildeford",
+      "affiliation": "Head of Policy, AI Policy Network",
+      "affiliation_url": "https://podcast.futureoflife.org/why-ai-is-not-a-normal-technology-with-peter-wildeford/",
+      "survey_rank": 14,
+      "survey_score": 1.75,
+      "survey_name_listed": "Peter Wildeford",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Fourteenth of 413 in the 2025 AI Forecasting Survey (score 1.75). His Metaculus AI tournament results are mixed.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 14 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.75, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "Epoch AI's analysis describes him as a regular top forecaster and confirms his 14th-place finish.",
+          "url": "https://epochai.substack.com/p/how-well-did-forecasters-predict"
+        },
+        {
+          "claim": "In an author note on his blog he says he has ranked in the top 1% of forecasters every year since 2022.",
+          "url": "https://blog.peterwildeford.com/p/if-we-build-ai-superintelligence"
+        },
+        {
+          "claim": "35th on Metaculus's ongoing Future of AI leaderboard (score 33.2).",
+          "url": "https://www.metaculus.com/api/leaderboards/project/2907/?primary_only=true"
+        },
+        {
+          "claim": "231st, with a negative score (-10.1), in the older Metaculus Forecasting AI Progress tournament.",
+          "url": "https://www.metaculus.com/api/leaderboards/project/1665/?primary_only=true"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "bounds",
+        "low": 10,
+        "high": 70,
+        "display": ">10% and <70%",
+        "outcome": "Human extinction",
+        "horizon": "Within three years",
+        "conditions": "If frontier AI development is not regulated or paced (the condition in the claim he was responding to).",
+        "date": "2026-09-10",
+        "quote": "I personally think 70% is an overestimate but the number is non-trivial! Like probably greater than 10%? which is scary!",
+        "url": "https://x.com/peterwildeford/status/2098085336014307579",
+        "source_label": "X post",
+        "notes": [
+          {
+            "text": "The claim he was responding to was a 70% chance of human extinction in three years if frontier AI is not regulated or paced.",
+            "url": "https://x.com/peterwildeford/status/2098084770504720740"
+          },
+          {
+            "text": "Earlier, in 2025, he gave a 20–30% p(doom), meaning extinction or humans losing power over their future, and under 5% for literal extinction.",
+            "url": "https://forum.effectivealtruism.org/posts/hrMBpqmgxpLZPLeBG/my-p-doom-is-2-76-here-s-why?commentId=5wDBP2RkLcmnKiu87"
+          }
+        ],
+        "context_quote": "OpenAI employee says there's 70% chance of human extinction in three years if we don't regulate or pace frontier AI development.",
+        "context_url": "https://x.com/peterwildeford/status/2098084770504720740"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "Thomas Larsen",
+      "affiliation": "Research Lead, AI Futures Project",
+      "affiliation_url": "https://www.aifutures.org/about",
+      "survey_rank": 16,
+      "survey_score": 1.72,
+      "survey_name_listed": "Thomas Larsen",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Sixteenth of 413 in the 2025 AI Forecasting Survey (score 1.72). Co-author of the AI 2027 scenario.",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 16 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.72, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        },
+        {
+          "claim": "Co-author of AI 2027.",
+          "url": "https://ai-2027.com/"
+        },
+        {
+          "claim": "A self-assessment by other AI 2027 authors found progress on the scenario's quantitative metrics was at roughly 65% of the predicted pace, later revised to about 75%.",
+          "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "point",
+        "value": 70,
+        "display": "~70%",
+        "approximate": true,
+        "outcome": "AI takeover",
+        "horizon": "Not stated",
+        "conditions": "No conditions stated. He prefaced the comment by calling all the figures rough numbers.",
+        "date": "2026-03-16",
+        "quote": "If you multiply that by my likelihood of AI takeover, which is around 70%",
+        "url": "https://www.greaterwrong.com/posts/q8fdFZSdpruAYkhZi/thomas-larsen-s-shortform/comment/WS6JKh3bDff4jYHn4",
+        "source_label": "LessWrong comment"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Nathan Labenz",
+      "affiliation": "Host, The Cognitive Revolution",
+      "affiliation_url": "https://www.cognitiverevolution.ai/",
+      "survey_rank": 23,
+      "survey_score": 1.55,
+      "survey_name_listed": "Nathan Labenz",
+      "submitted_after_o3_announcement": true,
+      "track_record_summary": "Twenty-third of 413 in the 2025 AI Forecasting Survey (score 1.55).",
+      "track_record_evidence": [
+        {
+          "claim": "Ranked 23 of 413 on the 2025 AI Forecasting Survey leaderboard with a score of 1.55, answering all 10 scored questions.",
+          "url": "https://ai2025.org/"
+        }
+      ],
+      "risk": {
+        "unit": "percent",
+        "type": "point",
+        "value": 30,
+        "display": "~30%",
+        "approximate": true,
+        "outcome": "p(doom), not further defined in this statement",
+        "horizon": "Not stated",
+        "conditions": "No conditions stated. He attributed the increase mainly to recursive self-improvement becoming a live possibility.",
+        "date": "2026-12-14",
+        "quote": "I still feel like it’s less likely than half, but maybe I’ve gone from 20 to 30",
+        "url": "https://longerramblings.substack.com/p/consistently-candid-24-monitoring",
+        "source_label": "Consistently Candid #24",
+        "notes": [
+          {
+            "text": "In December 2025 he had described an 80% confidence interval of 5–20% for p(doom).",
+            "url": "https://x.com/labenz/status/1998446115088154932"
+          }
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "survey_rank": 1,
+      "name": "Aurobindo Munagala (listed as Auro Mun)",
+      "reason": "No public AI extinction or catastrophe probability found. He identified himself as a software engineer and said his forecasts were intuitive.",
+      "url": "https://x.com/hxf7jymxxw/status/2012630169953968369",
+      "additional_url": "https://x.com/hxf7jymxxw/status/2012630732414263727"
+    },
+    {
+      "survey_rank": 6,
+      "name": "Luca",
+      "reason": "Listed by first name only, so not reliably identifiable.",
+      "url": "https://ai2025.org/"
+    },
+    {
+      "survey_rank": 9,
+      "name": "Cody Rushing",
+      "affiliation": "Redwood Research",
+      "reason": "No public personal AI catastrophe probability found.",
+      "url": "https://matsprogram.org/mentor/rushing"
+    },
+    {
+      "survey_rank": 13,
+      "name": "Josh You",
+      "affiliation": "Epoch AI",
+      "reason": "No public personal AI catastrophe probability found.",
+      "url": "https://epoch.ai/about/team/josh-you"
+    },
+    {
+      "survey_rank": 15,
+      "name": "Sid",
+      "reason": "Listed by first name only, so not reliably identifiable.",
+      "url": "https://ai2025.org/"
+    },
+    {
+      "survey_rank": 18,
+      "name": "Adam Kaufman",
+      "affiliation": "Redwood Research",
+      "reason": "He said he would put a higher number than Eli Lifland's ~67% on AI takeover if there is no slowdown, but did not state a number of his own.",
+      "url": "https://x.com/eccentric1ty/status/2109136548390441182"
+    },
+    {
+      "survey_rank": 21,
+      "name": "Olli Järviniemi",
+      "reason": "No public personal AI catastrophe probability found.",
+      "url": "https://ollij.fi/AI/"
+    }
+  ],
+  "anonymous_above_last_included": [
+    4,
+    5,
+    17,
+    19,
+    20,
+    22
+  ],
+  "next_eligible": [
+    {
+      "survey_rank": 35,
+      "survey_score": 1.38,
+      "name": "Buck Shlegeris",
+      "affiliation": "CEO, Redwood Research",
+      "track_record_url": "https://ai2025.org/",
+      "risk": {
+        "type": "point",
+        "value": 20,
+        "display": "~20%",
+        "approximate": true,
+        "unit": "percent",
+        "outcome": "AI misalignment prevents normal life because people are dead, enslaved, or hit by collateral damage",
+        "horizon": "Within one year of November 2026",
+        "conditions": "Unconditional overall estimate; he said he wrote it quickly and might not endorse every detail.",
+        "date": "2026-11-10",
+        "quote": "Overall, I think there’s a very real possibility (maybe 20%) that within a year, AI misalignment issues prevent you from going about life normally, because you are dead or enslaved or because of collateral damage related to all this",
+        "url": "https://x.com/bshlgrs/status/2120271165692461316"
+      }
+    },
+    {
+      "survey_rank": 41,
+      "survey_score": 1.32,
+      "name": "Daniel Kokotajlo",
+      "affiliation": "Executive Director, AI Futures Project",
+      "track_record_url": "https://ai2025.org/",
+      "risk": {
+        "type": "lower_bound",
+        "low": 70,
+        "high": 100,
+        "display": ">70%",
+        "unit": "percent",
+        "outcome": "Misaligned AI takeover",
+        "horizon": "Not stated",
+        "conditions": "On the current racing trajectory. He gave about 10% if Plan A is adopted.",
+        "date": "2026-12-01",
+        "quote": "I think what I would say is it’s higher than seventy percent on our current trajectory.",
+        "url": "https://lexfridman.com/daniel-kokotajlo-transcript",
+        "date_url": "https://lexfridman.com/daniel-kokotajlo/"
+      }
+    }
+  ]
+}
